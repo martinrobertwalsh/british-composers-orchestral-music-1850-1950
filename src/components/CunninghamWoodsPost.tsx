@@ -86,11 +86,11 @@ export const CunninghamWoodsPost: React.FC<CunninghamWoodsPostProps> = ({
             <figure className="w-40 sm:w-44 md:w-48 shrink-0 mx-auto sm:mx-0 p-2.5 bg-white border-2 border-stone-300 rounded shadow-md text-center">
               <div
                 className="overflow-hidden rounded border border-stone-300 bg-stone-100 aspect-3/4 cursor-pointer group relative"
-                onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/cunningham_woods_portrait.webp`)}
+                onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/cunningham_woods_portrait.webp?v=4`)}
                 title="Click to enlarge Francis Cunningham Woods portrait"
               >
                 <img
-                  src={`${import.meta.env.BASE_URL}assets/aistudio/cunningham_woods_portrait.webp`}
+                  src={`${import.meta.env.BASE_URL}assets/aistudio/cunningham_woods_portrait.webp?v=4`}
                   alt="Francis Cunningham Woods (1862–1929)"
                   className="w-full h-full object-cover object-top group-hover:scale-102 transition-transform duration-200"
                 />
@@ -177,11 +177,11 @@ export const CunninghamWoodsPost: React.FC<CunninghamWoodsPostProps> = ({
               <figure className="p-2 sm:p-2.5 bg-white border-2 border-stone-300 rounded shadow-md text-center flex flex-col">
                 <div
                   className="overflow-hidden rounded border border-stone-300 bg-white w-full aspect-[888/1024] cursor-pointer group relative"
-                  onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/school_song_sharp.jpg`)}
+                  onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/school_song_sharp.webp`)}
                   title="Click to enlarge A Highgate School Song"
                 >
                   <img
-                    src={`${import.meta.env.BASE_URL}assets/aistudio/school_song_sharp.jpg`}
+                    src={`${import.meta.env.BASE_URL}assets/aistudio/school_song_sharp.webp`}
                     alt="A Highgate School Song — Words by R. C. Lehmann, Music by W. G. Wood"
                     className="w-full h-full object-contain block group-hover:scale-102 transition-transform duration-200"
                   />
@@ -249,11 +249,11 @@ export const CunninghamWoodsPost: React.FC<CunninghamWoodsPostProps> = ({
               <figure className="p-2.5 bg-white border-2 border-stone-300 rounded shadow-xs text-center flex flex-col justify-between">
                 <div
                   className="overflow-hidden rounded border border-stone-200 bg-stone-50 h-52 sm:h-56 flex items-center justify-center p-2 cursor-pointer group relative"
-                  onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/woods_img_3.jpg`)}
+                  onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/woods_img_3.webp`)}
                   title="Click to enlarge Book 1 Voluntaries Index"
                 >
                   <img
-                    src={`${import.meta.env.BASE_URL}assets/aistudio/woods_img_3.jpg`}
+                    src={`${import.meta.env.BASE_URL}assets/aistudio/woods_img_3.webp`}
                     alt="The Village Organist Book 1 Voluntaries contents"
                     className="max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-102 transition-transform duration-200"
                   />

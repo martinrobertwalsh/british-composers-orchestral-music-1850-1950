@@ -70,11 +70,11 @@ export const WilliamSpeerPost: React.FC<WilliamSpeerPostProps> = ({ onBack, isFe
           <figure className="w-40 sm:w-44 md:w-48 shrink-0 mx-auto sm:mx-0 p-2.5 bg-white border-2 border-stone-300 rounded shadow-md text-center">
             <div
               className="overflow-hidden rounded border border-stone-300 bg-stone-100 aspect-3/4 cursor-pointer group relative"
-              onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/speer_portrait_restored.webp`)}
+              onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/speer_portrait_restored.webp?v=4`)}
               title="Click to enlarge William Henry Speer portrait"
             >
               <img
-                src={`${import.meta.env.BASE_URL}assets/aistudio/speer_portrait_restored.webp`}
+                src={`${import.meta.env.BASE_URL}assets/aistudio/speer_portrait_restored.webp?v=4`}
                 alt="Dr. William Henry Speer (1863–1937) - English composer and organist"
                 className="w-full h-full object-cover object-top filter contrast-105 group-hover:scale-102 transition-transform duration-200"
                 referrerPolicy="no-referrer"
@@ -420,11 +420,11 @@ export const WilliamSpeerPost: React.FC<WilliamSpeerPostProps> = ({ onBack, isFe
               <figure className="p-2 sm:p-2.5 bg-[#FAF7F0] border-2 border-stone-300/90 rounded-lg shadow-sm text-center flex flex-col justify-between">
                 <div
                   className="overflow-hidden rounded border border-stone-300 bg-stone-100 w-full flex-1 cursor-pointer group relative"
-                  onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/Title_page_6cba544c.JPEG`)}
+                  onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/Title_page_6cba544c.webp`)}
                   title="Click to enlarge Rhapsody in E flat manuscript title page"
                 >
                   <img
-                    src={`${import.meta.env.BASE_URL}assets/aistudio/Title_page_6cba544c.JPEG`}
+                    src={`${import.meta.env.BASE_URL}assets/aistudio/Title_page_6cba544c.webp`}
                     alt="Rhapsody in E flat for Orchestra by William H. Speer — manuscript title page"
                     className="w-full h-full object-cover block group-hover:scale-102 transition-transform duration-200"
                     referrerPolicy="no-referrer"
@@ -444,11 +444,11 @@ export const WilliamSpeerPost: React.FC<WilliamSpeerPostProps> = ({ onBack, isFe
               <figure className="p-2 sm:p-2.5 bg-[#FAF7F0] border-2 border-stone-300/90 rounded-lg shadow-sm text-center flex flex-col justify-between">
                 <div
                   className="overflow-hidden rounded border border-stone-300 bg-stone-100 w-full flex-1 cursor-pointer group relative"
-                  onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/sample_rhapsody_c8e0c603.jpg`)}
+                  onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/sample_rhapsody_c8e0c603.webp`)}
                   title="Click to enlarge Rhapsody in E flat manuscript score excerpt"
                 >
                   <img
-                    src={`${import.meta.env.BASE_URL}assets/aistudio/sample_rhapsody_c8e0c603.jpg`}
+                    src={`${import.meta.env.BASE_URL}assets/aistudio/sample_rhapsody_c8e0c603.webp`}
                     alt="Rhapsody in E flat by W. H. Speer — manuscript score excerpt"
                     className="w-full h-full object-cover block group-hover:scale-102 transition-transform duration-200"
                     referrerPolicy="no-referrer"
@@ -576,11 +576,11 @@ export const WilliamSpeerPost: React.FC<WilliamSpeerPostProps> = ({ onBack, isFe
               <figure className="max-w-lg mx-auto p-2 sm:p-2.5 bg-[#FAF7F0] border-2 border-stone-300/90 rounded-lg shadow-sm text-center">
                 <div
                   className="overflow-hidden rounded border border-stone-300 bg-stone-100 cursor-pointer group relative"
-                  onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/1st_page_acdcb2b8.jpg`)}
+                  onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/1st_page_acdcb2b8.webp`)}
                   title="Click to enlarge Nocturne for strings score excerpt"
                 >
                   <img
-                    src={`${import.meta.env.BASE_URL}assets/aistudio/1st_page_acdcb2b8.jpg`}
+                    src={`${import.meta.env.BASE_URL}assets/aistudio/1st_page_acdcb2b8.webp`}
                     alt="Nocturne for Strings (Op. 17) by W. H. Speer - Opening score excerpt (bars 0–6)"
                     className="w-full h-auto object-contain group-hover:scale-101 transition-transform duration-200"
                   />
@@ -665,11 +665,11 @@ export const WilliamSpeerPost: React.FC<WilliamSpeerPostProps> = ({ onBack, isFe
             <figure className="p-2.5 bg-white border border-stone-300 rounded shadow-xs text-center flex flex-col justify-between">
               <div
                 className="overflow-hidden rounded-xs border border-stone-200 bg-stone-50 aspect-3/4 flex items-center justify-center p-2 cursor-pointer group relative"
-                onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/legacy_dc57f23c.jpg`)}
+                onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/legacy_dc57f23c.webp`)}
                 title="Click to enlarge Speer Memorial Library cutting"
               >
                 <img
-                  src={`${import.meta.env.BASE_URL}assets/aistudio/legacy_dc57f23c.jpg`}
+                  src={`${import.meta.env.BASE_URL}assets/aistudio/legacy_dc57f23c.webp`}
                   alt="Newspaper cutting: Speer Memorial Library gift to Hastings Municipal Orchestra"
                   className="max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-102 transition-transform duration-200"
                 />

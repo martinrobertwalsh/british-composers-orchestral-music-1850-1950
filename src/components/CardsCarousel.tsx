@@ -208,18 +208,20 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
                         }
                       }
                 }
-                className={`w-[310px] sm:w-[350px] md:w-[370px] shrink-0 snap-start first:ml-auto last:mr-auto bg-white rounded-lg border border-stone-200/90 overflow-hidden shadow-2xs transition-all duration-200 flex flex-col select-none ${
+                className={`w-[310px] sm:w-[350px] md:w-[370px] shrink-0 snap-start ${
+                  isToFollow ? 'first:ml-auto last:mr-auto' : ''
+                } bg-white rounded-lg border border-stone-200/90 overflow-hidden shadow-2xs transition-all duration-200 flex flex-col select-none ${
                   onSelectCard
                     ? 'hover:shadow-md group cursor-pointer'
                     : 'cursor-default'
                 }`}
               >
-                {/* Portrait Container - cleanly proportioned photo, centered for archive */}
+                {/* Portrait Container - cleanly proportioned photo, left-justified for archive */}
                 <div
                   className={`p-5 bg-stone-100/70 border-b border-stone-200/80 flex items-center ${
                     isToFollow
                       ? 'justify-between gap-4'
-                      : 'justify-center'
+                      : 'justify-start'
                   }`}
                 >
                   {/* Photo */}
@@ -273,21 +275,13 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
                 {/* Content body */}
                 <div className="p-5 flex-1 flex flex-col justify-between">
                   <div>
-                    {/* Name title with dates */}
-                    {isToFollow ? (
-                      <>
-                        <h3 className="font-serif text-xl sm:text-2xl font-bold text-stone-900 transition-colors group-hover:text-amber-900 leading-snug">
-                          {article.name}
-                        </h3>
-                        <p className="font-serif text-sm sm:text-base font-medium text-stone-600 tabular-nums mt-0.5">
-                          ({article.dates})
-                        </p>
-                      </>
-                    ) : (
-                      <h3 className="font-serif text-xl sm:text-2xl font-bold text-stone-900 transition-colors group-hover:text-amber-900">
-                        {article.name} ({article.dates})
-                      </h3>
-                    )}
+                    {/* Name title with dates below */}
+                    <h3 className="font-serif text-xl sm:text-2xl font-bold text-stone-900 transition-colors group-hover:text-amber-900 leading-snug">
+                      {article.name}
+                    </h3>
+                    <p className="font-serif text-sm sm:text-base font-medium text-stone-600 tabular-nums mt-0.5">
+                      ({article.dates})
+                    </p>
 
                     <p className="font-times italic text-sm sm:text-base text-amber-950 leading-relaxed mt-2.5 line-clamp-2">
                       {article.quote}

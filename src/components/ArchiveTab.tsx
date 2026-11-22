@@ -23,8 +23,8 @@ export const ARCHIVE_ARTICLES: ArchiveArticle[] = [
     id: 'macfarren',
     name: 'Walter Macfarren',
     dates: '1826–1905',
-    image: `${import.meta.env.BASE_URL}assets/aistudio/photo_200faca6.webp`,
-    quote: '“A symphony missing for over a hundred years, finally turns up”',
+    image: `${import.meta.env.BASE_URL}assets/aistudio/photo_200faca6.webp?v=4`,
+    quote: '“A missing symphony finally turns up”',
     notableWork: 'Symphony in B flat (1879)',
     tags: ['Walter Macfarren', 'Symphony in Bb', 'Royal Academy of Music', 'Philharmonic']
   },
@@ -32,7 +32,7 @@ export const ARCHIVE_ARTICLES: ArchiveArticle[] = [
     id: 'matthay',
     name: 'Tobias Matthay',
     dates: '1858–1945',
-    image: `${import.meta.env.BASE_URL}assets/aistudio/tobias_matthay_portrait.webp`,
+    image: `${import.meta.env.BASE_URL}assets/aistudio/tobias_matthay_portrait.webp?v=4`,
     quote: '“Orchestral secrets from a master of the piano”',
     notableWork: 'In May — Tone Poem (1883)',
     tags: ['Tobias Matthay', 'In May', 'Tone Poem', 'Bournemouth', 'Dan Godfrey', 'Piano Pedagogy', 'Royal Academy']
@@ -41,7 +41,7 @@ export const ARCHIVE_ARTICLES: ArchiveArticle[] = [
     id: 'cunningham-woods',
     name: 'Francis Cunningham Woods',
     dates: '1862–1929',
-    image: `${import.meta.env.BASE_URL}assets/aistudio/cunningham_woods_portrait.webp`,
+    image: `${import.meta.env.BASE_URL}assets/aistudio/cunningham_woods_portrait.webp?v=4`,
     quote: '“From the organ loft to a small village in Norfolk”',
     notableWork: 'The Gressenhall Suite for strings (1915)',
     tags: [
@@ -60,7 +60,7 @@ export const ARCHIVE_ARTICLES: ArchiveArticle[] = [
     id: 'fenney',
     name: 'William Fenney',
     dates: '1891–1957',
-    image: `${import.meta.env.BASE_URL}assets/aistudio/william_fenney_portrait.webp`,
+    image: `${import.meta.env.BASE_URL}assets/aistudio/william_fenney_portrait.webp?v=4`,
     quote: '“Bright in colour and sad in feeling”',
     notableWork: 'Pastoral for Small Orchestra (1916)',
     tags: [
@@ -82,7 +82,7 @@ export const ARCHIVE_ARTICLES: ArchiveArticle[] = [
     id: 'speer',
     name: 'William Henry Speer',
     dates: '1863–1937',
-    image: `${import.meta.env.BASE_URL}assets/aistudio/speer_portrait_restored.webp`,
+    image: `${import.meta.env.BASE_URL}assets/aistudio/speer_portrait_restored.webp?v=4`,
     quote: '“In the shadow of the Malverns and Elgar”',
     notableWork: 'Rhapsody in E♭ (1898) · Nocturne for strings (1907)',
     tags: [

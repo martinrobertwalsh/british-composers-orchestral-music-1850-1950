@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Volume2, ArrowUp, ArrowLeft, ExternalLink, Play } from 'lucide-react';
+import { Volume2, ArrowUp, ArrowLeft, ExternalLink, Play, ZoomIn, X } from 'lucide-react';
 import { QuaversIcon } from './QuaversIcon';
 import { FramedYouTubePlayer } from './FramedYouTubePlayer';
 import { useYouTubeWorkPlayer } from '../utils/youtubePlayer';
@@ -60,8 +60,10 @@ export const MaryAndersonLucasPost: React.FC<MaryAndersonLucasPostProps> = ({
   onBack,
   isFeatured = false,
 }) => {
+  const [activeImageModal, setActiveImageModal] = useState<string | null>(null);
   const [activeMovement, setActiveMovement] = useState<number | null>(null);
   const circusPlayer = useYouTubeWorkPlayer(LUCAS_CIRCUS_YT_VIDEO_ID);
+  const lucasPortrait = `${import.meta.env.BASE_URL}assets/aistudio/photo_8de8d51a.webp`;
 
   const handleJumpToMovement = (mov: CircusMovement) => {
     if (mov.time === null) return;
@@ -107,16 +109,25 @@ export const MaryAndersonLucasPost: React.FC<MaryAndersonLucasPostProps> = ({
 
         {/* Section 1: Biography */}
         <section id="lucas-bio">
-          {/* Portrait Placeholder on Left & Work Selector + Opening Paragraph on Right */}
+          {/* Portrait on Left & Work Selector + Opening Paragraph on Right */}
           <div className="mt-8 mb-4 flex flex-col sm:flex-row gap-6 sm:gap-8 items-center sm:items-start">
             <figure className="w-40 sm:w-44 md:w-48 shrink-0 mx-auto sm:mx-0 p-2.5 bg-white border-2 border-stone-300 rounded shadow-md text-center">
-              <div className="overflow-hidden rounded border border-stone-300 bg-gradient-to-b from-stone-100 to-stone-200/80 aspect-3/4 flex flex-col items-center justify-center p-4 text-center">
-                <span className="font-serif text-3xl font-bold tracking-widest text-stone-700">
-                  MAL
-                </span>
-                <span className="mt-2 font-mono text-xs text-stone-500 tabular-nums">
-                  1882–1952
-                </span>
+              <div
+                className="overflow-hidden rounded border border-stone-300 bg-stone-100 aspect-3/4 cursor-pointer group relative"
+                onClick={() => setActiveImageModal(lucasPortrait)}
+                title="Click to enlarge Mary Anderson Lucas portrait"
+              >
+                <img
+                  src={lucasPortrait}
+                  alt="Mary Anderson Lucas (1882–1952)"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover object-top group-hover:scale-102 transition-transform duration-200"
+                />
+                <div className="absolute inset-0 bg-stone-950/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                  <span className="bg-stone-900/90 text-white text-xs px-2.5 py-1 rounded-full flex items-center gap-1 font-sans">
+                    <ZoomIn className="w-3.5 h-3.5" /> Enlarge
+                  </span>
+                </div>
               </div>
               <figcaption className="mt-2.5 font-serif font-bold text-stone-900 text-sm sm:text-base tracking-wide">
                 Mary Anderson Lucas
@@ -366,6 +377,40 @@ export const MaryAndersonLucasPost: React.FC<MaryAndersonLucasPostProps> = ({
             </button>
           )}
         </div>
+        {/* Image Modal */}
+        {activeImageModal && (
+          <div
+            className="fixed inset-0 z-50 bg-stone-950/80 backdrop-blur-xs flex items-center justify-center p-4 cursor-pointer"
+            onClick={() => setActiveImageModal(null)}
+          >
+            <div
+              className="bg-white border-2 border-[#765B37] rounded-lg max-w-xl w-full p-4 shadow-2xl relative"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between pb-2 mb-3 border-b border-stone-200">
+                <h3 className="font-serif text-lg font-bold text-stone-900">
+                  Mary Anderson Lucas (1882–1952)
+                </h3>
+                <button
+                  type="button"
+                  onClick={() => setActiveImageModal(null)}
+                  className="p-1 rounded hover:bg-stone-100 text-stone-500 hover:text-stone-900 transition-colors cursor-pointer"
+                  aria-label="Close"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+              <div className="overflow-hidden rounded border border-stone-200 bg-stone-100">
+                <img
+                  src={activeImageModal}
+                  alt="Mary Anderson Lucas (1882–1952)"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-auto max-h-[75vh] object-contain mx-auto"
+                />
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </article>
   );

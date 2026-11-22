@@ -10,6 +10,7 @@ import { WilliamGeorgeCusinsPost } from './WilliamGeorgeCusinsPost';
 import { ErnestAustinPost } from './ErnestAustinPost';
 import { EmanuelMoorPost } from './EmanuelMoorPost';
 import { MaryAndersonLucasPost } from './MaryAndersonLucasPost';
+import { ArthurHintonPost } from './ArthurHintonPost';
 import { CardsCarousel, CarouselCard } from './CardsCarousel';
 import { ArrowLeft } from 'lucide-react';
 import { trackPage } from '../lib/analytics';
@@ -29,7 +30,7 @@ export const TO_FOLLOW_ARTICLES: ToFollowArticle[] = [
     id: 'hervey',
     name: 'Arthur Hervey',
     dates: '1855–1922',
-    image: `${import.meta.env.BASE_URL}assets/aistudio/arthur_hervey_portrait.webp?v=2`,
+    image: `${import.meta.env.BASE_URL}assets/aistudio/arthur_hervey_portrait.webp?v=4`,
     quote: '“Writer, critic, promoter and composer”',
     notableWork: 'Tone Poem: In the East (1904)',
     tags: [
@@ -46,7 +47,7 @@ export const TO_FOLLOW_ARTICLES: ToFollowArticle[] = [
     id: 'oneill',
     name: "Norman O’Neill",
     dates: '1875–1934',
-    image: `${import.meta.env.BASE_URL}assets/aistudio/norman_oneill_portrait.webp`,
+    image: `${import.meta.env.BASE_URL}assets/aistudio/norman_oneill_portrait.webp?v=4`,
     quote: '“Music from behind the curtain”',
     notableWork: 'In Autumn — Tone Poem (1901)',
     tags: ["Norman O'Neill", 'Norman O’Neill', 'In Autumn', 'Tone Poem', 'Frankfurt Group', "Queen's Hall", 'Henry Wood']
@@ -110,7 +111,7 @@ export const TO_FOLLOW_ARTICLES: ToFollowArticle[] = [
     id: 'cusins',
     name: 'William George Cusins',
     dates: '1833–1893',
-    image: `${import.meta.env.BASE_URL}assets/aistudio/cusins_portrait_bw.webp`,
+    image: `${import.meta.env.BASE_URL}assets/aistudio/cusins_portrait_bw.webp?v=4`,
     quote: '“Master of the Queen’s Musick”',
     notableWork: 'Les Travailleurs de la mer (1869)',
     tags: [
@@ -129,7 +130,7 @@ export const TO_FOLLOW_ARTICLES: ToFollowArticle[] = [
     id: 'austin',
     name: 'Ernest Austin',
     dates: '1874–1947',
-    image: `${import.meta.env.BASE_URL}assets/aistudio/ernest_austin_portrait.webp`,
+    image: `${import.meta.env.BASE_URL}assets/aistudio/ernest_austin_portrait.webp?v=5`,
     quote: '“A late call to music”',
     notableWork: 'Variations on “The Vicar of Bray”',
     tags: [
@@ -146,7 +147,7 @@ export const TO_FOLLOW_ARTICLES: ToFollowArticle[] = [
     id: 'emanuel-moor',
     name: 'Emanuel Moór',
     dates: '1863–1931',
-    image: `${import.meta.env.BASE_URL}assets/aistudio/emanuel_moor_portrait.webp`,
+    image: `${import.meta.env.BASE_URL}assets/aistudio/emanuel_moor_portrait.webp?v=4`,
     quote: '“Symphonies from Surrey”',
     notableWork: 'Symphony No. 3 (1895–96) · Symphony No. 5 (1901)',
     tags: [
@@ -164,7 +165,7 @@ export const TO_FOLLOW_ARTICLES: ToFollowArticle[] = [
     id: 'mary-anderson-lucas',
     name: 'Mary Anderson Lucas',
     dates: '1882–1952',
-    image: '',
+    image: `${import.meta.env.BASE_URL}assets/aistudio/photo_8de8d51a.webp`,
     quote: '“Juggling motherhood and music”',
     notableWork: 'The Circus, suite for orchestra (1939)',
     tags: [
@@ -180,6 +181,26 @@ export const TO_FOLLOW_ARTICLES: ToFollowArticle[] = [
       'Leighton Lucas',
       'Henry Wood',
       'Proms'
+    ]
+  },
+  {
+    id: 'arthur-hinton',
+    name: 'Arthur Hinton',
+    dates: '1869–1941',
+    image: `${import.meta.env.BASE_URL}assets/aistudio/photo_fbef27ce.webp?v=4`,
+    quote: '“A forgotten voice of British Romanticism.”',
+    notableWork: 'Lancelot and Guinevere (1892)',
+    tags: [
+      'Arthur Hinton',
+      'Lancelot and Guinevere',
+      'Katharine Goodson',
+      'Josef Rheinberger',
+      'Royal Academy of Music',
+      'Symphony No. 1',
+      'Symphony No. 2',
+      'Endymion',
+      'Porphyria’s Lover',
+      'Rottingdean'
     ]
   }
 ];
@@ -408,6 +429,23 @@ export const ToFollowTab: React.FC<ToFollowTabProps> = ({ initialArticleId = nul
     );
   }
 
+  if (selectedArticleId === 'arthur-hinton') {
+    return (
+      <div className="space-y-4">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-4">
+          <button
+            onClick={handleBackToCarousel}
+            className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-stone-100 text-stone-800 border border-stone-300 rounded font-serif text-sm font-semibold transition-colors cursor-pointer shadow-2xs group"
+          >
+            <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1 text-amber-900" />
+            <span>Back to Cards Carousel</span>
+          </button>
+        </div>
+        <ArthurHintonPost onBack={handleBackToCarousel} />
+      </div>
+    );
+  }
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       {/* Header bar: Centred title on the page */}
@@ -425,4 +463,3 @@ export const ToFollowTab: React.FC<ToFollowTabProps> = ({ initialArticleId = nul
     </div>
   );
 };
-

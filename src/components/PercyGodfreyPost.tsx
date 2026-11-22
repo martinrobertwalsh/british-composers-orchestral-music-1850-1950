@@ -162,12 +162,12 @@ export const PercyGodfreyPost: React.FC<PercyGodfreyPostProps> = ({ onBack }) =>
               <div className="flex flex-col sm:flex-row gap-5 items-start">
                 <div
                   className="w-40 sm:w-48 shrink-0 mx-auto sm:mx-0 p-1.5 bg-stone-50 border border-stone-300 rounded shadow-2xs cursor-pointer group relative"
-                  onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/1914_e19aefff.jpg`)}
+                  onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/1914_e19aefff.webp`)}
                   title="Click to enlarge photograph"
                 >
                   <div className="overflow-hidden rounded-xs bg-stone-100">
                     <img
-                      src={`${import.meta.env.BASE_URL}assets/aistudio/1914_e19aefff.jpg`}
+                      src={`${import.meta.env.BASE_URL}assets/aistudio/1914_e19aefff.webp`}
                       alt="Portrait of Percy Godfrey with pipe (1914)"
                       className="w-full h-auto object-cover block group-hover:scale-102 transition-transform duration-200"
                     />
@@ -204,11 +204,11 @@ export const PercyGodfreyPost: React.FC<PercyGodfreyPostProps> = ({ onBack }) =>
                 {/* Left: Original Letter Photograph (Matches height of transcript cleanly) */}
                 <div
                   className="cursor-pointer group relative w-full h-full flex items-center justify-center bg-[#D7D5CE] border border-[#C8C3B8] rounded-xs shadow-[0_8px_20px_rgba(45,36,22,0.12)] overflow-hidden"
-                  onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/godfrey_letter.jpg`)}
+                  onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/godfrey_letter.webp`)}
                   title="Click to enlarge original letter"
                 >
                   <img
-                    src={`${import.meta.env.BASE_URL}assets/aistudio/godfrey_letter.jpg`}
+                    src={`${import.meta.env.BASE_URL}assets/aistudio/godfrey_letter.webp`}
                     alt="Autograph letter from Percy Godfrey to Colonel Newton, 2nd March 1938"
                     className="w-full h-full object-contain block group-hover:scale-101 transition-transform duration-200"
                   />
@@ -374,11 +374,11 @@ export const PercyGodfreyPost: React.FC<PercyGodfreyPostProps> = ({ onBack }) =>
               <figure className="bg-white border-2 border-stone-300 rounded-lg p-2.5 shadow-sm text-center mx-auto sm:mx-0">
                 <div
                   className="overflow-hidden rounded border border-stone-200 bg-stone-100 cursor-pointer group relative"
-                  onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/godfrey_march_newspaper.jpg`)}
+                  onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/godfrey_march_newspaper.webp`)}
                   title="Click to enlarge Coronation Prize March newspaper cutting"
                 >
                   <img
-                    src={`${import.meta.env.BASE_URL}assets/aistudio/godfrey_march_newspaper.jpg`}
+                    src={`${import.meta.env.BASE_URL}assets/aistudio/godfrey_march_newspaper.webp`}
                     alt="Coronation Prize March newspaper cutting"
                     className="h-52 sm:h-56 w-auto object-contain mx-auto group-hover:scale-102 transition-transform duration-200"
                   />
@@ -396,11 +396,11 @@ export const PercyGodfreyPost: React.FC<PercyGodfreyPostProps> = ({ onBack }) =>
               <figure className="bg-white border-2 border-stone-300 rounded-lg p-2.5 shadow-sm text-center mx-auto sm:mx-0">
                 <div
                   className="overflow-hidden rounded border border-stone-200 bg-stone-100 cursor-pointer group relative"
-                  onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/godfrey_march_silk.jpg`)}
+                  onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/godfrey_march_silk.webp`)}
                   title="Click to enlarge Coronation March silk score replica"
                 >
                   <img
-                    src={`${import.meta.env.BASE_URL}assets/aistudio/godfrey_march_silk.jpg`}
+                    src={`${import.meta.env.BASE_URL}assets/aistudio/godfrey_march_silk.webp`}
                     alt="Coronation March silk score replica"
                     className="h-52 sm:h-56 w-auto object-contain mx-auto group-hover:scale-102 transition-transform duration-200"
                   />
@@ -436,11 +436,11 @@ export const PercyGodfreyPost: React.FC<PercyGodfreyPostProps> = ({ onBack }) =>
               <figure className="w-36 sm:w-40 shrink-0 mx-auto sm:mx-0 p-2 bg-white border-2 border-stone-300 rounded shadow-sm text-center">
                 <div
                   className="overflow-hidden rounded border border-stone-200 bg-stone-100 cursor-pointer group relative"
-                  onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/godfrey_march_cover.jpg`)}
+                  onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/godfrey_march_cover.webp`)}
                   title="Click to enlarge Coronation Prize-March score cover"
                 >
                   <img
-                    src={`${import.meta.env.BASE_URL}assets/aistudio/godfrey_march_cover.jpg`}
+                    src={`${import.meta.env.BASE_URL}assets/aistudio/godfrey_march_cover.webp`}
                     alt="Percy Godfrey Coronation Prize-March score cover"
                     className="w-full h-auto object-cover group-hover:scale-102 transition-transform duration-200"
                   />

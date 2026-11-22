@@ -41,7 +41,7 @@ export const ErnestAustinPost: React.FC<ErnestAustinPostProps> = ({
 }) => {
   const [activeImageModal, setActiveImageModal] = useState<string | null>(null);
   const vicarPlayer = useYouTubeWorkPlayer(AUSTIN_YT_VIDEO_ID);
-  const austinPortrait = `${import.meta.env.BASE_URL}assets/aistudio/ernest_austin_portrait.webp`;
+  const austinPortrait = `${import.meta.env.BASE_URL}assets/aistudio/ernest_austin_portrait.webp?v=5`;
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
@@ -276,11 +276,11 @@ export const ErnestAustinPost: React.FC<ErnestAustinPostProps> = ({
               <figure className="bg-white border-2 border-stone-300 rounded-lg p-2.5 shadow-sm text-center mx-auto sm:mx-0">
                 <div
                   className="overflow-hidden rounded border border-stone-200 bg-stone-100 cursor-pointer group relative"
-                  onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/croydon_times_balanced.jpg`)}
+                  onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/croydon_times_balanced.webp`)}
                   title="Click to enlarge Croydon Times cutting (May 1934)"
                 >
                   <img
-                    src={`${import.meta.env.BASE_URL}assets/aistudio/croydon_times_balanced.jpg`}
+                    src={`${import.meta.env.BASE_URL}assets/aistudio/croydon_times_balanced.webp`}
                     alt="Croydon Times cutting on Ernest Austin (May 1934)"
                     className="h-64 sm:h-80 w-auto object-contain mx-auto group-hover:scale-102 transition-transform duration-200"
                   />
@@ -513,11 +513,11 @@ export const ErnestAustinPost: React.FC<ErnestAustinPostProps> = ({
               <figure className="w-56 sm:w-64 shrink-0 mx-auto md:mx-0 p-2 bg-[#FAF8F5] border border-stone-300 rounded shadow-2xs text-center">
                 <div
                   className="overflow-hidden rounded border border-stone-200 bg-stone-100 cursor-pointer group relative"
-                  onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/Mitcham_Advertiser_July_1947_8ef21aa2.jpg`)}
+                  onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/Mitcham_Advertiser_July_1947_8ef21aa2.webp`)}
                   title="Click to enlarge Mitcham Advertiser obituary cutting (July 1947)"
                 >
                   <img
-                    src={`${import.meta.env.BASE_URL}assets/aistudio/Mitcham_Advertiser_July_1947_8ef21aa2.jpg`}
+                    src={`${import.meta.env.BASE_URL}assets/aistudio/Mitcham_Advertiser_July_1947_8ef21aa2.webp`}
                     alt="Mitcham Advertiser obituary cutting for Ernest Austin (July 1947)"
                     className="w-full h-auto object-contain group-hover:scale-102 transition-transform duration-200"
                   />

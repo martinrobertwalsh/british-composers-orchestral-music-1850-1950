@@ -129,7 +129,7 @@ export const MACFARREN_ORCHESTRAL_WORKS: MacfarrenWork[] = [
     isLost: false,
     genre: 'Symphony',
     premiereVenue: 'Kuhe’s Brighton Musical Festival (February 1880); later St James’s Hall, London',
-    historicalNotes: '“A symphony missing for over a hundred years, finally turns up.” Composed in 1879, Walter Macfarren’s only known surviving symphony was received with great warmth when Kuhe premiered it in Brighton. While his elder brother George composed nine symphonies, Walter’s single contribution in B-flat was regarded as exceptionally melodious, balanced, and masterfully orchestrated. Long considered lost to history, manuscript materials and parts have resurfaced, providing a crucial missing link in late-Victorian British symphonic literature.',
+    historicalNotes: '“A missing symphony finally turns up.” Composed in 1879, Walter Macfarren’s only known surviving symphony was received with great warmth when Kuhe premiered it in Brighton. While his elder brother George composed nine symphonies, Walter’s single contribution in B-flat was regarded as exceptionally melodious, balanced, and masterfully orchestrated. Long considered lost to history, manuscript materials and parts have resurfaced, providing a crucial missing link in late-Victorian British symphonic literature.',
     instrumentation: '2 Flutes, 2 Oboes, 2 Clarinets in Bb, 2 Bassoons, 4 French Horns, 2 Trumpets, 3 Trombones, Timpani, Strings',
     theme: WALTER_MACFARREN_SYMPHONY_BB_THEME
   },

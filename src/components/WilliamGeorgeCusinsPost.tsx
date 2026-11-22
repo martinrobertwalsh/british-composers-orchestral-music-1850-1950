@@ -51,7 +51,7 @@ export const WilliamGeorgeCusinsPost: React.FC<WilliamGeorgeCusinsPostProps> = (
 }) => {
   const [activeImageModal, setActiveImageModal] = useState<string | null>(null);
   const travailleursPlayer = useYouTubeWorkPlayer(CUSINS_YT_VIDEO_ID);
-  const cusinsPortrait = `${import.meta.env.BASE_URL}assets/aistudio/cusins_portrait_bw.webp`;
+  const cusinsPortrait = `${import.meta.env.BASE_URL}assets/aistudio/cusins_portrait_bw.webp?v=4`;
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);

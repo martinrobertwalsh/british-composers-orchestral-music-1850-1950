@@ -61,11 +61,11 @@ export const PercyPittPost: React.FC<PercyPittPostProps> = ({
           <figure className="w-40 sm:w-44 md:w-48 shrink-0 mx-auto sm:mx-0 p-2.5 bg-white border-2 border-stone-300 rounded shadow-md text-center">
             <div
               className="overflow-hidden rounded border border-stone-300 bg-stone-100 aspect-3/4 cursor-pointer group relative"
-              onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/percy_pitt_sharp.webp`)}
+              onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/percy_pitt_sharp.webp?v=4`)}
               title="Click to enlarge Percy Pitt portrait"
             >
               <img
-                src={`${import.meta.env.BASE_URL}assets/aistudio/percy_pitt_sharp.webp`}
+                src={`${import.meta.env.BASE_URL}assets/aistudio/percy_pitt_sharp.webp?v=4`}
                 alt="Percy Pitt (1869–1932) - English composer, conductor, Director of Music at Covent Garden and the BBC"
                 className="w-full h-full object-cover object-top filter contrast-105 group-hover:scale-102 transition-transform duration-200"
                 referrerPolicy="no-referrer"
@@ -166,7 +166,7 @@ export const PercyPittPost: React.FC<PercyPittPostProps> = ({
                   <div className="my-3 max-w-[270px] sm:max-w-[310px] mx-auto select-none cursor-default">
                     <div className="p-1 bg-[#F5ECDB] border border-[#D5CABB] rounded-xs shadow-2xs">
                       <img
-                        src={`${import.meta.env.BASE_URL}assets/aistudio/elgar_joke_old_paper.jpg`}
+                        src={`${import.meta.env.BASE_URL}assets/aistudio/elgar_joke_old_paper.webp`}
                         alt="Autograph musical joke quotation from Percy Pitt to Edward Elgar"
                         className="w-full h-auto rounded-xs filter contrast-105 mix-blend-multiply pointer-events-none"
                         referrerPolicy="no-referrer"
@@ -469,11 +469,11 @@ export const PercyPittPost: React.FC<PercyPittPostProps> = ({
               <figure className="w-full max-w-sm md:w-72 lg:w-80 shrink-0 mx-auto md:mx-0 p-2.5 bg-white border border-stone-300 rounded shadow-xs text-center">
                 <div
                   className="overflow-hidden rounded-xs border border-stone-200 bg-stone-50 cursor-pointer group relative"
-                  onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/advert_79d54eef.jpg`)}
+                  onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/advert_79d54eef.webp`)}
                   title="Click to enlarge Queen's Hall Promenade Concerts advertisement"
                 >
                   <img
-                    src={`${import.meta.env.BASE_URL}assets/aistudio/advert_79d54eef.jpg`}
+                    src={`${import.meta.env.BASE_URL}assets/aistudio/advert_79d54eef.webp`}
                     alt="Queen's Hall Promenade Concerts advertisement listing Percy Pitt's Coronation March"
                     className="w-full h-auto object-contain block group-hover:scale-101 transition-transform duration-200"
                   />

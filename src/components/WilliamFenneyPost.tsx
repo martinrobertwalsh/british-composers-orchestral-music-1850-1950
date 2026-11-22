@@ -56,14 +56,14 @@ export const WilliamFenneyPost: React.FC<WilliamFenneyPostProps> = ({ onBack, is
                 className="overflow-hidden rounded border border-stone-300 bg-stone-100 aspect-3/4 cursor-pointer group relative"
                 onClick={() =>
                   setActiveImageModal({
-                    src: `${import.meta.env.BASE_URL}assets/aistudio/william_fenney_portrait.webp`,
+                    src: `${import.meta.env.BASE_URL}assets/aistudio/william_fenney_portrait.webp?v=4`,
                     title: 'William Fenney (1891–1957)',
                   })
                 }
                 title="Click to enlarge William Fenney portrait"
               >
                 <img
-                  src={`${import.meta.env.BASE_URL}assets/aistudio/william_fenney_portrait.webp`}
+                  src={`${import.meta.env.BASE_URL}assets/aistudio/william_fenney_portrait.webp?v=4`}
                   alt="William Fenney (1891–1957)"
                   className="w-full h-full object-cover object-top group-hover:scale-102 transition-transform duration-200"
                 />
@@ -134,14 +134,14 @@ export const WilliamFenneyPost: React.FC<WilliamFenneyPostProps> = ({ onBack, is
                   className="overflow-hidden rounded border border-stone-300 bg-stone-100 aspect-3/4 cursor-pointer group relative"
                   onClick={() =>
                     setActiveImageModal({
-                      src: `${import.meta.env.BASE_URL}assets/aistudio/fenney_in_shadow_score_flat.jpg`,
+                      src: `${import.meta.env.BASE_URL}assets/aistudio/fenney_in_shadow_score_flat.webp`,
                       title: 'William J. Fenney — In Shadow, Op. 15 (Score Title Page)',
                     })
                   }
                   title="Click to enlarge score cover of In Shadow"
                 >
                   <img
-                    src={`${import.meta.env.BASE_URL}assets/aistudio/fenney_in_shadow_score_flat.jpg`}
+                    src={`${import.meta.env.BASE_URL}assets/aistudio/fenney_in_shadow_score_flat.webp`}
                     alt="William J. Fenney — In Shadow, Op. 15 (Poem for Small Orchestra) score cover"
                     className="w-full h-full object-cover object-top group-hover:scale-102 transition-transform duration-200"
                   />
@@ -325,14 +325,14 @@ export const WilliamFenneyPost: React.FC<WilliamFenneyPostProps> = ({ onBack, is
                 className="overflow-hidden rounded border border-stone-200 bg-[#F8F4EA] cursor-pointer group relative"
                 onClick={() =>
                   setActiveImageModal({
-                    src: `${import.meta.env.BASE_URL}assets/aistudio/pastoral_review_2col.jpg`,
+                    src: `${import.meta.env.BASE_URL}assets/aistudio/pastoral_review_2col.webp`,
                     title: 'The Bournemouth Guardian — Review of Pastoral and Nineveh (January 1918)',
                   })
                 }
                 title="Click to enlarge The Bournemouth Guardian review"
               >
                 <img
-                  src={`${import.meta.env.BASE_URL}assets/aistudio/pastoral_review_2col.jpg`}
+                  src={`${import.meta.env.BASE_URL}assets/aistudio/pastoral_review_2col.webp`}
                   alt="The Bournemouth Guardian review of William Fenney's Pastoral and Nineveh (January 1918)"
                   className="w-full h-auto block group-hover:scale-101 transition-transform duration-200"
                 />

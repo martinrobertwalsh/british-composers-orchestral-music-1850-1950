@@ -149,11 +149,11 @@ export const ROMorrisPost: React.FC<ROMorrisPostProps> = ({ onBack }) => {
                   <figure className="w-32 sm:w-36 md:w-40 shrink-0 p-2 bg-stone-50 border border-stone-300 rounded shadow-xs text-center">
                     <div
                       className="overflow-hidden rounded border border-stone-300 bg-stone-100 aspect-3/4 cursor-pointer group relative"
-                      onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/morris_book_counterpoint.jpg`)}
+                      onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/morris_book_counterpoint.webp`)}
                       title="Click to enlarge Contrapuntal Technique book cover"
                     >
                       <img
-                        src={`${import.meta.env.BASE_URL}assets/aistudio/morris_book_counterpoint.jpg`}
+                        src={`${import.meta.env.BASE_URL}assets/aistudio/morris_book_counterpoint.webp`}
                         alt="Contrapuntal Technique in the Sixteenth Century (1922) by R. O. Morris"
                         className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-200"
                       />
@@ -171,11 +171,11 @@ export const ROMorrisPost: React.FC<ROMorrisPostProps> = ({ onBack }) => {
                   <figure className="w-32 sm:w-36 md:w-40 shrink-0 p-2 bg-stone-50 border border-stone-300 rounded shadow-xs text-center">
                     <div
                       className="overflow-hidden rounded border border-stone-300 bg-stone-100 aspect-3/4 cursor-pointer group relative"
-                      onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/morris_book_harmony.jpg`)}
+                      onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/morris_book_harmony.webp`)}
                       title="Click to enlarge Practical Harmony book cover"
                     >
                       <img
-                        src={`${import.meta.env.BASE_URL}assets/aistudio/morris_book_harmony.jpg`}
+                        src={`${import.meta.env.BASE_URL}assets/aistudio/morris_book_harmony.webp`}
                         alt="Foundations of Practical Harmony and Counterpoint (1925) by R. O. Morris"
                         className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-200"
                       />
@@ -355,11 +355,11 @@ export const ROMorrisPost: React.FC<ROMorrisPostProps> = ({ onBack }) => {
           <figure className="my-8 max-w-md mx-auto p-2.5 bg-white border-2 border-stone-300 rounded shadow-md text-center">
             <div
               className="overflow-hidden rounded border border-stone-300 bg-stone-100 aspect-[5/2] cursor-pointer group relative"
-              onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/morris_dedication.jpg`)}
+              onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/morris_dedication.webp`)}
               title="Click to enlarge dedication to Arthur Bliss"
             >
               <img
-                src={`${import.meta.env.BASE_URL}assets/aistudio/morris_dedication.jpg`}
+                src={`${import.meta.env.BASE_URL}assets/aistudio/morris_dedication.webp`}
                 alt="Sinfonia in C major dedication to Arthur Bliss"
                 className="w-full h-full object-contain group-hover:scale-102 transition-transform duration-200"
               />

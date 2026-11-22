@@ -105,7 +105,7 @@ export const EmanuelMoorPost: React.FC<EmanuelMoorPostProps> = ({
     symphony3Player.pause();
   });
   pauseSymphony5Ref.current = symphony5Player.pause;
-  const moorPortrait = `${import.meta.env.BASE_URL}assets/aistudio/emanuel_moor_portrait.webp`;
+  const moorPortrait = `${import.meta.env.BASE_URL}assets/aistudio/emanuel_moor_portrait.webp?v=4`;
 
   const handleJumpToSym3Movement = (mov: MoorMovement) => {
     setActiveSym3Movement(mov.num);
@@ -225,7 +225,7 @@ export const EmanuelMoorPost: React.FC<EmanuelMoorPostProps> = ({
               </div>
 
               <p className="font-serif text-stone-800 text-lg sm:text-xl leading-relaxed text-left first-letter:text-5xl first-letter:font-bold first-letter:text-stone-900 first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:leading-none">
-                Emanuel Moór lived in England for roughly 12–13 years, from 1888 until 1901, when he moved to Lausanne, Switzerland. He settled in Surrey after marrying Anita Burke in London. He also became a British citizen during his time here.
+                Emanuel Moór lived in England for roughly 12–13 years, from 1888 until 1901, after which he moved to Lausanne, Switzerland. He settled in Surrey after marrying Anita Burke in London. He also became a <strong className="font-bold text-stone-900">British citizen</strong> during his time here.
               </p>
             </div>
           </div>

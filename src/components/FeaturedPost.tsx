@@ -74,7 +74,7 @@ export const FeaturedPost: React.FC = () => {
 
           {/* Subtitle / Quote */}
           <p className="font-times italic text-xl sm:text-2xl text-amber-950 max-w-2xl mx-auto leading-relaxed mt-3">
-            &ldquo;A symphony missing for over a hundred years, finally turns up&rdquo;
+            &ldquo;A missing symphony finally turns up&rdquo;
           </p>
         </header>
 
@@ -85,11 +85,11 @@ export const FeaturedPost: React.FC = () => {
             <figure className="w-40 sm:w-44 md:w-48 shrink-0 mx-auto sm:mx-0 p-2.5 bg-white border-2 border-stone-300 rounded shadow-md text-center">
               <div
                 className="overflow-hidden rounded border border-stone-300 bg-stone-100 aspect-3/4 cursor-pointer group relative"
-                onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/photo_200faca6.webp`)}
+                onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/photo_200faca6.webp?v=4`)}
                 title="Click to enlarge Walter Macfarren portrait"
               >
                 <img
-                  src={`${import.meta.env.BASE_URL}assets/aistudio/photo_200faca6.webp`}
+                  src={`${import.meta.env.BASE_URL}assets/aistudio/photo_200faca6.webp?v=4`}
                   alt="Walter Macfarren (1826–1905) - English composer, pianist, and professor at the Royal Academy of Music"
                   className="w-full h-full object-cover object-top group-hover:scale-102 transition-transform duration-200"
                   referrerPolicy="no-referrer"
@@ -292,7 +292,7 @@ export const FeaturedPost: React.FC = () => {
             <figure className="w-56 sm:w-64 md:w-72 shrink-0 mx-auto sm:mx-0 p-2.5 bg-white border-2 border-stone-300 rounded shadow-md text-center">
               <div className="overflow-hidden rounded border border-stone-300 bg-stone-900 aspect-[240/110]">
                 <img
-                  src={`${import.meta.env.BASE_URL}assets/aistudio/symphony_cover_straight.jpg`}
+                  src={`${import.meta.env.BASE_URL}assets/aistudio/symphony_cover_straight.webp`}
                   alt="Symphony in B. Flat — Walter Macfarren 1879 score cover"
                   className="w-full h-full object-cover"
                 />
@@ -338,11 +338,11 @@ export const FeaturedPost: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => handleJumpToMovement(0, '1st mov')}
-                  className="font-bold text-stone-900 hover:text-amber-900 transition-colors cursor-pointer text-left font-serif text-lg sm:text-xl flex items-center flex-wrap gap-y-1"
+                  className="font-bold text-stone-900 hover:text-amber-900 transition-colors cursor-pointer text-left font-serif text-lg sm:text-xl flex items-baseline flex-wrap gap-y-1"
                   title="Jump to 1st movement in audio player"
                 >
                   <span
-                    className="inline-flex items-center justify-center min-w-[2.2rem] h-7 px-2 rounded-full bg-gradient-to-b from-amber-50 to-amber-100/90 border border-amber-900/35 text-amber-950 font-serif font-bold text-xs sm:text-sm tracking-wider shadow-2xs mr-2 shrink-0 select-none"
+                    className="mr-2.5 text-amber-950 font-serif font-bold select-none"
                     aria-label="Movement I"
                   >
                     I
@@ -361,11 +361,11 @@ export const FeaturedPost: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => handleJumpToMovement(571.0, '2nd mov')}
-                  className="font-bold text-stone-900 hover:text-amber-900 transition-colors cursor-pointer text-left font-serif text-lg sm:text-xl flex items-center flex-wrap gap-y-1"
+                  className="font-bold text-stone-900 hover:text-amber-900 transition-colors cursor-pointer text-left font-serif text-lg sm:text-xl flex items-baseline flex-wrap gap-y-1"
                   title="Jump to 2nd movement in audio player"
                 >
                   <span
-                    className="inline-flex items-center justify-center min-w-[2.2rem] h-7 px-2 rounded-full bg-gradient-to-b from-amber-50 to-amber-100/90 border border-amber-900/35 text-amber-950 font-serif font-bold text-xs sm:text-sm tracking-wider shadow-2xs mr-2 shrink-0 select-none"
+                    className="mr-2.5 text-amber-950 font-serif font-bold select-none"
                     aria-label="Movement II"
                   >
                     II
@@ -384,11 +384,11 @@ export const FeaturedPost: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => handleJumpToMovement(1015.5, '3rd mov')}
-                  className="font-bold text-stone-900 hover:text-amber-900 transition-colors cursor-pointer text-left font-serif text-lg sm:text-xl flex items-center flex-wrap gap-y-1"
+                  className="font-bold text-stone-900 hover:text-amber-900 transition-colors cursor-pointer text-left font-serif text-lg sm:text-xl flex items-baseline flex-wrap gap-y-1"
                   title="Jump to 3rd movement in audio player"
                 >
                   <span
-                    className="inline-flex items-center justify-center min-w-[2.2rem] h-7 px-2 rounded-full bg-gradient-to-b from-amber-50 to-amber-100/90 border border-amber-900/35 text-amber-950 font-serif font-bold text-xs sm:text-sm tracking-wider shadow-2xs mr-2 shrink-0 select-none"
+                    className="mr-2.5 text-amber-950 font-serif font-bold select-none"
                     aria-label="Movement III"
                   >
                     III
@@ -407,11 +407,11 @@ export const FeaturedPost: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => handleJumpToMovement(1227.0, '4th mov')}
-                  className="font-bold text-stone-900 hover:text-amber-900 transition-colors cursor-pointer text-left font-serif text-lg sm:text-xl flex items-center flex-wrap gap-y-1"
+                  className="font-bold text-stone-900 hover:text-amber-900 transition-colors cursor-pointer text-left font-serif text-lg sm:text-xl flex items-baseline flex-wrap gap-y-1"
                   title="Jump to 4th movement in audio player"
                 >
                   <span
-                    className="inline-flex items-center justify-center min-w-[2.2rem] h-7 px-2 rounded-full bg-gradient-to-b from-amber-50 to-amber-100/90 border border-amber-900/35 text-amber-950 font-serif font-bold text-xs sm:text-sm tracking-wider shadow-2xs mr-2 shrink-0 select-none"
+                    className="mr-2.5 text-amber-950 font-serif font-bold select-none"
                     aria-label="Movement IV"
                   >
                     IV
@@ -483,11 +483,11 @@ export const FeaturedPost: React.FC = () => {
               <figure className="w-full sm:w-auto max-w-sm p-2.5 bg-white border-2 border-stone-300 rounded shadow-xs text-center shrink-0">
                 <div
                   className="overflow-hidden rounded border border-stone-300 bg-stone-100 cursor-pointer group relative"
-                  onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/symphony_dates.jpg`)}
+                  onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/symphony_dates.webp`)}
                   title="Click to enlarge autograph score dates"
                 >
                   <img
-                    src={`${import.meta.env.BASE_URL}assets/aistudio/symphony_dates.jpg`}
+                    src={`${import.meta.env.BASE_URL}assets/aistudio/symphony_dates.webp`}
                     alt="Inside cover of autograph score recording performance dates in Walter Macfarren's hand"
                     className="w-full max-w-[320px] h-auto object-contain mx-auto group-hover:scale-[1.01] transition-transform duration-200"
                   />
@@ -575,11 +575,11 @@ export const FeaturedPost: React.FC = () => {
             <figure className="p-2.5 bg-white border border-stone-300 rounded shadow-xs text-center flex flex-col justify-between">
               <div
                 className="overflow-hidden rounded-xs border border-stone-200 bg-stone-50 flex-1 min-h-[260px] flex items-center justify-center p-2 cursor-pointer group relative"
-                onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/ob3_d5abd297.jpg`)}
+                onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/ob3_d5abd297.webp`)}
                 title="Click to enlarge obituary cutting: Musician's Death"
               >
                 <img
-                  src={`${import.meta.env.BASE_URL}assets/aistudio/ob3_d5abd297.jpg`}
+                  src={`${import.meta.env.BASE_URL}assets/aistudio/ob3_d5abd297.webp`}
                   alt="Newspaper obituary portrait: Musician's Death — Mr. Walter Cecil Macfarren"
                   className="max-w-full max-h-[360px] w-auto h-auto object-contain grayscale contrast-105 group-hover:scale-102 transition-transform duration-200"
                   referrerPolicy="no-referrer"
