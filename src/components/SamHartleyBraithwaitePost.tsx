@@ -64,7 +64,7 @@ export const SamHartleyBraithwaitePost: React.FC<SamHartleyBraithwaitePostProps>
           </h1>
 
           <p className="font-times italic text-xl sm:text-2xl text-amber-950 max-w-2xl mx-auto leading-relaxed mt-3">
-            &ldquo;Orchestral colourist and etcher of dark, moody landscapes&rdquo;
+            &ldquo;Composer and artist&rdquo;
           </p>
         </header>
 

@@ -93,7 +93,7 @@ export const TO_FOLLOW_ARTICLES: ToFollowArticle[] = [
     name: 'Sam Hartley Braithwaite',
     dates: '1883–1947',
     image: `${import.meta.env.BASE_URL}assets/aistudio/sam_hartley_braithwaite_portrait.webp`,
-    quote: '“Orchestral colourist and etcher of dark, moody landscapes”',
+    quote: '“Composer and artist”',
     notableWork: 'Elegy for Orchestra (1926)',
     tags: [
       'Sam Hartley Braithwaite',
