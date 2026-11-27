@@ -30,7 +30,7 @@ export const HomeColumns: React.FC<HomeColumnsProps> = ({
             <h2 className="font-serif text-xl sm:text-2xl font-bold text-stone-900 group-hover:text-amber-900 transition-colors tracking-tight">
               Featured Post
             </h2>
-            <span className="font-serif text-xs sm:text-sm font-semibold text-amber-900 group-hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">
+            <span className="font-serif text-xs sm:text-sm font-semibold text-amber-900 group-hover:text-amber-950 no-underline transition-colors whitespace-nowrap shrink-0">
               Read article
             </span>
           </div>
@@ -51,10 +51,7 @@ export const HomeColumns: React.FC<HomeColumnsProps> = ({
                 Percy Pitt
               </h3>
               <p className="font-mono text-xs text-stone-500 tabular-nums mt-0.5">
-                1869–1932 &middot; 1 Audio Realisation
-              </p>
-              <p className="font-times italic text-sm sm:text-base text-amber-900 leading-snug mt-2">
-                &ldquo;A life on the podium, a composer in the shadows&rdquo;
+                1869–1932
               </p>
             </div>
           </div>
@@ -74,11 +71,14 @@ export const HomeColumns: React.FC<HomeColumnsProps> = ({
           className="group flex flex-col text-left bg-white border border-stone-300 hover:border-amber-900/60 rounded-xl p-4 sm:p-5 shadow-[0_14px_32px_-4px_rgba(28,25,23,0.42),0_6px_14px_-2px_rgba(28,25,23,0.28)] transition-colors cursor-pointer h-full"
           title="Open Archive section"
         >
-          <div className="flex items-baseline justify-between border-b border-stone-200 pb-2.5 mb-4 w-full">
+          <div className="flex items-baseline justify-between gap-2 border-b border-stone-200 pb-2.5 mb-4 w-full">
             <h2 className="font-serif text-xl sm:text-2xl font-bold text-stone-900 group-hover:text-amber-900 transition-colors tracking-tight">
-              Archive
+              Archive{' '}
+              <span className="font-normal text-stone-500 text-base sm:text-lg">
+                &ndash; Complete works
+              </span>
             </h2>
-            <span className="font-serif text-xs sm:text-sm font-semibold text-amber-900 group-hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">
+            <span className="font-serif text-xs sm:text-sm font-semibold text-amber-900 group-hover:text-amber-950 no-underline transition-colors whitespace-nowrap shrink-0">
               View all ({ARCHIVE_ARTICLES.length})
             </span>
           </div>
@@ -102,8 +102,8 @@ export const HomeColumns: React.FC<HomeColumnsProps> = ({
                   <div className="font-serif text-base sm:text-lg font-bold text-stone-900 group-hover:text-amber-900 transition-colors leading-snug truncate">
                     {article.name}
                   </div>
-                  <p className="font-times italic text-xs sm:text-sm text-amber-900 leading-snug mt-1 line-clamp-2">
-                    {article.quote}
+                  <p className="font-mono text-xs text-stone-500 tabular-nums mt-0.5">
+                    {article.dates}
                   </p>
                 </div>
               </div>
@@ -118,11 +118,14 @@ export const HomeColumns: React.FC<HomeColumnsProps> = ({
           className="group flex flex-col text-left bg-white border border-stone-300 hover:border-amber-900/60 rounded-xl p-4 sm:p-5 shadow-[0_14px_32px_-4px_rgba(28,25,23,0.42),0_6px_14px_-2px_rgba(28,25,23,0.28)] transition-colors cursor-pointer h-full"
           title="Open To Follow section"
         >
-          <div className="flex items-baseline justify-between border-b border-stone-200 pb-2.5 mb-4 w-full">
+          <div className="flex items-baseline justify-between gap-2 border-b border-stone-200 pb-2.5 mb-4 w-full">
             <h2 className="font-serif text-xl sm:text-2xl font-bold text-stone-900 group-hover:text-amber-900 transition-colors tracking-tight">
-              To Follow
+              To Follow{' '}
+              <span className="font-normal text-stone-500 text-base sm:text-lg">
+                &ndash; Samples only
+              </span>
             </h2>
-            <span className="font-serif text-xs sm:text-sm font-semibold text-amber-900 group-hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">
+            <span className="font-serif text-xs sm:text-sm font-semibold text-amber-900 group-hover:text-amber-950 no-underline transition-colors whitespace-nowrap shrink-0">
               View all ({TO_FOLLOW_ARTICLES.length})
             </span>
           </div>
@@ -146,8 +149,8 @@ export const HomeColumns: React.FC<HomeColumnsProps> = ({
                   <div className="font-serif text-base sm:text-lg font-bold text-stone-900 group-hover:text-amber-900 transition-colors leading-snug truncate">
                     {article.name}
                   </div>
-                  <p className="font-times italic text-xs sm:text-sm text-amber-900 leading-snug mt-1 line-clamp-2">
-                    {article.quote}
+                  <p className="font-mono text-xs text-stone-500 tabular-nums mt-0.5">
+                    {article.dates}
                   </p>
                 </div>
               </div>

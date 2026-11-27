@@ -20,10 +20,10 @@ export const ComposerModal: React.FC<ComposerModalProps> = ({
   if (!composer) return null;
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-stone-950/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 lg:p-10 animate-in fade-in duration-200">
-      <div className="bg-[#FBF9F5] border border-stone-300 rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative text-stone-900">
-        {/* Sticky top close bar */}
-        <div className="sticky top-0 z-20 bg-[#FBF9F5]/95 backdrop-blur-sm px-6 py-4 border-b border-stone-200 flex items-center justify-between">
+    <div className="fixed inset-0 z-50 bg-stone-950/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 lg:p-10 animate-in fade-in duration-200">
+      <div className="bg-[#FBF9F5] border border-stone-300 rounded-lg max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl relative text-stone-900">
+        {/* Pinned top close bar */}
+        <div className="bg-[#FBF9F5]/95 backdrop-blur-sm px-6 py-4 border-b border-stone-200 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2 text-xs font-serif uppercase tracking-widest text-amber-900">
             <span>Archival Page</span>
             <span aria-hidden="true" className="text-stone-400">·</span>
@@ -59,6 +59,7 @@ export const ComposerModal: React.FC<ComposerModalProps> = ({
         </div>
 
         {/* Modal Body */}
+        <div className="overflow-y-auto flex-1">
         <div className="p-6 sm:p-8 space-y-8">
           {/* Top Profile Header: Portrait + Core Identity */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
@@ -256,6 +257,7 @@ export const ComposerModal: React.FC<ComposerModalProps> = ({
           >
             Close Page
           </button>
+        </div>
         </div>
       </div>
     </div>

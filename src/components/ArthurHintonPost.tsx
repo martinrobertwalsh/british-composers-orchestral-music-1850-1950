@@ -2,47 +2,6 @@ import React, { useState } from 'react';
 import { Volume2, ArrowUp, ArrowLeft, ZoomIn, X } from 'lucide-react';
 import { QuaversIcon } from './QuaversIcon';
 
-interface HintonWork {
-  id: string;
-  title: string;
-  date: string;
-  targetSectionId?: string;
-}
-
-const HINTON_ORCHESTRAL_WORKS: HintonWork[] = [
-  {
-    id: 'romance-d-major',
-    title: 'Romance in D major',
-    date: '1889',
-  },
-  {
-    id: 'lancelot-and-guinevere',
-    title: 'Lancelot and Guinevere',
-    date: '1892',
-    targetSectionId: 'hinton-lancelot-section',
-  },
-  {
-    id: 'symphony-1-bb-major',
-    title: 'Symphony No. 1 in B-flat major',
-    date: '1894',
-  },
-  {
-    id: 'symphony-2-c-minor',
-    title: 'Symphony No. 2 in C minor',
-    date: '1901',
-  },
-  {
-    id: 'six-sketches-endymion',
-    title: 'Six Sketches from Endymion',
-    date: '1907',
-  },
-  {
-    id: 'piano-concerto-d-minor',
-    title: 'Piano Concerto in D minor',
-    date: '1920',
-  },
-];
-
 interface ArthurHintonPostProps {
   onBack?: () => void;
   isFeatured?: boolean;
@@ -78,13 +37,9 @@ export const ArthurHintonPost: React.FC<ArthurHintonPostProps> = ({
 
         {/* Post Title & Subtitle */}
         <header className="text-center mb-8 pb-6 border-b border-stone-200">
-          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stone-900 mb-3 text-balance">
+          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stone-900 text-balance">
             Arthur Hinton (1869–1941)
           </h1>
-
-          <p className="font-times italic text-xl sm:text-2xl text-amber-950 max-w-2xl mx-auto leading-relaxed mt-3">
-            &ldquo;A forgotten voice of British Romanticism.&rdquo;
-          </p>
         </header>
 
         {/* Section 1: Biography */}
@@ -168,67 +123,7 @@ export const ArthurHintonPost: React.FC<ArthurHintonPostProps> = ({
           </div>
         </section>
 
-        {/* Section 2: Orchestral Work List */}
-        <section id="hinton-works-table" className="mt-10 pt-6 border-t-2 border-stone-300/70">
-          <div className="mb-3 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-stone-900 leading-tight">
-              Orchestral work list
-            </h2>
-            <p className="font-serif italic text-stone-700 text-lg sm:text-xl sm:text-right">
-              Showing only surviving scores MS or published
-            </p>
-          </div>
-
-          {/* Works Table */}
-          <div className="bg-white border-2 border-stone-300 rounded-lg shadow-sm overflow-hidden">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
-                <thead>
-                  <tr className="bg-[#2A2621] text-stone-200 font-serif text-sm tracking-wider uppercase border-b border-stone-300">
-                    <th className="py-2.5 px-4 sm:px-6 font-semibold">Work</th>
-                    <th className="py-2.5 px-4 sm:px-6 font-semibold text-right">Date</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-stone-200 text-sm font-sans">
-                  {HINTON_ORCHESTRAL_WORKS.map((work) => (
-                    <tr key={work.id} className="hover:bg-amber-50/60 transition-colors">
-                      <td className="py-2.5 px-4 sm:px-6">
-                        {work.targetSectionId ? (
-                          <button
-                            type="button"
-                            onClick={() => scrollToSection(work.targetSectionId!)}
-                            className="inline-flex items-center gap-2 text-left font-serif text-base sm:text-lg text-black hover:text-amber-950 font-bold transition-all cursor-pointer group"
-                            title={`Jump to ${work.title}`}
-                          >
-                            <span>{work.title}</span>
-                            <Volume2 className="w-4 h-4 text-amber-900 shrink-0 group-hover:scale-110 transition-transform" />
-                          </button>
-                        ) : (
-                          <span className="font-serif text-base sm:text-lg text-stone-900 font-semibold">
-                            {work.title}
-                          </span>
-                        )}
-                      </td>
-                      <td className="py-2.5 px-4 sm:px-6 font-serif text-base sm:text-lg text-stone-700 text-right tabular-nums whitespace-nowrap align-top">
-                        {work.date}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          {/* Missing Scores Note Under Table */}
-          <p className="mt-5 sm:mt-6 text-base sm:text-lg font-serif text-stone-800 leading-relaxed">
-            <span className="font-mono font-bold uppercase tracking-wider text-xs sm:text-sm text-stone-900 mr-2">
-              MISSING SCORES:
-            </span>
-            Porphyria&rsquo;s Lover (1909)
-          </p>
-        </section>
-
-        {/* Section 3: Work Page — Lancelot and Guinevere (1892) */}
+        {/* Section 2: Work Page — Lancelot and Guinevere (1892) */}
         <section
           id="hinton-lancelot-section"
           className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20"

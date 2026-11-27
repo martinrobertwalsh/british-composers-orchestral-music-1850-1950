@@ -1,44 +1,12 @@
 import React, { useState } from 'react';
-import { Volume2, ArrowUp, ZoomIn, X, ArrowLeft } from 'lucide-react';
+import { Volume2, ArrowUp, ZoomIn, X, ArrowLeft, BookOpen, PenLine } from 'lucide-react';
 import { QuaversIcon } from './QuaversIcon';
+import { HolePunchMargin } from './HolePunchMargin';
+import { ListenToItAllLink } from './ListenToItAllLink';
 import { FramedYouTubePlayer } from './FramedYouTubePlayer';
 import { useYouTubeWorkPlayer } from '../utils/youtubePlayer';
 
 const CUSINS_YT_VIDEO_ID = 'pvvFYxvHnJk';
-
-interface CusinsWork {
-  id: string;
-  title: string;
-  date: string;
-  note?: string;
-  hasDedicatedPage?: boolean;
-}
-
-const CUSINS_ORCHESTRAL_WORKS: CusinsWork[] = [
-  {
-    id: 'les-travailleurs-de-la-mer',
-    title: 'Les Travailleurs de la mer — Concert Overture',
-    date: '1869',
-    note: 'After the novel by Victor Hugo · Published alongside Love’s Labour’s Lost',
-    hasDedicatedPage: true,
-  },
-  {
-    id: 'loves-labours-lost',
-    title: 'Love’s Labour’s Lost — Concert Overture',
-    date: '1875',
-    note: 'Published as a companion pair with Les Travailleurs de la mer',
-  },
-  {
-    id: 'piano-concerto-a-minor',
-    title: 'Piano Concerto in A minor',
-    date: '1866',
-  },
-  {
-    id: 'symphony-c-major',
-    title: 'Symphony in C major',
-    date: 'c. 1890',
-  },
-];
 
 interface WilliamGeorgeCusinsPostProps {
   onBack?: () => void;
@@ -52,6 +20,10 @@ export const WilliamGeorgeCusinsPost: React.FC<WilliamGeorgeCusinsPostProps> = (
   const [activeImageModal, setActiveImageModal] = useState<string | null>(null);
   const travailleursPlayer = useYouTubeWorkPlayer(CUSINS_YT_VIDEO_ID);
   const cusinsPortrait = `${import.meta.env.BASE_URL}assets/aistudio/cusins_portrait_bw.webp?v=4`;
+
+  const seekAudio = (seconds: number) => {
+    travailleursPlayer.seekWithFade(seconds);
+  };
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
@@ -76,13 +48,9 @@ export const WilliamGeorgeCusinsPost: React.FC<WilliamGeorgeCusinsPostProps> = (
 
         {/* Post Title & Subtitle */}
         <header className="text-center mb-8 pb-6 border-b border-stone-200">
-          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stone-900 mb-3 text-balance">
+          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stone-900 text-balance">
             William George Cusins (1833–1893)
           </h1>
-
-          <p className="font-times italic text-xl sm:text-2xl text-amber-950 max-w-2xl mx-auto leading-relaxed mt-3">
-            &ldquo;Master of the Queen&rsquo;s Musick&rdquo;
-          </p>
         </header>
 
         {/* Section 1: Biography */}
@@ -164,64 +132,7 @@ export const WilliamGeorgeCusinsPost: React.FC<WilliamGeorgeCusinsPostProps> = (
           </div>
         </section>
 
-        {/* Section 2: Orchestral Work List */}
-        <section id="cusins-works-table" className="mt-10 pt-6 border-t-2 border-stone-300/70">
-          <div className="mb-3 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-stone-900 leading-tight">
-              Orchestral work list
-            </h2>
-            <p className="font-serif italic text-stone-700 text-lg sm:text-xl sm:text-right">
-              Showing only surviving scores MS or published
-            </p>
-          </div>
-
-          {/* Works Table */}
-          <div className="bg-white border-2 border-stone-300 rounded-lg shadow-sm overflow-hidden">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
-                <thead>
-                  <tr className="bg-[#2A2621] text-stone-200 font-serif text-sm tracking-wider uppercase border-b border-stone-300">
-                    <th className="py-2.5 px-4 sm:px-6 font-semibold">Work</th>
-                    <th className="py-2.5 px-4 sm:px-6 font-semibold text-right">Date</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-stone-200 text-sm font-sans">
-                  {CUSINS_ORCHESTRAL_WORKS.map((work) => (
-                    <tr key={work.id} className="hover:bg-amber-50/60 transition-colors">
-                      <td className="py-2.5 px-4 sm:px-6">
-                        {work.hasDedicatedPage ? (
-                          <button
-                            type="button"
-                            onClick={() => scrollToSection('cusins-travailleurs-section')}
-                            className="inline-flex items-center gap-2 text-left font-serif text-base sm:text-lg text-black hover:text-amber-950 font-bold transition-all cursor-pointer group"
-                            title={`Jump to ${work.title}`}
-                          >
-                            <span>{work.title}</span>
-                            <Volume2 className="w-4 h-4 text-amber-900 shrink-0 group-hover:scale-110 transition-transform" />
-                          </button>
-                        ) : (
-                          <span className="font-serif text-base sm:text-lg text-stone-900 font-semibold">
-                            {work.title}
-                          </span>
-                        )}
-                        {work.note && (
-                          <div className="text-xs font-serif italic text-stone-600 mt-0.5">
-                            {work.note}
-                          </div>
-                        )}
-                      </td>
-                      <td className="py-2.5 px-4 sm:px-6 font-serif text-base sm:text-lg text-stone-700 text-right tabular-nums whitespace-nowrap align-top">
-                        {work.date}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
-        {/* Section 3: Work Spotlight — Les Travailleurs de la mer (1869) */}
+        {/* Section 2: Work Spotlight — Les Travailleurs de la mer (1869) */}
         <section
           id="cusins-travailleurs-section"
           className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20"
@@ -242,18 +153,6 @@ export const WilliamGeorgeCusinsPost: React.FC<WilliamGeorgeCusinsPostProps> = (
                 </>
               }
             />
-
-            <div className="mt-4 flex justify-center">
-              <button
-                type="button"
-                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-white hover:bg-stone-100 text-stone-700 hover:text-amber-900 border border-stone-300 rounded-md font-mono text-xs font-semibold tracking-wider uppercase shadow-2xs transition-colors cursor-pointer"
-                title="Read from the top while you listen"
-              >
-                <ArrowUp className="w-3.5 h-3.5 text-amber-900" />
-                <span>READ FROM THE TOP WHILE YOU LISTEN</span>
-              </button>
-            </div>
           </div>
 
           <div className="font-serif text-stone-800 text-lg sm:text-xl leading-relaxed space-y-6 text-left">
@@ -264,6 +163,66 @@ export const WilliamGeorgeCusinsPost: React.FC<WilliamGeorgeCusinsPostProps> = (
             <p>
               It tells the story of Gilliatt, a solitary fisherman on the Isle of Guernsey, who falls in love with Deruchette, the niece of wealthy shipowner Lethierry. When Lethierry&rsquo;s steamship, the <em>Durande</em>, is wrecked, Deruchette promises to marry whoever can salvage the ship&rsquo;s engine. Gilliatt, driven by his love for her, undertakes the dangerous task, battling the sea and his own inner demons, only to discover that Deruchette&rsquo;s affections have unknowingly shifted to the new rector, Caudray. Despite this, Gilliatt selflessly ensures their happiness, ultimately sacrificing himself to the sea.
             </p>
+
+            {/* Section Heading: Some notes in passing ... */}
+            <div className="flex items-center gap-2.5 pt-2">
+              <h3 className="font-serif italic text-xl sm:text-2xl font-bold text-amber-950 tracking-tight">
+                Some notes in passing ...
+              </h3>
+              <span className="inline-flex items-center text-amber-900" aria-label="Book with pen">
+                <BookOpen className="w-5 h-5 text-amber-900" />
+                <PenLine className="w-4 h-4 text-amber-800 -ml-1" />
+              </span>
+            </div>
+
+            {/* Notes on White Paper with Hole-Punched Left Margin */}
+            <div className="my-5 relative bg-white border border-stone-300 rounded-md shadow-sm font-serif font-normal text-stone-900 text-lg sm:text-xl leading-relaxed pl-12 sm:pl-16 pr-5 sm:pr-7 py-5 sm:py-6 space-y-4 text-left overflow-hidden">
+              {/* Hole Punches in Left Margin */}
+              <HolePunchMargin />
+
+              {/* Vertical Brown Margin Line */}
+              <div
+                className="absolute left-8 sm:left-10 -top-1 -bottom-1 w-[1.5px] bg-amber-800/40 pointer-events-none"
+                aria-hidden="true"
+              />
+
+              <p className="text-left m-0">
+                A barren, lifeless landscape is revealed{' '}
+                <button
+                  type="button"
+                  onClick={() => travailleursPlayer.playFromStart()}
+                  className="whitespace-nowrap font-['Arial',sans-serif] text-[0.78em] font-bold text-amber-900 hover:text-amber-700 transition-colors cursor-pointer align-baseline"
+                  title="Jump to 00:00 in Les Travailleurs de la mer audio"
+                >
+                  (00:00)
+                </button>
+                . But the wild beauty of the island is heard in a gorgeous duet between the violins and cellos{' '}
+                <button
+                  type="button"
+                  onClick={() => seekAudio(85)}
+                  className="whitespace-nowrap font-['Arial',sans-serif] text-[0.78em] font-bold text-amber-900 hover:text-amber-700 transition-colors cursor-pointer align-baseline"
+                  title="Jump to 01:25 in Les Travailleurs de la mer audio"
+                >
+                  (01:25)
+                </button>
+                . The storm takes shape with full brass and the upper woodwind shaping flecks of spray{' '}
+                <button
+                  type="button"
+                  onClick={() => seekAudio(380)}
+                  className="whitespace-nowrap font-['Arial',sans-serif] text-[0.78em] font-bold text-amber-900 hover:text-amber-700 transition-colors cursor-pointer align-baseline"
+                  title="Jump to 06:20 in Les Travailleurs de la mer audio"
+                >
+                  (06:20)
+                </button>
+                .
+              </p>
+
+              <ListenToItAllLink
+                targetId="cusins-travailleurs-section"
+                onPlayFromStart={travailleursPlayer.playFromStart}
+                isPlaying={travailleursPlayer.isPlaying}
+              />
+            </div>
           </div>
         </section>
 

@@ -1,6 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { SPEER_ORCHESTRAL_WORKS, SpeerWork } from '../data/speerData';
-import { BookOpen, Volume2, ZoomIn, PenLine, ArrowLeft, ArrowUp, X, ExternalLink } from 'lucide-react';
+import { BookOpen, Volume2, ZoomIn, PenLine, ArrowLeft, ArrowUp, X, Quote, Newspaper } from 'lucide-react';
 import { QuaversIcon } from './QuaversIcon';
 import { HolePunchMargin } from './HolePunchMargin';
 import { ListenToItAllLink } from './ListenToItAllLink';
@@ -16,8 +15,9 @@ interface WilliamSpeerPostProps {
 }
 
 export const WilliamSpeerPost: React.FC<WilliamSpeerPostProps> = ({ onBack, isFeatured = false }) => {
-  const [selectedWork, setSelectedWork] = useState<SpeerWork | null>(null);
   const [activeImageModal, setActiveImageModal] = useState<string | null>(null);
+  const [showHartPopup, setShowHartPopup] = useState<boolean>(false);
+  const [showObituaryPopup, setShowObituaryPopup] = useState<boolean>(false);
   const pauseNocturneRef = useRef<() => void>(() => {});
   const rhapsodyPlayer = useYouTubeWorkPlayer(SPEER_RHAPSODY_YT_VIDEO_ID, () => {
     pauseNocturneRef.current();
@@ -55,14 +55,9 @@ export const WilliamSpeerPost: React.FC<WilliamSpeerPostProps> = ({ onBack, isFe
 
         {/* Post Title */}
         <header className="text-center mb-8 pb-6 border-b border-stone-200">
-          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stone-900 mb-3">
+          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stone-900">
             William Henry Speer (1863–1937)
           </h1>
-
-          {/* Subtitle / Quote */}
-          <p className="font-times italic text-xl sm:text-2xl text-amber-900 max-w-2xl mx-auto leading-relaxed mt-3">
-            &ldquo;In the shadow of the Malverns and Elgar&rdquo;
-          </p>
         </header>
 
         {/* William Speer Photo on Left & Compact Audio Realisations + Opening Paragraph on Right */}
@@ -142,135 +137,21 @@ export const WilliamSpeerPost: React.FC<WilliamSpeerPostProps> = ({ onBack, isFe
             His working life included church appointments, notably at Bexhill from 1903, but he composed regularly and as well as a large amount of choral/organ music a substantial body of his output extended into the concert hall.
           </p>
 
-          <p>
-            Caroline Hart, grand-daughter of William Henry Speer, has kindly provided some background on the life of her grandfather:
-          </p>
-
-          <blockquote className="my-8 p-6 sm:p-8 bg-white border-l-4 border-amber-800 border-y border-r border-stone-200 rounded-r shadow-xs space-y-4">
-            <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
-              &ldquo;Too delicate to go to school for long, young William retreated into the study of music, and his wealthy father, Alfred Miles Speer, had an organ installed in the Priory, the family home in Malvern. William began to play it at the age of seven and gave organ recitals at the Priory which were &lsquo;much admired&rsquo;.&rdquo;
-            </p>
-
-            <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
-              &ldquo;It would seem unlikely that William was untouched by the musical trends of the time. The Three Choirs Festival in the cathedrals of Gloucester, Hereford and Worcester would have sharpened his awareness of the great choral traditions that were being upheld there. He also could not have been unaware of the growing influence of Elgar who was living in and around Malvern and pedalling precariously around the Worcestershire lanes on his new bicycle.&rdquo;
-            </p>
-
-            <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
-              &ldquo;In 1887 William married Marion Estridge, daughter of the late Rev. Henry Estridge. It is said that the bells of the Priory Church &lsquo;rang merry peals, and the town was quite gay&rsquo;. The service was fully choral throughout, and included a musical rendering of <em>Deus Misereatur</em>, composed by the bridegroom. It is said that she did not take his composing efforts very seriously.&rdquo;
-            </p>
-
-            <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
-              &ldquo;Undaunted, William carried on. As Richard Bratby has written in 2018 after attending the Three Choirs Festival, &lsquo;(You) .. sense distantly, the atmosphere of tradition, celebration and inspired amateurism in which 19th century British music struggled to remake itself.&rsquo; Only the outsider, Edward Elgar, would really succeed in breaking through with his <em>Dream of Gerontius</em>. As Bratby says, with Parry, Smyth and Stanford, one eye was always looking cautiously to Germany for approval, and William Henry falls squarely into the category of minor composers working in this vein.&rdquo;
-            </p>
-
-            <div className="flex flex-col sm:flex-row gap-5 items-start">
-              <div
-                className="w-32 sm:w-36 shrink-0 mx-auto sm:mx-0 p-1.5 bg-stone-50 border border-stone-300 rounded shadow-2xs cursor-pointer group relative"
-                onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/speer_photo_68fbde93.webp`)}
-                title="Click to enlarge photograph"
-              >
-                <div className="overflow-hidden rounded-xs aspect-3/4 bg-stone-100">
-                  <img
-                    src={`${import.meta.env.BASE_URL}assets/aistudio/speer_photo_68fbde93.webp`}
-                    alt="Dr. William Henry Speer and Marion Speer in the garden"
-                    className="w-full h-full object-cover brightness-105 group-hover:scale-102 transition-transform duration-200"
-                    referrerPolicy="no-referrer"
-                  />
-                </div>
-                <div className="absolute inset-1.5 bg-stone-950/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center rounded-xs">
-                  <span className="bg-stone-900/90 text-white text-[11px] px-2 py-0.5 rounded flex items-center gap-1 font-sans">
-                    <ZoomIn className="w-3 h-3" /> Enlarge
-                  </span>
-                </div>
-              </div>
-
-              <p className="flex-1 font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
-                &ldquo;Because I never knew either grandparent and because my parents divorced when I was three, Malvern, the Victorian musical traditions and William&apos;s work passed me by completely. I even went to school in Bexhill unaware that William had for many years lived in St Leonard&apos;s and been the choirmaster and organist of St Peter&apos;s Church, Bexhill, where he drew up a list of twelve draconian rules for the choirboys which would suggest that he was strict.&rdquo;
-              </p>
-            </div>
-
-            <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
-              &ldquo;I cannot remember what prompted me to start researching my grandfather&apos;s life and music. I started by going to the Bodleian, where the manuscripts were lodged, and subsequently visited Malvern to see the family house and tomb. But I was conscious that the music had fallen completely into abeyance, seldom played, somewhere on the patronised Late Romantic timespan that held little interest to anyone.&rdquo;
-            </p>
-
-            <footer className="mt-4 pt-3 border-t border-stone-200 text-xs font-mono uppercase tracking-widest text-amber-900 font-semibold not-italic">
-              — Caroline Hart
-            </footer>
-          </blockquote>
+          <div className="my-6 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowHartPopup(true)}
+              className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-amber-50/80 text-amber-900 hover:text-amber-950 border border-stone-300 hover:border-amber-800/60 rounded-md font-serif text-sm sm:text-base font-semibold shadow-2xs transition-colors cursor-pointer no-underline"
+            >
+              <Quote className="w-4 h-4 shrink-0 text-amber-800" />
+              <span>Recollections of Caroline Hart</span>
+            </button>
+          </div>
 
           <p className="mt-6">
             Grove records Bournemouth Symphony Concert performances of his Rhapsody in E-flat, Festival Overture and Symphony in E-flat. The symphony received its first performance on 5 March 1906, when Dan Godfrey conducted the Bournemouth Municipal Orchestra; this score is sadly lost to us. His choral ballad <em>The Jackdaw of Rheims</em> was also widely performed.
           </p>
         </div>
-
-        {/* Orchestral Work List Section */}
-        <section id="speer-works" className="mt-10 pt-6 border-t-2 border-stone-300/70 scroll-mt-20">
-          <div className="mb-3 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-stone-900 leading-tight">
-              Orchestral work list
-            </h2>
-            <p className="font-serif italic text-stone-700 text-lg sm:text-xl sm:text-right">
-              Showing only surviving scores MS or published
-            </p>
-          </div>
-
-          {/* Works Table */}
-          <div className="bg-white border-2 border-stone-300 rounded-lg shadow-sm overflow-hidden">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
-                <thead>
-                  <tr className="bg-[#2A2621] text-stone-200 font-serif text-sm tracking-wider uppercase border-b border-stone-300">
-                    <th className="py-2 px-4 sm:px-6 font-semibold">Work</th>
-                    <th className="py-2 px-4 sm:px-6 font-semibold text-right">Date</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-stone-200 text-sm font-sans">
-                  {SPEER_ORCHESTRAL_WORKS.map((work) => {
-                    return (
-                      <tr
-                        key={work.id}
-                        className="hover:bg-amber-50/60 transition-colors"
-                      >
-                        {/* Work Title */}
-                        <td className="py-2 px-4 sm:px-6">
-                          {work.hasDedicatedPage ? (
-                            <button
-                              type="button"
-                              onClick={() => scrollToSection(work.targetSectionId || 'speer-nocturne-workpage')}
-                              className="inline-flex items-center gap-2 text-left font-serif text-lg sm:text-xl text-black hover:text-amber-950 font-bold transition-all cursor-pointer group"
-                              title={`Click to view ${work.title} work page and audio`}
-                            >
-                              <span>{work.title}</span>
-                              <Volume2 className="w-4 h-4 text-amber-900 shrink-0 group-hover:scale-110 transition-transform" />
-                            </button>
-                          ) : (
-                            <span className="font-serif text-base sm:text-lg text-stone-900 font-semibold">
-                              {work.title}
-                            </span>
-                          )}
-                        </td>
-
-                        {/* Date */}
-                        <td className="py-2 px-4 sm:px-6 font-serif text-base sm:text-lg text-stone-700 text-right tabular-nums">
-                          {work.date}
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          {/* Missing Scores Note Under Table */}
-          <p className="mt-5 sm:mt-6 text-base sm:text-lg font-serif text-stone-800 leading-relaxed">
-            <span className="font-mono font-bold uppercase tracking-wider text-xs sm:text-sm text-stone-900 mr-2">
-              MISSING SCORE:
-            </span>
-            Symphony in E&#9837;
-          </p>
-
-        </section>
 
         {/* Section: Work Page — Rhapsody in Eb */}
         <section id="speer-rhapsody-workpage" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
@@ -290,18 +171,6 @@ export const WilliamSpeerPost: React.FC<WilliamSpeerPostProps> = ({ onBack, isFe
                 </>
               }
             />
-
-            <div className="mt-4 flex justify-center">
-              <button
-                type="button"
-                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-white hover:bg-stone-100 text-stone-700 hover:text-amber-900 border border-stone-300 rounded-md font-mono text-xs font-semibold tracking-wider uppercase shadow-2xs transition-colors cursor-pointer"
-                title="Read from the top while you listen"
-              >
-                <ArrowUp className="w-3.5 h-3.5 text-amber-900" />
-                <span>READ FROM THE TOP WHILE YOU LISTEN</span>
-              </button>
-            </div>
           </div>
 
           {/* Musical Analysis — Rhapsody in Eb */}
@@ -413,79 +282,8 @@ export const WilliamSpeerPost: React.FC<WilliamSpeerPostProps> = ({ onBack, isFe
                 isPlaying={rhapsodyPlayer.isPlaying}
               />
             </div>
-
-            {/* Archival Title Page & Manuscript Score Excerpt Full-Width Side by Side */}
-            <div className="mt-8 mb-6 pt-2 w-full grid grid-cols-1 sm:grid-cols-[167fr_240fr] gap-4 items-stretch">
-              {/* Manuscript Title Page */}
-              <figure className="p-2 sm:p-2.5 bg-[#FAF7F0] border-2 border-stone-300/90 rounded-lg shadow-sm text-center flex flex-col justify-between">
-                <div
-                  className="overflow-hidden rounded border border-stone-300 bg-stone-100 w-full flex-1 cursor-pointer group relative"
-                  onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/Title_page_6cba544c.webp`)}
-                  title="Click to enlarge Rhapsody in E flat manuscript title page"
-                >
-                  <img
-                    src={`${import.meta.env.BASE_URL}assets/aistudio/Title_page_6cba544c.webp`}
-                    alt="Rhapsody in E flat for Orchestra by William H. Speer — manuscript title page"
-                    className="w-full h-full object-cover block group-hover:scale-102 transition-transform duration-200"
-                    referrerPolicy="no-referrer"
-                  />
-                  <div className="absolute inset-0 bg-stone-950/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                    <span className="bg-stone-900/90 text-white text-xs px-2.5 py-1 rounded-full flex items-center gap-1 font-sans">
-                      <ZoomIn className="w-3.5 h-3.5" /> Enlarge
-                    </span>
-                  </div>
-                </div>
-                <figcaption className="mt-2 text-xs font-serif text-stone-600 italic">
-                  Manuscript title page for <em>Rhapsody in E&#9837;</em>
-                </figcaption>
-              </figure>
-
-              {/* Manuscript Score Excerpt */}
-              <figure className="p-2 sm:p-2.5 bg-[#FAF7F0] border-2 border-stone-300/90 rounded-lg shadow-sm text-center flex flex-col justify-between">
-                <div
-                  className="overflow-hidden rounded border border-stone-300 bg-stone-100 w-full flex-1 cursor-pointer group relative"
-                  onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/sample_rhapsody_c8e0c603.webp`)}
-                  title="Click to enlarge Rhapsody in E flat manuscript score excerpt"
-                >
-                  <img
-                    src={`${import.meta.env.BASE_URL}assets/aistudio/sample_rhapsody_c8e0c603.webp`}
-                    alt="Rhapsody in E flat by W. H. Speer — manuscript score excerpt"
-                    className="w-full h-full object-cover block group-hover:scale-102 transition-transform duration-200"
-                    referrerPolicy="no-referrer"
-                  />
-                  <div className="absolute inset-0 bg-stone-950/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                    <span className="bg-stone-900/90 text-white text-xs px-2.5 py-1 rounded-full flex items-center gap-1 font-sans">
-                      <ZoomIn className="w-3.5 h-3.5" /> Enlarge
-                    </span>
-                  </div>
-                </div>
-                <figcaption className="mt-2 text-xs font-serif text-stone-600 italic">
-                  Manuscript score excerpt from <em>Rhapsody in E&#9837;</em>
-                </figcaption>
-              </figure>
-            </div>
           </div>
 
-          {/* Back to work choice / top links */}
-          <div className="pt-4 flex items-center justify-center gap-6 text-center">
-            <button
-              type="button"
-              onClick={() => scrollToSection('speer-audio-selector')}
-              className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold tracking-wider text-stone-500 hover:text-amber-900 uppercase transition-colors cursor-pointer whitespace-nowrap"
-            >
-              <ArrowUp className="w-3.5 h-3.5" />
-              <span>Work Choice</span>
-            </button>
-            <span className="text-stone-300" aria-hidden="true">·</span>
-            <button
-              type="button"
-              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-              className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold tracking-wider text-stone-500 hover:text-amber-900 uppercase transition-colors cursor-pointer whitespace-nowrap"
-            >
-              <ArrowUp className="w-3.5 h-3.5" />
-              <span>Back to Top</span>
-            </button>
-          </div>
         </section>
 
         {/* Section: Work Page — Nocturne for strings */}
@@ -494,6 +292,10 @@ export const WilliamSpeerPost: React.FC<WilliamSpeerPostProps> = ({ onBack, isFe
             <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-stone-900 mb-4">
               Nocturne for strings (Op. 17)
             </h2>
+
+            <p className="font-serif text-stone-800 text-lg sm:text-xl leading-relaxed text-left mb-6 first-letter:text-5xl first-letter:font-bold first-letter:text-stone-900 first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:leading-none">
+              Speer&apos;s <em>Nocturne for strings</em> (Op. 17) is clearly a later work than all of his other remaining scores. There is a greater maturity and complexity in the writing; rich contrapuntal textures and long breathed lyrical melodies abound.
+            </p>
 
             {/* Embedded YouTube Recording */}
             <FramedYouTubePlayer
@@ -506,25 +308,10 @@ export const WilliamSpeerPost: React.FC<WilliamSpeerPostProps> = ({ onBack, isFe
                 </>
               }
             />
-
-            <div className="mt-4 flex justify-center">
-              <button
-                type="button"
-                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-white hover:bg-stone-100 text-stone-700 hover:text-amber-900 border border-stone-300 rounded-md font-mono text-xs font-semibold tracking-wider uppercase shadow-2xs transition-colors cursor-pointer"
-                title="Read from the top while you listen"
-              >
-                <ArrowUp className="w-3.5 h-3.5 text-amber-900" />
-                <span>READ FROM THE TOP WHILE YOU LISTEN</span>
-              </button>
-            </div>
           </div>
 
-          {/* Narrative & Musical Analysis */}
+          {/* Musical Analysis */}
           <div className="font-serif text-stone-800 text-lg sm:text-xl leading-relaxed space-y-6 my-8 text-left">
-            <p className="text-left first-letter:text-5xl first-letter:font-bold first-letter:text-stone-900 first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:leading-none">
-              Speer&apos;s <em>Nocturne for strings</em> (Op. 17) is clearly a later work than all of his other remaining scores. There is a greater maturity and complexity in the writing; rich contrapuntal textures and long breathed lyrical melodies abound.
-            </p>
 
             {/* Section Heading above Brown Accent Line */}
             <div className="flex items-center gap-2.5 pt-2">
@@ -570,56 +357,11 @@ export const WilliamSpeerPost: React.FC<WilliamSpeerPostProps> = ({ onBack, isFe
                 isPlaying={nocturnePlayer.isPlaying}
               />
             </div>
-
-            {/* Score Incipit: Nocturne for Strings (Op. 17) */}
-            <div className="mt-8 mb-6 pt-2">
-              <figure className="max-w-lg mx-auto p-2 sm:p-2.5 bg-[#FAF7F0] border-2 border-stone-300/90 rounded-lg shadow-sm text-center">
-                <div
-                  className="overflow-hidden rounded border border-stone-300 bg-stone-100 cursor-pointer group relative"
-                  onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/1st_page_acdcb2b8.webp`)}
-                  title="Click to enlarge Nocturne for strings score excerpt"
-                >
-                  <img
-                    src={`${import.meta.env.BASE_URL}assets/aistudio/1st_page_acdcb2b8.webp`}
-                    alt="Nocturne for Strings (Op. 17) by W. H. Speer - Opening score excerpt (bars 0–6)"
-                    className="w-full h-auto object-contain group-hover:scale-101 transition-transform duration-200"
-                  />
-                  <div className="absolute inset-0 bg-stone-950/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                    <span className="bg-stone-900/90 text-white text-xs px-2.5 py-1 rounded-full flex items-center gap-1 font-sans">
-                      <ZoomIn className="w-3.5 h-3.5" /> Enlarge
-                    </span>
-                  </div>
-                </div>
-                <figcaption className="mt-2 text-xs font-serif text-stone-600 italic">
-                  Opening score excerpt for William Henry Speer&apos;s <em>Nocturne for strings</em> (Op. 17), bars 0–6
-                </figcaption>
-              </figure>
-            </div>
           </div>
 
-          {/* Back to work choice / top links */}
-          <div className="pt-6 flex items-center justify-center gap-6 text-center">
-            <button
-              type="button"
-              onClick={() => scrollToSection('speer-audio-selector')}
-              className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold tracking-wider text-stone-500 hover:text-amber-900 uppercase transition-colors cursor-pointer whitespace-nowrap"
-            >
-              <ArrowUp className="w-3.5 h-3.5" />
-              <span>Work Choice</span>
-            </button>
-            <span className="text-stone-300" aria-hidden="true">·</span>
-            <button
-              type="button"
-              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-              className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold tracking-wider text-stone-500 hover:text-amber-900 uppercase transition-colors cursor-pointer whitespace-nowrap"
-            >
-              <ArrowUp className="w-3.5 h-3.5" />
-              <span>Back to Top</span>
-            </button>
-          </div>
         </section>
 
-        {/* Section: Obituary & The Funeral */}
+        {/* Section: Obituary */}
         <section id="speer-obituary" className="mt-14 pt-8 border-t border-stone-300/80 scroll-mt-20">
           <div className="text-left mb-4">
             <h2 className="font-serif text-lg sm:text-xl font-bold tracking-wider text-amber-900 uppercase">
@@ -627,37 +369,15 @@ export const WilliamSpeerPost: React.FC<WilliamSpeerPostProps> = ({ onBack, isFe
             </h2>
           </div>
 
-          <div className="bg-white border border-stone-300 rounded-md shadow-xs p-6 sm:p-8 font-serif text-stone-800 text-base sm:text-lg leading-relaxed space-y-5 text-left">
-            <p>
-              The death of Dr. W. H. Speer, of South Sheen, Brittany-road, St. Leonards, formerly organist of St. Peter&rsquo;s Church, Bexhill, occurred at Sidmouth at the age of 73.
-            </p>
-            <p>
-              In 1902 William took up the appointment of organist at Christ Church, High Wycombe, and a year later was appointed to a similar post at St. Peter&rsquo;s Bexhill, where his activities in the musical life of the town are still remembered. After some years there, Dr. Speer went to live in the country at Balcombe, Haywards Heath, eventually settling at St. Leonards, and becoming a churchwarden of Christ Church.
-            </p>
-            <p>
-              Composition was his first love, and he was never so happy as when engaged in the fashioning of some musical work. He wrote voluminously for orchestra, chorus, and in practically every branch of composition, including chamber music, in which genre he composed a fine string quartet at St. Leonards.
-            </p>
-            <p>
-              The passing of William Speer is a real and serious loss, not only to his personal friends, but to the cause of music to which he so richly contributed.
-            </p>
-
-            <div className="pt-5 mt-6 border-t border-stone-200">
-              <h3 className="font-mono text-sm sm:text-base font-bold tracking-widest text-amber-900 uppercase mb-4">
-                THE FUNERAL
-              </h3>
-              <div className="space-y-4">
-                <p>
-                  The funeral took place on Wednesday. The coffin was taken to St. Matthias Church, Malvern Link, on the previous evening, and a watch was kept. Requiem Mass was celebrated early on Wednesday morning, and was followed by Absolutions of the Dead.
-                </p>
-                <p>
-                  There were many beautiful floral tributes, including a cross from the widow and family, and another from the clergy, churchwardens, sidesmen and congregation of Christ Church, St. Leonards.
-                </p>
-              </div>
-            </div>
-
-            <p className="pt-4 mt-6 border-t border-stone-200 font-serif text-xs sm:text-sm font-bold tracking-wider text-amber-900 uppercase">
-              Bexhill-on-Sea Observer — May 1937
-            </p>
+          <div className="flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowObituaryPopup(true)}
+              className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-amber-50/80 text-amber-900 hover:text-amber-950 border border-stone-300 hover:border-amber-800/60 rounded-md font-serif text-sm sm:text-base font-semibold shadow-2xs transition-colors cursor-pointer no-underline"
+            >
+              <Newspaper className="w-4 h-4 shrink-0 text-amber-800" />
+              <span>Obituary Notice</span>
+            </button>
           </div>
 
           {/* Side-by-side Archival Plates: Speer Memorial Library Cutting & Dr. and Mrs. Speer */}
@@ -736,44 +456,187 @@ export const WilliamSpeerPost: React.FC<WilliamSpeerPostProps> = ({ onBack, isFe
         </p>
       </div>
 
+      {/* Caroline Hart Memoir Pop-up */}
+      {showHartPopup && (
+        <div
+          className="fixed inset-0 z-50 bg-stone-950/80 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-200 cursor-pointer"
+          onClick={() => setShowHartPopup(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="hart-memoir-modal-title"
+        >
+          <div
+            className="bg-[#FAF8F5] border-2 border-[#765B37] rounded-lg max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl relative cursor-default overflow-hidden text-left"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between px-5 py-3.5 bg-white border-b border-stone-200 shrink-0 gap-3">
+              <h3
+                id="hart-memoir-modal-title"
+                className="font-serif text-xl sm:text-2xl font-bold text-stone-900"
+              >
+                Recollections of Caroline Hart
+              </h3>
+              <button
+                type="button"
+                onClick={() => setShowHartPopup(false)}
+                className="p-1 rounded hover:bg-stone-100 text-stone-500 hover:text-stone-900 transition-colors cursor-pointer shrink-0"
+                aria-label="Close recollections"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="overflow-y-auto p-5 sm:p-6">
+              <p className="font-serif text-stone-800 text-base sm:text-lg leading-relaxed mb-5">
+                Caroline Hart, grand-daughter of William Henry Speer, has kindly provided some background on the life of her grandfather:
+              </p>
+
+              <blockquote className="p-5 sm:p-6 bg-white border-l-4 border-amber-800 border-y border-r border-stone-200 rounded-r shadow-xs space-y-4">
+                <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
+                  &ldquo;Too delicate to go to school for long, young William retreated into the study of music, and his wealthy father, Alfred Miles Speer, had an organ installed in the Priory, the family home in Malvern. William began to play it at the age of seven and gave organ recitals at the Priory which were &lsquo;much admired&rsquo;.&rdquo;
+                </p>
+
+                <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
+                  &ldquo;It would seem unlikely that William was untouched by the musical trends of the time. The Three Choirs Festival in the cathedrals of Gloucester, Hereford and Worcester would have sharpened his awareness of the great choral traditions that were being upheld there. He also could not have been unaware of the growing influence of Elgar who was living in and around Malvern and pedalling precariously around the Worcestershire lanes on his new bicycle.&rdquo;
+                </p>
+
+                <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
+                  &ldquo;In 1887 William married Marion Estridge, daughter of the late Rev. Henry Estridge. It is said that the bells of the Priory Church &lsquo;rang merry peals, and the town was quite gay&rsquo;. The service was fully choral throughout, and included a musical rendering of <em>Deus Misereatur</em>, composed by the bridegroom. It is said that she did not take his composing efforts very seriously.&rdquo;
+                </p>
+
+                <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
+                  &ldquo;Undaunted, William carried on. As Richard Bratby has written in 2018 after attending the Three Choirs Festival, &lsquo;(You) .. sense distantly, the atmosphere of tradition, celebration and inspired amateurism in which 19th century British music struggled to remake itself.&rsquo; Only the outsider, Edward Elgar, would really succeed in breaking through with his <em>Dream of Gerontius</em>. As Bratby says, with Parry, Smyth and Stanford, one eye was always looking cautiously to Germany for approval, and William Henry falls squarely into the category of minor composers working in this vein.&rdquo;
+                </p>
+
+                <div className="flex flex-col sm:flex-row gap-5 items-start">
+                  <div
+                    className="w-32 sm:w-36 shrink-0 mx-auto sm:mx-0 p-1.5 bg-stone-50 border border-stone-300 rounded shadow-2xs cursor-pointer group relative"
+                    onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/speer_photo_68fbde93.webp`)}
+                    title="Click to enlarge photograph"
+                  >
+                    <div className="overflow-hidden rounded-xs aspect-3/4 bg-stone-100">
+                      <img
+                        src={`${import.meta.env.BASE_URL}assets/aistudio/speer_photo_68fbde93.webp`}
+                        alt="Dr. William Henry Speer and Marion Speer in the garden"
+                        className="w-full h-full object-cover brightness-105 group-hover:scale-102 transition-transform duration-200"
+                        referrerPolicy="no-referrer"
+                      />
+                    </div>
+                    <div className="absolute inset-1.5 bg-stone-950/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center rounded-xs">
+                      <span className="bg-stone-900/90 text-white text-[11px] px-2 py-0.5 rounded flex items-center gap-1 font-sans">
+                        <ZoomIn className="w-3 h-3" /> Enlarge
+                      </span>
+                    </div>
+                  </div>
+
+                  <p className="flex-1 font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
+                    &ldquo;Because I never knew either grandparent and because my parents divorced when I was three, Malvern, the Victorian musical traditions and William&apos;s work passed me by completely. I even went to school in Bexhill unaware that William had for many years lived in St Leonard&apos;s and been the choirmaster and organist of St Peter&apos;s Church, Bexhill, where he drew up a list of twelve draconian rules for the choirboys which would suggest that he was strict.&rdquo;
+                  </p>
+                </div>
+
+                <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
+                  &ldquo;I cannot remember what prompted me to start researching my grandfather&apos;s life and music. I started by going to the Bodleian, where the manuscripts were lodged, and subsequently visited Malvern to see the family house and tomb. But I was conscious that the music had fallen completely into abeyance, seldom played, somewhere on the patronised Late Romantic timespan that held little interest to anyone.&rdquo;
+                </p>
+
+                <footer className="mt-4 pt-3 border-t border-stone-200 text-xs font-mono uppercase tracking-widest text-amber-900 font-semibold not-italic">
+                  — Caroline Hart
+                </footer>
+              </blockquote>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Obituary Notice Pop-up */}
+      {showObituaryPopup && (
+        <div
+          className="fixed inset-0 z-50 bg-stone-950/80 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-200 cursor-pointer"
+          onClick={() => setShowObituaryPopup(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="speer-obituary-modal-title"
+        >
+          <div
+            className="bg-[#FAF8F5] border-2 border-[#765B37] rounded-lg max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl relative cursor-default overflow-hidden text-left"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between px-5 py-3.5 bg-white border-b border-stone-200 shrink-0 gap-3">
+              <h3
+                id="speer-obituary-modal-title"
+                className="font-serif text-xl sm:text-2xl font-bold text-stone-900"
+              >
+                Obituary
+              </h3>
+              <button
+                type="button"
+                onClick={() => setShowObituaryPopup(false)}
+                className="p-1 rounded hover:bg-stone-100 text-stone-500 hover:text-stone-900 transition-colors cursor-pointer shrink-0"
+                aria-label="Close obituary notice"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="overflow-y-auto p-5 sm:p-6">
+              <div className="bg-white border border-stone-300 rounded-md shadow-xs p-5 sm:p-6 font-serif text-stone-800 text-base sm:text-lg leading-relaxed space-y-5 text-left">
+                <p>
+                  The death of Dr. W. H. Speer, of South Sheen, Brittany-road, St. Leonards, formerly organist of St. Peter&rsquo;s Church, Bexhill, occurred at Sidmouth at the age of 73.
+                </p>
+                <p>
+                  In 1902 William took up the appointment of organist at Christ Church, High Wycombe, and a year later was appointed to a similar post at St. Peter&rsquo;s Bexhill, where his activities in the musical life of the town are still remembered. After some years there, Dr. Speer went to live in the country at Balcombe, Haywards Heath, eventually settling at St. Leonards, and becoming a churchwarden of Christ Church.
+                </p>
+                <p>
+                  Composition was his first love, and he was never so happy as when engaged in the fashioning of some musical work. He wrote voluminously for orchestra, chorus, and in practically every branch of composition, including chamber music, in which genre he composed a fine string quartet at St. Leonards.
+                </p>
+                <p>
+                  The passing of William Speer is a real and serious loss, not only to his personal friends, but to the cause of music to which he so richly contributed.
+                </p>
+
+                <p className="pt-4 mt-6 border-t border-stone-200 font-serif text-xs sm:text-sm font-bold tracking-wider text-amber-900 uppercase">
+                  Bexhill-on-Sea Observer — May 1937
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Image Modal */}
       {activeImageModal && (
         <div
-          className="fixed inset-0 z-50 bg-stone-950/80 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-200 cursor-pointer"
+          className="fixed inset-0 z-[60] bg-stone-950/80 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-200 cursor-pointer"
           onClick={() => setActiveImageModal(null)}
         >
           <div
-            className="relative max-w-4xl max-h-[90vh] bg-white p-3 rounded shadow-2xl cursor-default"
+            className="relative max-w-4xl max-h-[90vh] flex flex-col overflow-hidden bg-white border-2 border-[#765B37] rounded-lg shadow-2xl cursor-default"
             onClick={(e) => e.stopPropagation()}
           >
-            <button
-              type="button"
-              onClick={() => setActiveImageModal(null)}
-              className="absolute top-2 right-2 p-1.5 rounded-full bg-stone-900/80 text-white hover:bg-stone-900 transition-colors cursor-pointer z-10"
-              aria-label="Close image preview"
-            >
-              <X className="w-4 h-4" />
-            </button>
-            <img
-              src={activeImageModal}
-              alt="Archival document"
-              className="max-h-[82vh] w-auto mx-auto rounded object-contain filter contrast-105"
-            />
-            <p className="text-center font-serif text-xs text-stone-600 mt-2">
-              {activeImageModal.includes('Title_page_6cba544c')
-                ? 'William Henry Speer — Rhapsody in E♭ for Orchestra (Manuscript Title Page)'
-                : activeImageModal.includes('sample_rhapsody')
-                ? 'William Henry Speer — Rhapsody in E♭, Manuscript Score Excerpt'
-                : activeImageModal.includes('1st_page') || activeImageModal.includes('cover')
-                ? 'William Henry Speer — Nocturne for strings (Op. 17), Opening Score Excerpt (Bars 0–6)'
-                : activeImageModal.includes('legacy_dc57f23c')
-                ? 'Hastings and St Leonards Observer — Published Saturday, 17 June 1939'
-                : activeImageModal.includes('photo_b3c2ba5c')
-                ? 'William Henry Speer, M.A. Mus Doc. — Memorial tablet at Great Malvern Cemetery (1863–1937)'
-                : activeImageModal.includes('speer_photo_68fbde93')
-                ? 'William and Marion'
-                : 'Dr. William Henry Speer (1863–1937)'}
-            </p>
+            <div className="flex items-center justify-between px-4 py-2.5 bg-white border-b border-stone-200 shrink-0 gap-3">
+              <p className="font-serif text-sm sm:text-base font-bold text-stone-900 text-left">
+                {activeImageModal.includes('legacy_dc57f23c')
+                  ? 'Hastings and St Leonards Observer — Published Saturday, 17 June 1939'
+                  : activeImageModal.includes('photo_b3c2ba5c')
+                  ? 'William Henry Speer, M.A. Mus Doc. — Memorial tablet at Great Malvern Cemetery (1863–1937)'
+                  : activeImageModal.includes('speer_photo_68fbde93')
+                  ? 'William and Marion'
+                  : 'Dr. William Henry Speer (1863–1937)'}
+              </p>
+              <button
+                type="button"
+                onClick={() => setActiveImageModal(null)}
+                className="p-1 rounded hover:bg-stone-100 text-stone-500 hover:text-stone-900 transition-colors cursor-pointer shrink-0"
+                aria-label="Close image preview"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="overflow-y-auto p-3">
+              <img
+                src={activeImageModal}
+                alt="Archival document"
+                className="max-h-[78vh] w-auto mx-auto rounded object-contain filter contrast-105"
+              />
+            </div>
           </div>
         </div>
       )}

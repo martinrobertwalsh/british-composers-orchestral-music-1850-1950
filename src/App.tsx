@@ -201,15 +201,15 @@ export default function App() {
                 Welcome to Forgotten Composers
               </h2>
               <p className="font-serif italic text-lg sm:text-xl text-amber-950 mb-6 pb-4 border-b border-stone-200">
-                Restoring a century of silenced British orchestral masterworks to living sound.
+                Restoring a century of silenced orchestral masterworks to living sound.
               </p>
 
               <div className="space-y-4 font-serif text-stone-800 text-lg sm:text-xl leading-relaxed">
                 <p className="first-letter:text-5xl first-letter:font-serif first-letter:font-bold first-letter:text-stone-900 first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:leading-none">
-                  Welcome to this research initiative dedicated to the unearthing, score engraving, and digital realization of forgotten British classical music written between 1850 and 1950.
+                  Welcome to this research initiative dedicated to the unearthing, score engraving, and digital realization of forgotten classical music written between 1850 and 1950.
                 </p>
                 <p>
-                  For decades, conventional music histories claimed that British orchestral music effectively began only around 1900 with Elgar. In reality, master craftsmen like <strong>Harvey Löhr, Percy Sherwood, Alice Mary Smith, Walter Macfarren, Ernest Bryson, Hamilton Clarke, Learmont Drysdale, and Jane Joseph</strong> composed dozens of magnificent symphonies, concertos, and tone poems that were acclaimed at Queen’s Hall and Crystal Palace Saturday concerts before disappearing into library archives.
+                  For decades, conventional music histories claimed that orchestral music effectively began only around 1900 with Elgar. In reality, master craftsmen like <strong>Harvey Löhr, Percy Sherwood, Alice Mary Smith, Walter Macfarren, Ernest Bryson, Hamilton Clarke, Learmont Drysdale, and Jane Joseph</strong> composed dozens of magnificent symphonies, concertos, and tone poems that were acclaimed at Queen’s Hall and Crystal Palace Saturday concerts before disappearing into library archives.
                 </p>
                 <p>
                   Because their orchestral parts were rarely commercially published by Victorian presses, these scores slept untouched for over a century. Through painstaking research across the British Library, Royal Academy of Music, and Dresden State Library, this project transcribes and synthesises them so their voices can be heard once more.
@@ -237,7 +237,7 @@ export default function App() {
           </div>
         )}
 
-        {/* TO FOLLOW TAB: Arthur Hervey, Norman O'Neill, Percy Godfrey, R. O. Morris, Percy Sherwood, Sam Hartley Braithwaite, William George Cusins, Ernest Austin, Emanuel Moór, Mary Anderson Lucas, Arthur Hinton */}
+        {/* TO FOLLOW TAB: Arthur Hervey, Norman O'Neill, Percy Godfrey, R. O. Morris, Percy Sherwood, Sam Hartley Braithwaite, William George Cusins, Ernest Austin, Emanuel Moór, Mary Anderson Lucas, Arthur Hinton, William Henry "Billy" Reed */}
         {activeTab === 'to-follow' && (
           <ToFollowTab key={toFollowKey} />
         )}
@@ -296,7 +296,7 @@ export default function App() {
                   <div className="p-3 bg-[#FAF8F5] border border-stone-200 rounded flex items-center gap-2 text-stone-700">
                     <Mail className="w-4 h-4 text-amber-800 shrink-0" />
                     <span>Direct Email: </span>
-                    <a href="mailto:martinrobertwalsh@gmail.com" className="font-mono text-amber-900 hover:underline">
+                    <a href="mailto:martinrobertwalsh@gmail.com" className="font-mono text-amber-900 hover:text-amber-950 no-underline">
                       martinrobertwalsh@gmail.com
                     </a>
                   </div>
@@ -383,13 +383,13 @@ export default function App() {
       <footer className="w-full bg-[#1F1C18] text-stone-400 py-4 px-4 sm:px-6 lg:px-8 border-t border-stone-800 text-center font-serif">
         <div className="max-w-4xl mx-auto space-y-1">
           <p className="text-amber-200 text-sm tracking-wider uppercase font-semibold">
-            Forgotten Composers: British Orchestral Music 1850–1950
+            Forgotten Composers: Orchestral Music 1850–1950
           </p>
           <p className="text-xs text-stone-400 font-sans">
-            Dedicated to the resurrection of neglected British orchestral music.
+            Dedicated to the resurrection of neglected orchestral music.
           </p>
           <p className="text-[11px] font-mono text-stone-500 pt-0.5">
-            Enquiries: <a href="mailto:martinrobertwalsh@gmail.com" className="hover:text-amber-300 underline underline-offset-2">martinrobertwalsh@gmail.com</a>
+            Enquiries: <a href="mailto:martinrobertwalsh@gmail.com" className="hover:text-amber-300 no-underline">martinrobertwalsh@gmail.com</a>
           </p>
         </div>
       </footer>

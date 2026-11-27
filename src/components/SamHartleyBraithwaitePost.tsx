@@ -2,28 +2,6 @@ import React, { useState } from 'react';
 import { Volume2, ArrowUp, ZoomIn, X, ArrowLeft } from 'lucide-react';
 import { QuaversIcon } from './QuaversIcon';
 
-interface BraithwaiteWork {
-  id: string;
-  title: string;
-  date: string;
-  note?: string;
-  hasDedicatedPage?: boolean;
-}
-
-const BRAITHWAITE_ORCHESTRAL_WORKS: BraithwaiteWork[] = [
-  {
-    id: 'snow-picture',
-    title: 'Snow Picture for orchestra',
-    date: '1924',
-  },
-  {
-    id: 'elegy',
-    title: 'Elegy for orchestra',
-    date: '1926',
-    hasDedicatedPage: true,
-  },
-];
-
 interface SamHartleyBraithwaitePostProps {
   onBack?: () => void;
   isFeatured?: boolean;
@@ -59,13 +37,9 @@ export const SamHartleyBraithwaitePost: React.FC<SamHartleyBraithwaitePostProps>
 
         {/* Post Title & Subtitle */}
         <header className="text-center mb-8 pb-6 border-b border-stone-200">
-          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stone-900 mb-3 text-balance">
+          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stone-900 text-balance">
             Sam Hartley Braithwaite (1883–1947)
           </h1>
-
-          <p className="font-times italic text-xl sm:text-2xl text-amber-950 max-w-2xl mx-auto leading-relaxed mt-3">
-            &ldquo;Composer and artist&rdquo;
-          </p>
         </header>
 
         {/* Section 1: Biography */}
@@ -151,64 +125,7 @@ export const SamHartleyBraithwaitePost: React.FC<SamHartleyBraithwaitePostProps>
           </div>
         </section>
 
-        {/* Section 2: Orchestral Work List */}
-        <section id="braithwaite-works-table" className="mt-10 pt-6 border-t-2 border-stone-300/70">
-          <div className="mb-3 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-stone-900 leading-tight">
-              Orchestral work list
-            </h2>
-            <p className="font-serif italic text-stone-700 text-lg sm:text-xl sm:text-right">
-              Showing only surviving scores MS or published
-            </p>
-          </div>
-
-          {/* Works Table */}
-          <div className="bg-white border-2 border-stone-300 rounded-lg shadow-sm overflow-hidden">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
-                <thead>
-                  <tr className="bg-[#2A2621] text-stone-200 font-serif text-sm tracking-wider uppercase border-b border-stone-300">
-                    <th className="py-2.5 px-4 sm:px-6 font-semibold">Work</th>
-                    <th className="py-2.5 px-4 sm:px-6 font-semibold text-right">Date</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-stone-200 text-sm font-sans">
-                  {BRAITHWAITE_ORCHESTRAL_WORKS.map((work) => (
-                    <tr key={work.id} className="hover:bg-amber-50/60 transition-colors">
-                      <td className="py-2.5 px-4 sm:px-6">
-                        {work.hasDedicatedPage ? (
-                          <button
-                            type="button"
-                            onClick={() => scrollToSection('braithwaite-elegy-section')}
-                            className="inline-flex items-center gap-2 text-left font-serif text-base sm:text-lg text-black hover:text-amber-950 font-bold transition-all cursor-pointer group"
-                            title={`Jump to ${work.title}`}
-                          >
-                            <span>{work.title}</span>
-                            <Volume2 className="w-4 h-4 text-amber-900 shrink-0 group-hover:scale-110 transition-transform" />
-                          </button>
-                        ) : (
-                          <span className="font-serif text-base sm:text-lg text-stone-900 font-semibold">
-                            {work.title}
-                          </span>
-                        )}
-                        {work.note && (
-                          <div className="text-xs font-serif italic text-stone-600 mt-0.5">
-                            {work.note}
-                          </div>
-                        )}
-                      </td>
-                      <td className="py-2.5 px-4 sm:px-6 font-serif text-base sm:text-lg text-stone-700 text-right tabular-nums whitespace-nowrap align-top">
-                        {work.date}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
-        {/* Section 3: Work Spotlight — Elegy (1926) */}
+        {/* Section 2: Work Spotlight — Elegy (1926) */}
         <section
           id="braithwaite-elegy-section"
           className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20"

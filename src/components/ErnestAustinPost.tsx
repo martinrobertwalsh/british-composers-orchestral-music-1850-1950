@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Volume2, ArrowUp, ZoomIn, X, ArrowLeft, BookOpen, PenLine } from 'lucide-react';
+import { Volume2, ArrowUp, ZoomIn, X, ArrowLeft, BookOpen, PenLine, Newspaper } from 'lucide-react';
 import { QuaversIcon } from './QuaversIcon';
 import { HolePunchMargin } from './HolePunchMargin';
 import { ListenToItAllLink } from './ListenToItAllLink';
@@ -7,28 +7,6 @@ import { FramedYouTubePlayer } from './FramedYouTubePlayer';
 import { useYouTubeWorkPlayer } from '../utils/youtubePlayer';
 
 const AUSTIN_YT_VIDEO_ID = 'OZFYBww4xnI';
-
-interface AustinWork {
-  id: string;
-  title: string;
-  date: string;
-  note?: string;
-  sectionId?: string;
-}
-
-const AUSTIN_ORCHESTRAL_WORKS: AustinWork[] = [
-  {
-    id: 'vicar-of-bray-variations',
-    title: 'Variations on “The Vicar of Bray” for strings',
-    date: '1910',
-    sectionId: 'austin-vicar-section',
-  },
-  {
-    id: 'stella-mary-dances',
-    title: 'Stella-Mary Dances - Orchestral suite',
-    date: '1918',
-  },
-];
 
 interface ErnestAustinPostProps {
   onBack?: () => void;
@@ -40,6 +18,7 @@ export const ErnestAustinPost: React.FC<ErnestAustinPostProps> = ({
   isFeatured = false,
 }) => {
   const [activeImageModal, setActiveImageModal] = useState<string | null>(null);
+  const [showReviewsPopup, setShowReviewsPopup] = useState<boolean>(false);
   const vicarPlayer = useYouTubeWorkPlayer(AUSTIN_YT_VIDEO_ID);
   const austinPortrait = `${import.meta.env.BASE_URL}assets/aistudio/ernest_austin_portrait.webp?v=5`;
 
@@ -70,13 +49,9 @@ export const ErnestAustinPost: React.FC<ErnestAustinPostProps> = ({
 
         {/* Post Title & Subtitle */}
         <header className="text-center mb-8 pb-6 border-b border-stone-200">
-          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stone-900 mb-3 text-balance">
+          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stone-900 text-balance">
             Ernest Austin (1874–1947)
           </h1>
-
-          <p className="font-times italic text-xl sm:text-2xl text-amber-950 max-w-2xl mx-auto leading-relaxed mt-3">
-            &ldquo;A late call to music&rdquo;
-          </p>
         </header>
 
         {/* Section 1: Biography */}
@@ -146,74 +121,7 @@ export const ErnestAustinPost: React.FC<ErnestAustinPostProps> = ({
           </div>
         </section>
 
-        {/* Section 2: Orchestral Work List */}
-        <section id="austin-works-table" className="mt-10 pt-6 border-t-2 border-stone-300/70">
-          <div className="mb-3 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-stone-900 leading-tight">
-              Orchestral work list
-            </h2>
-            <p className="font-serif italic text-stone-700 text-lg sm:text-xl sm:text-right">
-              Showing only surviving scores MS or published
-            </p>
-          </div>
-
-          {/* Works Table */}
-          <div className="bg-white border-2 border-stone-300 rounded-lg shadow-sm overflow-hidden">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
-                <thead>
-                  <tr className="bg-[#2A2621] text-stone-200 font-serif text-sm tracking-wider uppercase border-b border-stone-300">
-                    <th className="py-2.5 px-4 sm:px-6 font-semibold">Work</th>
-                    <th className="py-2.5 px-4 sm:px-6 font-semibold text-right">Date</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-stone-200 text-sm font-sans">
-                  {AUSTIN_ORCHESTRAL_WORKS.map((work) => (
-                    <tr key={work.id} className="hover:bg-amber-50/60 transition-colors">
-                      <td className="py-2.5 px-4 sm:px-6">
-                        {work.sectionId ? (
-                          <button
-                            type="button"
-                            onClick={() => scrollToSection(work.sectionId!)}
-                            className="inline-flex items-center gap-2 text-left font-serif text-base sm:text-lg text-black hover:text-amber-950 font-bold transition-all cursor-pointer group"
-                            title={`Jump to ${work.title}`}
-                          >
-                            <span>{work.title}</span>
-                            {work.id === 'vicar-of-bray-variations' && (
-                              <Volume2 className="w-4 h-4 text-amber-900 shrink-0 group-hover:scale-110 transition-transform" />
-                            )}
-                          </button>
-                        ) : (
-                          <span className="font-serif text-base sm:text-lg text-stone-900 font-semibold">
-                            {work.title}
-                          </span>
-                        )}
-                        {work.note && (
-                          <div className="text-xs font-serif italic text-stone-600 mt-0.5">
-                            {work.note}
-                          </div>
-                        )}
-                      </td>
-                      <td className="py-2.5 px-4 sm:px-6 font-serif text-base sm:text-lg text-stone-700 text-right tabular-nums whitespace-nowrap align-top">
-                        {work.date}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          {/* Missing Scores Note Under Table */}
-          <p className="mt-5 sm:mt-6 text-base sm:text-lg font-serif text-stone-800 leading-relaxed">
-            <span className="font-mono font-bold uppercase tracking-wider text-xs sm:text-sm text-stone-900 mr-2">
-              MISSING SCORES:
-            </span>
-            March for a Pageant (1910) ; Sweet Night (flute, clarinet, cornet and strings)
-          </p>
-        </section>
-
-        {/* Section 3: Audio Realisation — Variations on "The Vicar of Bray" */}
+        {/* Section 2: Audio Realisation — Variations on "The Vicar of Bray" */}
         <section
           id="austin-vicar-section"
           className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20"
@@ -234,18 +142,6 @@ export const ErnestAustinPost: React.FC<ErnestAustinPostProps> = ({
                 </>
               }
             />
-
-            <div className="mt-4 flex justify-center">
-              <button
-                type="button"
-                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-white hover:bg-stone-100 text-stone-700 hover:text-amber-900 border border-stone-300 rounded-md font-mono text-xs font-semibold tracking-wider uppercase shadow-2xs transition-colors cursor-pointer"
-                title="Read from the top while you listen"
-              >
-                <ArrowUp className="w-3.5 h-3.5 text-amber-900" />
-                <span>READ FROM THE TOP WHILE YOU LISTEN</span>
-              </button>
-            </div>
           </div>
 
           <div className="font-serif text-stone-800 text-lg sm:text-xl leading-relaxed space-y-6 text-left">
@@ -470,15 +366,17 @@ export const ErnestAustinPost: React.FC<ErnestAustinPostProps> = ({
               />
             </div>
 
-            {/* Contemporary Review Card: The Musical Times */}
-            <blockquote className="my-8 p-6 sm:p-8 bg-white border-l-4 border-amber-800 border-y border-r border-stone-200 rounded-r shadow-xs space-y-4">
-              <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
-                &ldquo;A set of variations for string orchestra on <em>The Vicar of Bray</em>, by Ernest Austin were played for the first time on October 6, and gave universal pleasure by their clever devices and fanciful scoring. The developments of the theme are governed by no programmatic meanings except in the jocular last variation, in which a novel idea in musical humour was found to be exceedingly felicitous in its effect. The work fully deserves a re-hearing.&rdquo;
-              </p>
-              <footer className="mt-4 pt-3 border-t border-stone-200 text-xs font-mono uppercase tracking-widest text-amber-900 font-semibold">
-                &mdash; The Musical Times (October 1910)
-              </footer>
-            </blockquote>
+            {/* Contemporary Review Popup Button */}
+            <div className="pt-2 flex justify-center">
+              <button
+                type="button"
+                onClick={() => setShowReviewsPopup(true)}
+                className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-amber-50/80 text-amber-900 hover:text-amber-950 border border-stone-300 hover:border-amber-800/60 rounded-md font-serif text-sm sm:text-base font-semibold shadow-2xs transition-colors cursor-pointer no-underline"
+              >
+                <Newspaper className="w-4 h-4 shrink-0 text-amber-900" />
+                <span>Contemporary review</span>
+              </button>
+            </div>
           </div>
         </section>
 
@@ -591,6 +489,47 @@ export const ErnestAustinPost: React.FC<ErnestAustinPostProps> = ({
                   referrerPolicy="no-referrer"
                   className="w-full h-auto max-h-[75vh] object-contain mx-auto"
                 />
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Contemporary Review Popup Dialog */}
+        {showReviewsPopup && (
+          <div
+            className="fixed inset-0 z-50 bg-stone-950/80 backdrop-blur-xs flex items-center justify-center p-4 cursor-pointer"
+            onClick={() => setShowReviewsPopup(false)}
+          >
+            <div
+              className="bg-[#FAF8F5] border-2 border-[#765B37] rounded-lg max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl relative cursor-default overflow-hidden text-left"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between gap-4 px-5 py-3.5 bg-white border-b border-stone-200 shrink-0">
+                <div className="flex items-center gap-2">
+                  <Newspaper className="w-5 h-5 text-amber-900 shrink-0" />
+                  <h3 className="font-serif text-xl sm:text-2xl font-bold text-stone-900">
+                    Contemporary review
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowReviewsPopup(false)}
+                  className="p-1 rounded hover:bg-stone-100 text-stone-500 hover:text-stone-900 transition-colors cursor-pointer shrink-0"
+                  aria-label="Close"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              <div className="overflow-y-auto p-5 sm:p-6 space-y-6">
+                <blockquote className="p-5 sm:p-6 bg-white border-l-4 border-amber-800 border-y border-r border-stone-200 rounded-r shadow-xs space-y-3">
+                  <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
+                    &ldquo;A set of variations for string orchestra on <em>The Vicar of Bray</em>, by Ernest Austin were played for the first time on October 6, and gave universal pleasure by their clever devices and fanciful scoring. The developments of the theme are governed by no programmatic meanings except in the jocular last variation, in which a novel idea in musical humour was found to be exceedingly felicitous in its effect. The work fully deserves a re-hearing.&rdquo;
+                  </p>
+                  <footer className="pt-3 border-t border-stone-200 text-xs font-mono uppercase tracking-widest text-amber-900 font-semibold">
+                    &mdash; The Musical Times (October 1910)
+                  </footer>
+                </blockquote>
               </div>
             </div>
           </div>

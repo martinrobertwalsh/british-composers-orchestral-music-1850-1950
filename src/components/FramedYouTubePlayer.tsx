@@ -24,7 +24,6 @@ const THUMBNAIL_PORTRAIT_CLASSES: Record<string, string> = {
   bMRjgkb7tpM: 'left-[11.55%] top-[16.55%] w-[25.55%] h-[66.9%]', // Walter Macfarren — Symphony in Bb
   YaoSnd5XOdY: 'left-[11.6%] top-[19.6%] w-[25.8%] h-[60.8%]',    // William Henry Speer — Rhapsody in Eb
   oLGJG2fb7fw: 'left-[11.6%] top-[19.6%] w-[25.8%] h-[60.8%]',    // William Henry Speer — Nocturne for strings
-  '-6HZxgXJLDI': 'left-[11.55%] top-[27.25%] w-[25.8%] h-[45.65%]', // Percy Pitt — Coronation March
   '40F3rR1Oa3g': 'left-[11.6%] top-[27.25%] w-[25.8%] h-[45.5%]',  // Tobias Matthay — In May
 };
 

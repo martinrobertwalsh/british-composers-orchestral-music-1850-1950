@@ -20,37 +20,6 @@ const CIRCUS_MOVEMENTS: CircusMovement[] = [
   { num: 4, label: '4. The Trapeze Act', time: null, timeStr: null },
 ];
 
-interface LucasWork {
-  id: string;
-  title: string;
-  date: string;
-  targetSectionId?: string;
-}
-
-const LUCAS_ORCHESTRAL_WORKS: LucasWork[] = [
-  {
-    id: 'concert-overture',
-    title: 'Concert Overture',
-    date: '—',
-  },
-  {
-    id: 'the-circus-suite',
-    title: 'The Circus, suite for orchestra',
-    date: '1939',
-    targetSectionId: 'lucas-circus-section',
-  },
-  {
-    id: 'preludes-de-ballet',
-    title: 'Préludes de Ballet',
-    date: '1945',
-  },
-  {
-    id: 'piano-concerto',
-    title: 'Piano Concerto',
-    date: '—',
-  },
-];
-
 interface MaryAndersonLucasPostProps {
   onBack?: () => void;
   isFeatured?: boolean;
@@ -98,13 +67,9 @@ export const MaryAndersonLucasPost: React.FC<MaryAndersonLucasPostProps> = ({
 
         {/* Post Title & Subtitle */}
         <header className="text-center mb-8 pb-6 border-b border-stone-200">
-          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stone-900 mb-3 text-balance">
+          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stone-900 text-balance">
             Mary Anderson Lucas (1882–1952)
           </h1>
-
-          <p className="font-times italic text-xl sm:text-2xl text-amber-950 max-w-2xl mx-auto leading-relaxed mt-3">
-            &ldquo;Juggling motherhood and music&rdquo;
-          </p>
         </header>
 
         {/* Section 1: Biography */}
@@ -194,7 +159,7 @@ export const MaryAndersonLucasPost: React.FC<MaryAndersonLucasPostProps> = ({
                 href="https://www.wikitree.com/wiki/Juler-34"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-amber-900 hover:text-amber-950 underline underline-offset-2 font-medium transition-colors"
+                className="inline-flex items-center gap-1 text-amber-900 hover:text-amber-950 no-underline font-medium transition-colors"
               >
                 <span>WikiTree, including the contemporary report</span>
                 <ExternalLink className="w-3.5 h-3.5 shrink-0" />
@@ -204,67 +169,7 @@ export const MaryAndersonLucasPost: React.FC<MaryAndersonLucasPostProps> = ({
           </div>
         </section>
 
-        {/* Section 2: Orchestral Work List */}
-        <section id="lucas-works-table" className="mt-10 pt-6 border-t-2 border-stone-300/70">
-          <div className="mb-3 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-stone-900 leading-tight">
-              Orchestral work list
-            </h2>
-            <p className="font-serif italic text-stone-700 text-lg sm:text-xl sm:text-right">
-              Showing only surviving scores MS or published
-            </p>
-          </div>
-
-          {/* Works Table */}
-          <div className="bg-white border-2 border-stone-300 rounded-lg shadow-sm overflow-hidden">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
-                <thead>
-                  <tr className="bg-[#2A2621] text-stone-200 font-serif text-sm tracking-wider uppercase border-b border-stone-300">
-                    <th className="py-2.5 px-4 sm:px-6 font-semibold">Work</th>
-                    <th className="py-2.5 px-4 sm:px-6 font-semibold text-right">Date</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-stone-200 text-sm font-sans">
-                  {LUCAS_ORCHESTRAL_WORKS.map((work) => (
-                    <tr key={work.id} className="hover:bg-amber-50/60 transition-colors">
-                      <td className="py-2.5 px-4 sm:px-6">
-                        {work.targetSectionId ? (
-                          <button
-                            type="button"
-                            onClick={() => scrollToSection(work.targetSectionId!)}
-                            className="inline-flex items-center gap-2 text-left font-serif text-base sm:text-lg text-black hover:text-amber-950 font-bold transition-all cursor-pointer group"
-                            title={`Jump to ${work.title}`}
-                          >
-                            <span>{work.title}</span>
-                            <Volume2 className="w-4 h-4 text-amber-900 shrink-0 group-hover:scale-110 transition-transform" />
-                          </button>
-                        ) : (
-                          <span className="font-serif text-base sm:text-lg text-stone-900 font-semibold">
-                            {work.title}
-                          </span>
-                        )}
-                      </td>
-                      <td className="py-2.5 px-4 sm:px-6 font-serif text-base sm:text-lg text-stone-700 text-right tabular-nums whitespace-nowrap align-top">
-                        {work.date}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          {/* Missing Scores Note Under Table */}
-          <p className="mt-5 sm:mt-6 text-base sm:text-lg font-serif text-stone-800 leading-relaxed">
-            <span className="font-mono font-bold uppercase tracking-wider text-xs sm:text-sm text-stone-900 mr-2">
-              MISSING SCORES:
-            </span>
-            Capriccio, for saxophone and string orchestra ; Concertino, for flute and orchestra (1940) ; Five Tunes for Small Orchestra ; Fugue, for strings (1939) ; Occasional Overture (1940) ; Rhapsody, for orchestra (1928) ; Variations on a Theme by Henry Purcell, for string orchestra (1938)
-          </p>
-        </section>
-
-        {/* Section 3: Work Page — The Circus, suite for orchestra (1939) */}
+        {/* Section 2: Work Page — The Circus, suite for orchestra (1939) */}
         <section
           id="lucas-circus-section"
           className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20"
@@ -320,18 +225,6 @@ export const MaryAndersonLucasPost: React.FC<MaryAndersonLucasPostProps> = ({
                   </span>
                 )
               )}
-            </div>
-
-            <div className="mt-4 flex justify-center">
-              <button
-                type="button"
-                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-white hover:bg-stone-100 text-stone-700 hover:text-amber-900 border border-stone-300 rounded-md font-mono text-xs font-semibold tracking-wider uppercase shadow-2xs transition-colors cursor-pointer"
-                title="Read from the top while you listen"
-              >
-                <ArrowUp className="w-3.5 h-3.5 text-amber-900" />
-                <span>READ FROM THE TOP WHILE YOU LISTEN</span>
-              </button>
             </div>
 
             <div className="pt-5 flex items-center justify-center gap-6 text-center">

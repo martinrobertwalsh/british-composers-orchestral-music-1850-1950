@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
-import { TOBIAS_MATTHAY_ORCHESTRAL_WORKS } from '../data/matthayData';
-import { Volume2, ArrowUp, ZoomIn, X, BookOpen, PenLine } from 'lucide-react';
+import { Volume2, ArrowUp, ZoomIn, X, BookOpen, PenLine, Newspaper } from 'lucide-react';
 import { QuaversIcon } from './QuaversIcon';
 import { HolePunchMargin } from './HolePunchMargin';
 import { ListenToItAllLink } from './ListenToItAllLink';
@@ -11,6 +10,7 @@ const MATTHAY_YT_VIDEO_ID = '40F3rR1Oa3g';
 
 export const TobiasMatthayPost: React.FC = () => {
   const [activeImageModal, setActiveImageModal] = useState<string | null>(null);
+  const [showReviewsModal, setShowReviewsModal] = useState(false);
   const inMayPlayer = useYouTubeWorkPlayer(MATTHAY_YT_VIDEO_ID);
 
   const scrollToSection = (id: string) => {
@@ -30,13 +30,9 @@ export const TobiasMatthayPost: React.FC = () => {
 
         {/* Post Title & Subtitle */}
         <header className="text-center mb-8 pb-6 border-b border-stone-200">
-          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stone-900 mb-3">
+          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stone-900">
             Tobias Matthay (1858–1945)
           </h1>
-
-          <p className="font-times italic text-xl sm:text-2xl text-amber-950 max-w-2xl mx-auto leading-relaxed mt-3">
-            &ldquo;Orchestral secrets from a master of the piano&rdquo;
-          </p>
         </header>
 
         {/* Section 1: Biography */}
@@ -103,66 +99,38 @@ export const TobiasMatthayPost: React.FC = () => {
             <p>
               Most of his professional life was spent at the RAM. He served as a sub-professor there from 1876 to 1880, and became an assistant professor of pianoforte in 1880, before being promoted to professor in 1884.
             </p>
-            {/* Tobias Matthay Piano School Figure */}
-            <div className="my-8 flex flex-col sm:flex-row gap-6 sm:gap-8 items-center sm:items-start">
-              <figure className="w-56 sm:w-64 md:w-72 shrink-0 mx-auto sm:mx-0 p-2.5 bg-white border-2 border-stone-300 rounded shadow-md text-center">
-                <div
-                  className="overflow-hidden rounded border border-stone-300 bg-stone-100 aspect-[2/3] cursor-pointer group relative"
-                  onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/matthay_piano_school.webp`)}
-                  title="Click to enlarge Tobias Matthay Piano School"
-                >
-                  <img
-                    src={`${import.meta.env.BASE_URL}assets/aistudio/matthay_piano_school.webp`}
-                    alt="The Tobias Matthay Piano School on Wimpole Street, London"
-                    className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-200"
-                  />
-                  <div className="absolute inset-0 bg-stone-950/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                    <span className="bg-stone-900/90 text-white text-xs px-2.5 py-1 rounded-full flex items-center gap-1 font-sans">
-                      <ZoomIn className="w-3.5 h-3.5" /> Enlarge
-                    </span>
-                  </div>
-                </div>
-                <figcaption className="mt-2 text-xs sm:text-sm font-serif text-stone-600 italic">
-                  The Tobias Matthay Piano School, Wimpole Street, London
-                </figcaption>
-              </figure>
-
-              <div className="flex-1 space-y-4 pt-1">
-                <p>
-                  So many students were soon in search of his insights that two years later he opened the Tobias Matthay Pianoforte School, first in Oxford Street, then in 1909 relocating to Wimpole Street, where it remained for the next 30 years.
-                </p>
-                <p>
-                  In 1922, Frederick Corder, composition professor at the RAM, wrote that Matthay had revolutionised piano teaching and brought British pianism to new heights internationally. For his entire life, Matthay revered science and sought to apply the scientific method to piano instruction &ndash; his theories fell on stony ground at the RAM and he was forced to resign because McEwen (his former student who was then the academy&apos;s Principal) publicly attacked his teaching.
-                </p>
-              </div>
-            </div>
-
             <p>
-              Although Tobias Matthay taught most of his pupils in London, many were also received in his beautiful home &lsquo;High Marley&rsquo;, which is nestled up in the Surrey hills, just south of Haslemere. The house, built from scratch stands about 700 feet above sea level and on a clear day, you can see all the way to the English Channel.
+              So many students were soon in search of his insights that two years later he opened the{' '}
+              <button
+                type="button"
+                onClick={() =>
+                  setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/matthay_piano_school.webp`)
+                }
+                className="text-amber-900 hover:text-amber-950 no-underline font-semibold transition-colors cursor-pointer"
+                title="View photograph of the Tobias Matthay Piano School, Wimpole Street, London"
+              >
+                Tobias Matthay Pianoforte School
+              </button>
+              , first in Oxford Street, then in 1909 relocating to Wimpole Street, where it remained for the next 30 years.
+            </p>
+            <p>
+              In 1922, Frederick Corder, composition professor at the RAM, wrote that Matthay had revolutionised piano teaching and brought British pianism to new heights internationally. For his entire life, Matthay revered science and sought to apply the scientific method to piano instruction &ndash; his theories fell on stony ground at the RAM and he was forced to resign because McEwen (his former student who was then the academy&apos;s Principal) publicly attacked his teaching.
             </p>
 
-            {/* High Marley Landscape Figure */}
-            <figure className="my-8 max-w-2xl mx-auto p-2.5 sm:p-3 bg-white border-2 border-stone-300 rounded shadow-md text-center">
-              <div
-                className="overflow-hidden rounded border border-stone-300 bg-stone-100 aspect-[16/9] cursor-pointer group relative"
-                onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/high_marley.webp`)}
-                title="Click to enlarge High Marley"
+            <p>
+              Although Tobias Matthay taught most of his pupils in London, many were also received in his beautiful home{' '}
+              <button
+                type="button"
+                onClick={() =>
+                  setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/high_marley.webp`)
+                }
+                className="text-amber-900 hover:text-amber-950 no-underline font-semibold transition-colors cursor-pointer"
+                title="View photograph of 'High Marley', Haslemere, Surrey"
               >
-                <img
-                  src={`${import.meta.env.BASE_URL}assets/aistudio/high_marley.webp`}
-                  alt="High Marley, Haslemere, Surrey — country home of Tobias Matthay"
-                  className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-200"
-                />
-                <div className="absolute inset-0 bg-stone-950/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                  <span className="bg-stone-900/90 text-white text-xs px-2.5 py-1 rounded-full flex items-center gap-1 font-sans">
-                    <ZoomIn className="w-3.5 h-3.5" /> Enlarge
-                  </span>
-                </div>
-              </div>
-              <figcaption className="mt-2 text-xs sm:text-sm font-serif text-stone-600 italic">
-                &lsquo;High Marley&rsquo;, Haslemere, Surrey &mdash; Tobias Matthay&apos;s country home and summer teaching retreat
-              </figcaption>
-            </figure>
+                &lsquo;High Marley&rsquo;
+              </button>
+              , which is nestled up in the Surrey hills, just south of Haslemere. The house, built from scratch stands about 700 feet above sea level and on a clear day, you can see all the way to the English Channel.
+            </p>
 
             <p>
               Matthay finished composing for the orchestra by about the age of thirty. After this he devoted himself to the art of the piano, partly as a composer but more so as a theorist and teacher. However, we should not simply cast off his orchestral writing as &ldquo;student&rdquo; pieces, at least not before they are heard.
@@ -170,72 +138,16 @@ export const TobiasMatthayPost: React.FC = () => {
           </div>
         </section>
 
-        {/* Section 2: Complete List of Orchestral Works */}
-        <section id="matthay-works-table" className="mt-10 pt-6 border-t-2 border-stone-300/70">
-          <div className="mb-3 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-stone-900 leading-tight">
-              Orchestral work list
-            </h2>
-            <p className="font-serif italic text-stone-700 text-lg sm:text-xl sm:text-right">
-              Showing only surviving scores MS or published
-            </p>
-          </div>
-
-          {/* Works Table */}
-          <div className="bg-white border-2 border-stone-300 rounded-lg shadow-sm overflow-hidden">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
-                <thead>
-                  <tr className="bg-[#2A2621] text-stone-200 font-serif text-sm tracking-wider uppercase border-b border-stone-300">
-                    <th className="py-2 px-4 sm:px-6 font-semibold">Work</th>
-                    <th className="py-2 px-4 sm:px-6 font-semibold text-right">Date</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-stone-200 text-sm font-sans">
-                  {TOBIAS_MATTHAY_ORCHESTRAL_WORKS.map((work) => (
-                    <tr key={work.id} className="hover:bg-amber-50/60 transition-colors">
-                      <td className="py-2 px-4 sm:px-6">
-                        {work.hasDedicatedPage ? (
-                          <button
-                            type="button"
-                            onClick={() => scrollToSection('matthay-in-may-workpage')}
-                            className="inline-flex items-center gap-2 text-left font-serif text-lg sm:text-xl text-black hover:text-amber-950 font-bold transition-all cursor-pointer group"
-                            title="Click to view In May work page and audio"
-                          >
-                            <span>{work.title}</span>
-                            <Volume2 className="w-4 h-4 text-amber-900 shrink-0 group-hover:scale-110 transition-transform" />
-                          </button>
-                        ) : (
-                          <span className="font-serif text-base sm:text-lg text-stone-900 font-semibold">
-                            {work.title}
-                          </span>
-                        )}
-                      </td>
-                      <td className="py-2 px-4 sm:px-6 font-serif text-base sm:text-lg text-stone-700 text-right tabular-nums">
-                        {work.date}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          {/* Other Scores Note */}
-          <p className="mt-5 sm:mt-6 text-base sm:text-lg font-serif text-stone-800 leading-relaxed">
-            <span className="font-mono font-bold uppercase tracking-wider text-xs sm:text-sm text-stone-900 mr-2">
-              OTHER SCORES:
-            </span>
-            Piano Concerto in D minor (1874) ; Hero and Leander (1879, scena for contralto and orchestra) ; Concert Piece in D minor (1881, for piano and orchestra) ; Concert-Piece No. 1 in A minor (for piano and orchestra, an early working version is dated around 1895)
-          </p>
-        </section>
-
-        {/* Section 3: Work Page — In May (Tone Poem / Symphonic Overture) */}
+        {/* Section 2: Work Page — In May (Tone Poem / Symphonic Overture) */}
         <section id="matthay-in-may-workpage" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
           <div className="text-center mb-8 pb-6 border-b border-stone-200">
-            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-stone-900 mb-4">
+            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-stone-900 mb-6">
               In May - Symphonic Overture (1883)
             </h2>
+
+            <p className="font-serif text-stone-800 text-lg sm:text-xl leading-relaxed text-left mb-6">
+              Among these early orchestral works, his symphonic overture <em>In May</em> (1883) was a significant achievement. Awarded second prize in a Philharmonic Society competition, the work had to wait nearly two decades for its public unveiling, when Dan Godfrey championed it at the Bournemouth Winter Gardens in November 1902 with the Bournemouth Symphony Orchestra.
+            </p>
 
             {/* Embedded YouTube Recording */}
             <FramedYouTubePlayer
@@ -248,26 +160,10 @@ export const TobiasMatthayPost: React.FC = () => {
                 </>
               }
             />
-
-            <div className="mt-4 flex justify-center">
-              <button
-                type="button"
-                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-white hover:bg-stone-100 text-stone-700 hover:text-amber-900 border border-stone-300 rounded-md font-mono text-xs font-semibold tracking-wider uppercase shadow-2xs transition-colors cursor-pointer"
-                title="Read from the top while you listen"
-              >
-                <ArrowUp className="w-3.5 h-3.5 text-amber-900" />
-                <span>READ FROM THE TOP WHILE YOU LISTEN</span>
-              </button>
-            </div>
           </div>
 
           {/* Narrative Flow & Musical Analysis */}
           <div className="font-serif text-stone-800 text-lg sm:text-xl leading-relaxed space-y-6 mt-6 text-left">
-            <p className="first-letter:text-5xl first-letter:font-bold first-letter:text-stone-900 first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:leading-none">
-              Among these early orchestral works, his symphonic overture <em>In May</em> (1883) was a significant achievement. Awarded second prize in a Philharmonic Society competition, the work had to wait nearly two decades for its public unveiling, when Dan Godfrey championed it at the Bournemouth Winter Gardens in November 1902 with the Bournemouth Symphony Orchestra.
-            </p>
-
             <p>
               Matthay provided his own highly detailed program notes for <em>In May</em> as follows:
             </p>
@@ -302,7 +198,7 @@ export const TobiasMatthayPost: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => seekAudio(69)}
-                  className="whitespace-nowrap font-['Arial',sans-serif] text-[0.78em] font-bold text-amber-900 hover:text-amber-700 transition-colors cursor-pointer align-baseline"
+                  className="whitespace-nowrap font-['Arial',sans-serif] text-[0.78em] font-bold text-amber-900 hover:text-amber-700 transition-colors cursor-pointer align-baseline no-underline"
                   title="Jump to 01:09 in In May audio"
                 >
                   (01:09)
@@ -311,7 +207,7 @@ export const TobiasMatthayPost: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => seekAudio(150)}
-                  className="whitespace-nowrap font-['Arial',sans-serif] text-[0.78em] font-bold text-amber-900 hover:text-amber-700 transition-colors cursor-pointer align-baseline"
+                  className="whitespace-nowrap font-['Arial',sans-serif] text-[0.78em] font-bold text-amber-900 hover:text-amber-700 transition-colors cursor-pointer align-baseline no-underline"
                   title="Jump to 02:30 in In May audio"
                 >
                   (02:30)
@@ -324,7 +220,7 @@ export const TobiasMatthayPost: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => seekAudio(436)}
-                  className="whitespace-nowrap font-['Arial',sans-serif] text-[0.78em] font-bold text-amber-900 hover:text-amber-700 transition-colors cursor-pointer align-baseline"
+                  className="whitespace-nowrap font-['Arial',sans-serif] text-[0.78em] font-bold text-amber-900 hover:text-amber-700 transition-colors cursor-pointer align-baseline no-underline"
                   title="Jump to 07:16 in In May audio"
                 >
                   (07:16)
@@ -337,7 +233,7 @@ export const TobiasMatthayPost: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => seekAudio(552)}
-                  className="whitespace-nowrap font-['Arial',sans-serif] text-[0.78em] font-bold text-amber-900 hover:text-amber-700 transition-colors cursor-pointer align-baseline"
+                  className="whitespace-nowrap font-['Arial',sans-serif] text-[0.78em] font-bold text-amber-900 hover:text-amber-700 transition-colors cursor-pointer align-baseline no-underline"
                   title="Jump to 09:12 in In May audio"
                 >
                   (09:12)
@@ -356,49 +252,17 @@ export const TobiasMatthayPost: React.FC = () => {
               />
             </div>
 
-            <p>
-              When Dan Godfrey finally brought the overture before the public at the Bournemouth Winter Gardens in November 1902, the performance drew enthusiastic praise from regional and national critics:
-            </p>
-
-            {/* Contemporary Review Card 1: The Musical Times */}
-            <blockquote className="my-8 p-6 sm:p-8 bg-white border-l-4 border-amber-800 border-y border-r border-stone-200 rounded-r shadow-xs space-y-4">
-              <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
-                &ldquo;Mr. Tobias Matthay’s overture &lsquo;In May&rsquo; was received with hearty appreciation at the Winter Gardens under Mr. Dan Godfrey. It is a work of great charm and melodious distinction, orchestrated with a refined touch that reflects the composer’s high artistic ideals... The audience showed their warm approval of a piece that deserves frequent repetition.&rdquo;
-              </p>
-              <footer className="mt-4 pt-3 border-t border-stone-200 text-xs font-mono uppercase tracking-widest text-amber-900 font-semibold">
-                — The Musical Times (1902)
-              </footer>
-            </blockquote>
-
-            {/* Contemporary Review Card 2: Bournemouth Guardian */}
-            <blockquote className="my-8 p-6 sm:p-8 bg-white border-l-4 border-amber-800 border-y border-r border-stone-200 rounded-r shadow-xs space-y-4">
-              <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
-                &ldquo;A delightful novelty at the Symphony Concert was Mr. Matthay&apos;s overture &lsquo;In May.&rsquo; Conceived in a poetic vein, its themes are graceful and spontaneous, and the orchestral colouring is throughout artistic and picturesque. Mr. Godfrey and his band interpreted the piece with immense spirit.&rdquo;
-              </p>
-              <footer className="mt-4 pt-3 border-t border-stone-200 text-xs font-mono uppercase tracking-widest text-amber-900 font-semibold">
-                — Bournemouth Guardian (November 1902)
-              </footer>
-            </blockquote>
-
-            {/* Contemporary Review Card 3: The Globe (1906) */}
-            <blockquote className="my-8 p-6 sm:p-8 bg-white border-l-4 border-amber-800 border-y border-r border-stone-200 rounded-r shadow-xs space-y-4">
-              <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
-                &ldquo;&hellip;. while the programme also included a new Symphonic Overture called &lsquo;In May,&rsquo; by Mr. Tobias Matthay, Miss Scharrer&rsquo;s master. Mr. Matthay has, however, yet to convince us that his powers as a composer are as great as his powers as a pianist.&rdquo;
-              </p>
-              <footer className="mt-4 pt-3 border-t border-stone-200 text-xs font-mono uppercase tracking-widest text-amber-900 font-semibold">
-                — The Globe &middot; 31 January 1906 &middot; Bechstein Hall &middot; Reduced Queens Hall orchestra under Henry Wood
-              </footer>
-            </blockquote>
-
-            {/* Contemporary Review Card 4: Bournemouth Times (1932) */}
-            <blockquote className="my-8 p-6 sm:p-8 bg-white border-l-4 border-amber-800 border-y border-r border-stone-200 rounded-r shadow-xs space-y-4">
-              <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
-                &ldquo;The Symphony Concert on Wednesday was an outstanding success from beginning to end. The Symphonic Overture, &lsquo;In May,&rsquo; conducted by the composer, Tobias Matthay, comprised an appropriate opening work. It has a tranquil beginning in which the composer introduces the French horns in a very clever manner. Running into Allegro, a very bright movement, it is followed by a &lsquo;tutti&rsquo; passage. After some clever development the original subject returns, rising to a magnificent finish.&rdquo;
-              </p>
-              <footer className="mt-4 pt-3 border-t border-stone-200 text-xs font-mono uppercase tracking-widest text-amber-900 font-semibold">
-                — Bournemouth Times &middot; Friday, 26 February 1932
-              </footer>
-            </blockquote>
+            {/* Contemporary Reviews Pop-up Button */}
+            <div className="pt-2 flex justify-center">
+              <button
+                type="button"
+                onClick={() => setShowReviewsModal(true)}
+                className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-amber-50/80 text-amber-900 hover:text-amber-950 border border-stone-300 hover:border-amber-800/60 rounded-md font-serif text-sm sm:text-base font-semibold shadow-2xs transition-colors cursor-pointer no-underline"
+              >
+                <Newspaper className="w-4 h-4 text-amber-900 shrink-0" />
+                <span>Contemporary reviews</span>
+              </button>
+            </div>
           </div>
         </section>
 
@@ -454,6 +318,81 @@ export const TobiasMatthayPost: React.FC = () => {
                   }
                   className="w-full h-auto max-h-[75vh] object-contain mx-auto"
                 />
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Contemporary Reviews Modal */}
+        {showReviewsModal && (
+          <div
+            className="fixed inset-0 z-50 bg-stone-950/80 backdrop-blur-xs flex items-center justify-center p-4 cursor-pointer"
+            onClick={() => setShowReviewsModal(false)}
+          >
+            <div
+              className="bg-[#FAF8F5] border-2 border-[#765B37] rounded-lg max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl relative cursor-default overflow-hidden"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between px-5 py-3.5 bg-white border-b border-stone-200 shrink-0">
+                <h3 className="font-serif text-xl sm:text-2xl font-bold text-stone-900">
+                  Contemporary reviews
+                </h3>
+                <button
+                  type="button"
+                  onClick={() => setShowReviewsModal(false)}
+                  className="p-1 rounded hover:bg-stone-100 text-stone-500 hover:text-stone-900 transition-colors cursor-pointer shrink-0"
+                  aria-label="Close"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              <div className="overflow-y-auto p-5 sm:p-6 text-left">
+                <div className="space-y-5 font-serif text-stone-800 text-base sm:text-lg leading-relaxed">
+                  <p>
+                    When Dan Godfrey finally brought the overture before the public at the Bournemouth Winter Gardens in November 1902, the performance drew enthusiastic praise from regional and national critics:
+                  </p>
+
+                  {/* Contemporary Review Card 1: The Musical Times */}
+                  <blockquote className="p-5 sm:p-6 bg-white border-l-4 border-amber-800 border-y border-r border-stone-200 rounded-r shadow-xs space-y-3">
+                    <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
+                      &ldquo;Mr. Tobias Matthay’s overture &lsquo;In May&rsquo; was received with hearty appreciation at the Winter Gardens under Mr. Dan Godfrey. It is a work of great charm and melodious distinction, orchestrated with a refined touch that reflects the composer’s high artistic ideals... The audience showed their warm approval of a piece that deserves frequent repetition.&rdquo;
+                    </p>
+                    <footer className="pt-3 border-t border-stone-200 text-xs font-mono uppercase tracking-widest text-amber-900 font-semibold">
+                      — The Musical Times (1902)
+                    </footer>
+                  </blockquote>
+
+                  {/* Contemporary Review Card 2: Bournemouth Guardian */}
+                  <blockquote className="p-5 sm:p-6 bg-white border-l-4 border-amber-800 border-y border-r border-stone-200 rounded-r shadow-xs space-y-3">
+                    <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
+                      &ldquo;A delightful novelty at the Symphony Concert was Mr. Matthay&apos;s overture &lsquo;In May.&rsquo; Conceived in a poetic vein, its themes are graceful and spontaneous, and the orchestral colouring is throughout artistic and picturesque. Mr. Godfrey and his band interpreted the piece with immense spirit.&rdquo;
+                    </p>
+                    <footer className="pt-3 border-t border-stone-200 text-xs font-mono uppercase tracking-widest text-amber-900 font-semibold">
+                      — Bournemouth Guardian (November 1902)
+                    </footer>
+                  </blockquote>
+
+                  {/* Contemporary Review Card 3: The Globe (1906) */}
+                  <blockquote className="p-5 sm:p-6 bg-white border-l-4 border-amber-800 border-y border-r border-stone-200 rounded-r shadow-xs space-y-3">
+                    <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
+                      &ldquo;&hellip;. while the programme also included a new Symphonic Overture called &lsquo;In May,&rsquo; by Mr. Tobias Matthay, Miss Scharrer&rsquo;s master. Mr. Matthay has, however, yet to convince us that his powers as a composer are as great as his powers as a pianist.&rdquo;
+                    </p>
+                    <footer className="pt-3 border-t border-stone-200 text-xs font-mono uppercase tracking-widest text-amber-900 font-semibold">
+                      — The Globe &middot; 31 January 1906 &middot; Bechstein Hall &middot; Reduced Queens Hall orchestra under Henry Wood
+                    </footer>
+                  </blockquote>
+
+                  {/* Contemporary Review Card 4: Bournemouth Times (1932) */}
+                  <blockquote className="p-5 sm:p-6 bg-white border-l-4 border-amber-800 border-y border-r border-stone-200 rounded-r shadow-xs space-y-3">
+                    <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
+                      &ldquo;The Symphony Concert on Wednesday was an outstanding success from beginning to end. The Symphonic Overture, &lsquo;In May,&rsquo; conducted by the composer, Tobias Matthay, comprised an appropriate opening work. It has a tranquil beginning in which the composer introduces the French horns in a very clever manner. Running into Allegro, a very bright movement, it is followed by a &lsquo;tutti&rsquo; passage. After some clever development the original subject returns, rising to a magnificent finish.&rdquo;
+                    </p>
+                    <footer className="pt-3 border-t border-stone-200 text-xs font-mono uppercase tracking-widest text-amber-900 font-semibold">
+                      — Bournemouth Times &middot; Friday, 26 February 1932
+                    </footer>
+                  </blockquote>
+                </div>
               </div>
             </div>
           </div>

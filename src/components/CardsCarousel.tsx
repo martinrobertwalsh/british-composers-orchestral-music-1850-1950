@@ -1,5 +1,5 @@
-import React, { useRef, useState, useEffect, useCallback } from 'react';
-import { ChevronLeft, ChevronRight, BookOpen } from 'lucide-react';
+import React, { useRef, useState, useEffect, useCallback, useMemo } from 'react';
+import { ChevronLeft, ChevronRight, BookOpen, X } from 'lucide-react';
 
 export interface CarouselCard {
   id: string;
@@ -16,16 +16,53 @@ interface CardsCarouselProps {
   cards: CarouselCard[];
   onSelectCard?: (id: string) => void;
   centerControls?: boolean;
+  showAlphaIndex?: boolean;
+  alphaIndexTitle?: string;
 }
+
+const getSurname = (fullName: string): string => {
+  const parts = fullName.trim().split(/\s+/);
+  return parts[parts.length - 1] || fullName;
+};
+
+const splitNameBySurname = (fullName: string): { surname: string; forenames: string } => {
+  const parts = fullName.trim().split(/\s+/);
+  if (parts.length <= 1) {
+    return { surname: fullName.trim(), forenames: '' };
+  }
+  const surname = parts[parts.length - 1];
+  const forenames = parts.slice(0, -1).join(' ');
+  return { surname, forenames };
+};
 
 export const CardsCarousel: React.FC<CardsCarouselProps> = ({
   cards,
   onSelectCard,
-  centerControls = false
+  centerControls = false,
+  showAlphaIndex = false,
+  alphaIndexTitle = 'Archive Composers (A–Z)',
 }) => {
   const carouselRef = useRef<HTMLDivElement>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isMouseDown, setIsMouseDown] = useState(false);
+  const [isAlphaModalOpen, setIsAlphaModalOpen] = useState(false);
+
+  const sortedCardsBySurname = useMemo(
+    () =>
+      [...cards].sort((a, b) =>
+        getSurname(a.name).localeCompare(getSurname(b.name), 'en-GB', { sensitivity: 'base' })
+      ),
+    [cards]
+  );
+
+  useEffect(() => {
+    if (!isAlphaModalOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsAlphaModalOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isAlphaModalOpen]);
 
   // Drag tracking refs
   const isDraggingRef = useRef(false);
@@ -156,7 +193,7 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
             <button
               type="button"
               onClick={scrollPrev}
-              className="p-2 rounded border border-stone-300 bg-white hover:bg-stone-100 text-stone-800 shadow-2xs transition-all cursor-pointer hover:border-amber-900 active:scale-95"
+              className="h-[34px] w-[34px] inline-flex items-center justify-center rounded border border-stone-300 bg-white hover:bg-stone-100 text-stone-800 shadow-2xs transition-all cursor-pointer hover:border-amber-900 active:scale-95"
               title="Previous composer card"
               aria-label="Previous card"
             >
@@ -165,7 +202,7 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
             <button
               type="button"
               onClick={scrollNext}
-              className="p-2 rounded border border-stone-300 bg-white hover:bg-stone-100 text-stone-800 shadow-2xs transition-all cursor-pointer hover:border-amber-900 active:scale-95"
+              className="h-[34px] w-[34px] inline-flex items-center justify-center rounded border border-stone-300 bg-white hover:bg-stone-100 text-stone-800 shadow-2xs transition-all cursor-pointer hover:border-amber-900 active:scale-95"
               title="Next composer card"
               aria-label="Next card"
             >
@@ -175,6 +212,17 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
           <span className="font-mono text-xs text-stone-600 tracking-wider font-semibold">
             {cards.length > 0 ? `${currentIndex + 1} of ${cards.length}` : '0 of 0'}
           </span>
+          {showAlphaIndex && cards.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setIsAlphaModalOpen(true)}
+              className="ml-5 h-[34px] px-3 inline-flex items-center justify-center rounded border border-stone-300 bg-white hover:bg-amber-50/70 hover:border-amber-900 text-stone-800 hover:text-amber-950 font-serif text-sm font-bold leading-none tracking-wider shadow-2xs transition-all cursor-pointer active:scale-95"
+              title="List composers alphabetically by surname"
+              aria-label="Open A to Z composer index"
+            >
+              A–Z
+            </button>
+          )}
         </div>
       </div>
 
@@ -208,9 +256,11 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
                         }
                       }
                 }
-                className={`w-[310px] sm:w-[350px] md:w-[370px] shrink-0 snap-start ${
-                  isToFollow ? 'first:ml-auto last:mr-auto' : ''
-                } bg-white rounded-lg border border-stone-200/90 overflow-hidden shadow-2xs transition-all duration-200 flex flex-col select-none ${
+                className={`${
+                  isToFollow
+                    ? 'w-[310px] sm:w-[350px] md:w-[370px] first:ml-auto last:mr-auto'
+                    : 'w-[268px] sm:w-[314px]'
+                } shrink-0 snap-start bg-white rounded-lg border border-stone-200/90 overflow-hidden shadow-2xs transition-all duration-200 flex flex-col select-none ${
                   onSelectCard
                     ? 'hover:shadow-md group cursor-pointer'
                     : 'cursor-default'
@@ -248,7 +298,8 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
                         <span className="font-serif text-2xl sm:text-3xl font-bold tracking-widest text-stone-700">
                           {article.name
                             .split(' ')
-                            .map((part) => part[0])
+                            .filter((part) => !part.startsWith('“') && !part.startsWith('"'))
+                            .map((part) => part.replace(/^[^A-Za-zÀ-ÖØ-öø-ÿ]+/, '')[0] || '')
                             .join('')}
                         </span>
                         <span className="mt-1.5 font-mono text-[10px] text-stone-500 tabular-nums">
@@ -283,10 +334,6 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
                       ({article.dates})
                     </p>
 
-                    <p className="font-times italic text-sm sm:text-base text-amber-950 leading-relaxed mt-2.5 line-clamp-2">
-                      {article.quote}
-                    </p>
-
                     {/* Notable Work highlight */}
                     <div className="mt-4 pt-3 border-t border-stone-100 text-xs">
                       <span className="text-[11px] font-serif uppercase tracking-wider text-stone-400 block mb-0.5">
@@ -319,13 +366,11 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
                         <span>Full Archival Page</span>
                       </span>
                     )}
-                    <span
-                      className={`font-mono text-[10px] uppercase tracking-widest font-semibold ${
-                        isToFollow ? 'text-amber-900' : 'text-stone-400'
-                      }`}
-                    >
-                      {isToFollow ? 'To Follow' : 'Published'}
-                    </span>
+                    {isToFollow && (
+                      <span className="font-mono text-[10px] uppercase tracking-widest font-semibold text-amber-900">
+                        To Follow
+                      </span>
+                    )}
                   </div>
                 </div>
               </article>
@@ -359,6 +404,75 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
           </span>
         </div>
       </div>
+
+      {/* A–Z Alphabetical Composer Index Modal */}
+      {showAlphaIndex && isAlphaModalOpen && (
+        <div
+          className="fixed inset-0 z-50 bg-stone-950/80 backdrop-blur-xs flex items-center justify-center p-4 cursor-pointer"
+          onClick={() => setIsAlphaModalOpen(false)}
+        >
+          <div
+            className="bg-white border-2 border-[#765B37] rounded-lg max-w-md w-full p-5 sm:p-6 shadow-2xl relative cursor-default"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between pb-3 mb-4 border-b border-stone-200 gap-3">
+              <div>
+                <h3 className="font-serif text-lg sm:text-xl font-bold text-stone-900">
+                  {alphaIndexTitle}
+                </h3>
+                <p className="font-serif italic text-xs sm:text-sm text-stone-600 mt-0.5">
+                  Alphabetical order by surname
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsAlphaModalOpen(false)}
+                className="p-1 rounded hover:bg-stone-100 text-stone-500 hover:text-stone-900 transition-colors cursor-pointer"
+                aria-label="Close"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <ul className="divide-y divide-stone-200 bg-[#FAF8F5] border border-stone-200 rounded overflow-hidden max-h-[65vh] overflow-y-auto">
+              {sortedCardsBySurname.map((card) => {
+                const { surname, forenames } = splitNameBySurname(card.name);
+                return (
+                  <li key={card.id}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIsAlphaModalOpen(false);
+                        if (onSelectCard) {
+                          onSelectCard(card.id);
+                          window.scrollTo({ top: 380, behavior: 'smooth' });
+                        } else {
+                          const idx = cards.findIndex((c) => c.id === card.id);
+                          if (idx !== -1) scrollToIndex(idx);
+                        }
+                      }}
+                      className="w-full px-4 py-3 text-left hover:bg-amber-50/80 transition-colors flex items-center justify-between gap-3 cursor-pointer group"
+                    >
+                      <div className="min-w-0">
+                        <div className="font-serif text-base sm:text-lg text-stone-900 group-hover:text-amber-900 transition-colors leading-snug">
+                          <span className="font-bold">{surname}</span>
+                          {forenames && <span className="font-normal">, {forenames}</span>}
+                        </div>
+                        <div className="font-serif italic text-xs text-stone-600 truncate mt-0.5">
+                          {card.notableWork}
+                        </div>
+                      </div>
+                      <span className="font-mono text-xs text-stone-500 tabular-nums shrink-0">
+                        {card.dates}
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

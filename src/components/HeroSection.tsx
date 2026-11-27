@@ -55,7 +55,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </h1>
 
           <h2 className="font-serif text-lg sm:text-2xl md:text-3xl lg:text-3xl text-amber-300 font-normal italic tracking-wide drop-shadow-lg">
-            British Orchestral Music 1850–1950
+            Orchestral Music in Great Britain 1850–1950
           </h2>
 
           {/* Arrival Notification Popup just under the subtitle */}

@@ -83,7 +83,7 @@ export const ListenToItAllLink: React.FC<ListenToItAllLinkProps> = ({
       <a
         href={`#${targetId}`}
         onClick={handleClick}
-        className="inline-flex items-center gap-2 font-mono text-xs sm:text-sm font-semibold tracking-widest text-amber-900 hover:text-amber-950 uppercase underline decoration-amber-800/50 underline-offset-4 hover:decoration-amber-900 transition-colors cursor-pointer group"
+        className="inline-flex items-center gap-2 font-mono text-xs sm:text-sm font-semibold tracking-widest text-amber-900 hover:text-amber-950 uppercase no-underline transition-colors cursor-pointer group"
         title="Play full work from the beginning"
       >
         <span>LISTEN TO IT ALL</span>

@@ -28,63 +28,6 @@ const SYMPHONY_5_MOVEMENTS: MoorMovement[] = [
   { num: 4, label: '4th mov', time: 1436, timeStr: '23:56' },
 ];
 
-interface MoorWork {
-  id: string;
-  title: string;
-  date: string;
-  targetSectionId?: string;
-}
-
-const MOOR_ENGLAND_ORCHESTRAL_WORKS: MoorWork[] = [
-  {
-    id: 'fruhlingszauber',
-    title: 'Frühlingszauber — orchestral work',
-    date: '1888',
-  },
-  {
-    id: 'piano-concerto-c-minor',
-    title: 'Piano Concerto in C minor, Op. 46',
-    date: '1888',
-  },
-  {
-    id: 'symphony-1-e-minor',
-    title: 'Symphony No. 1 in E minor',
-    date: '1893',
-  },
-  {
-    id: 'concert-overture-d-minor',
-    title: 'Concert Overture in D minor, Op. 24a',
-    date: '1893',
-  },
-  {
-    id: 'symphony-2-c-major',
-    title: 'Symphony No. 2 in C major, In Memoriam Kossuth',
-    date: '1895',
-  },
-  {
-    id: 'barcarolle-d-minor',
-    title: 'Barcarolle for string orchestra in D minor, Op. 38',
-    date: '1895',
-  },
-  {
-    id: 'symphony-3-d-minor',
-    title: 'Symphony No. 3 in D minor, Op. 45',
-    date: '1895–96',
-    targetSectionId: 'moor-symphony-3-section',
-  },
-  {
-    id: 'symphony-4-bb-major',
-    title: 'Symphony No. 4 in B-flat major',
-    date: '1898',
-  },
-  {
-    id: 'symphony-5-a-minor',
-    title: 'Symphony No. 5 in A minor, Op. 53a',
-    date: '1901',
-    targetSectionId: 'moor-symphony-5-section',
-  },
-];
-
 interface EmanuelMoorPostProps {
   onBack?: () => void;
   isFeatured?: boolean;
@@ -148,13 +91,9 @@ export const EmanuelMoorPost: React.FC<EmanuelMoorPostProps> = ({
 
         {/* Post Title & Subtitle */}
         <header className="text-center mb-8 pb-6 border-b border-stone-200">
-          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stone-900 mb-3 text-balance">
+          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stone-900 text-balance">
             Emanuel Moór (1863–1931)
           </h1>
-
-          <p className="font-times italic text-xl sm:text-2xl text-amber-950 max-w-2xl mx-auto leading-relaxed mt-3">
-            &ldquo;Symphonies from Surrey&rdquo;
-          </p>
         </header>
 
         {/* Section 1: Biography */}
@@ -231,59 +170,7 @@ export const EmanuelMoorPost: React.FC<EmanuelMoorPostProps> = ({
           </div>
         </section>
 
-        {/* Section 2: Orchestral Work List (Composed in England) */}
-        <section id="moor-works-table" className="mt-10 pt-6 border-t-2 border-stone-300/70">
-          <div className="mb-3 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-stone-900 leading-tight">
-              Work list
-            </h2>
-            <p className="font-serif italic text-stone-700 text-lg sm:text-xl sm:text-right">
-              Composed in England (1888–1901)
-            </p>
-          </div>
-
-          {/* Works Table */}
-          <div className="bg-white border-2 border-stone-300 rounded-lg shadow-sm overflow-hidden">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
-                <thead>
-                  <tr className="bg-[#2A2621] text-stone-200 font-serif text-sm tracking-wider uppercase border-b border-stone-300">
-                    <th className="py-2.5 px-4 sm:px-6 font-semibold">Work</th>
-                    <th className="py-2.5 px-4 sm:px-6 font-semibold text-right">Date</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-stone-200 text-sm font-sans">
-                  {MOOR_ENGLAND_ORCHESTRAL_WORKS.map((work) => (
-                    <tr key={work.id} className="hover:bg-amber-50/60 transition-colors">
-                      <td className="py-2.5 px-4 sm:px-6">
-                        {work.targetSectionId ? (
-                          <button
-                            type="button"
-                            onClick={() => scrollToSection(work.targetSectionId!)}
-                            className="inline-flex items-center gap-2 text-left font-serif text-base sm:text-lg text-black hover:text-amber-950 font-bold transition-all cursor-pointer group"
-                            title={`Jump to ${work.title} work page`}
-                          >
-                            <span>{work.title}</span>
-                            <Volume2 className="w-4 h-4 text-amber-900 shrink-0 group-hover:scale-110 transition-transform" />
-                          </button>
-                        ) : (
-                          <span className="font-serif text-base sm:text-lg text-stone-900 font-semibold">
-                            {work.title}
-                          </span>
-                        )}
-                      </td>
-                      <td className="py-2.5 px-4 sm:px-6 font-serif text-base sm:text-lg text-stone-700 text-right tabular-nums whitespace-nowrap align-top">
-                        {work.date}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
-        {/* Section 3: Work Page — Symphony No. 3 in D minor, Op. 45 */}
+        {/* Section 2: Work Page — Symphony No. 3 in D minor, Op. 45 */}
         <section
           id="moor-symphony-3-section"
           className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20"
@@ -329,18 +216,6 @@ export const EmanuelMoorPost: React.FC<EmanuelMoorPostProps> = ({
                   </span>
                 </button>
               ))}
-            </div>
-
-            <div className="mt-4 flex justify-center">
-              <button
-                type="button"
-                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-white hover:bg-stone-100 text-stone-700 hover:text-amber-900 border border-stone-300 rounded-md font-mono text-xs font-semibold tracking-wider uppercase shadow-2xs transition-colors cursor-pointer"
-                title="Read from the top while you listen"
-              >
-                <ArrowUp className="w-3.5 h-3.5 text-amber-900" />
-                <span>READ FROM THE TOP WHILE YOU LISTEN</span>
-              </button>
             </div>
 
             <div className="pt-5 flex items-center justify-center gap-6 text-center">
@@ -411,18 +286,6 @@ export const EmanuelMoorPost: React.FC<EmanuelMoorPostProps> = ({
                   </span>
                 </button>
               ))}
-            </div>
-
-            <div className="mt-4 flex justify-center">
-              <button
-                type="button"
-                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-white hover:bg-stone-100 text-stone-700 hover:text-amber-900 border border-stone-300 rounded-md font-mono text-xs font-semibold tracking-wider uppercase shadow-2xs transition-colors cursor-pointer"
-                title="Read from the top while you listen"
-              >
-                <ArrowUp className="w-3.5 h-3.5 text-amber-900" />
-                <span>READ FROM THE TOP WHILE YOU LISTEN</span>
-              </button>
             </div>
 
             <div className="pt-5 flex items-center justify-center gap-6 text-center">

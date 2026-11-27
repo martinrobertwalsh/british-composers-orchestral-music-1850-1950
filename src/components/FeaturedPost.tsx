@@ -1,6 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { MACFARREN_ORCHESTRAL_WORKS } from '../data/macfarrenData';
-import { ZoomIn, Calendar, X, ArrowUp, Volume2, BookOpen, PenLine, Play, ExternalLink } from 'lucide-react';
+import { ZoomIn, Calendar, X, ArrowUp, Volume2, BookOpen, PenLine, Play, Newspaper } from 'lucide-react';
 import { QuaversIcon } from './QuaversIcon';
 import { HolePunchMargin } from './HolePunchMargin';
 import { ListenToItAllLink } from './ListenToItAllLink';
@@ -12,6 +11,7 @@ const MACFARREN_YT_VIDEO_ID = 'bMRjgkb7tpM';
 export const FeaturedPost: React.FC = () => {
   const [activeImageModal, setActiveImageModal] = useState<string | null>(null);
   const [showDatesPopup, setShowDatesPopup] = useState<boolean>(false);
+  const [showReviewsPopup, setShowReviewsPopup] = useState<boolean>(false);
   const [activeJumpLabel, setActiveJumpLabel] = useState<string | null>(null);
   const jumpTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const symphonyPlayer = useYouTubeWorkPlayer(MACFARREN_YT_VIDEO_ID);
@@ -68,14 +68,9 @@ export const FeaturedPost: React.FC = () => {
 
         {/* Post Title */}
         <header className="text-center mb-8 pb-6 border-b border-stone-200">
-          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stone-900 mb-3">
+          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stone-900">
             Walter Macfarren (1826-1905)
           </h1>
-
-          {/* Subtitle / Quote */}
-          <p className="font-times italic text-xl sm:text-2xl text-amber-950 max-w-2xl mx-auto leading-relaxed mt-3">
-            &ldquo;A missing symphony finally turns up&rdquo;
-          </p>
         </header>
 
         {/* Section 1: Biography */}
@@ -152,7 +147,7 @@ export const FeaturedPost: React.FC = () => {
               <button
                 type="button"
                 onClick={() => scrollToSection('macfarren-score-samples')}
-                className="text-[#B8860B] hover:text-[#D4AF37] font-bold transition-all cursor-pointer underline decoration-[#B8860B]/50 hover:decoration-[#B8860B]"
+                className="text-[#B8860B] hover:text-[#D4AF37] font-bold transition-all cursor-pointer no-underline"
                 title="Jump down to Symphony in B flat work page"
               >
                 Symphony in Bb
@@ -162,80 +157,21 @@ export const FeaturedPost: React.FC = () => {
           </div>
         </section>
 
-        {/* SECTION 2: Peruse the work list */}
-        <section id="macfarren-works-list" className="mt-10 pt-6 border-t-2 border-stone-300/70 scroll-mt-20">
-          <div className="mb-3 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-stone-900 leading-tight">
-              Orchestral work list
-            </h2>
-            <p className="font-serif italic text-stone-700 text-lg sm:text-xl sm:text-right">
-              Showing only surviving scores MS or published
-            </p>
-          </div>
-
-          {/* Works Table */}
-          <div className="bg-white border-2 border-stone-300 rounded-lg shadow-sm overflow-hidden">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
-                <thead>
-                  <tr className="bg-[#2A2621] text-stone-200 font-serif text-sm tracking-wider uppercase border-b border-stone-300">
-                    <th className="py-2 px-4 sm:px-6 font-semibold">Work</th>
-                    <th className="py-2 px-4 sm:px-6 font-semibold text-right">Date</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-stone-200 text-sm font-sans">
-                  {MACFARREN_ORCHESTRAL_WORKS.map((work) => {
-                    return (
-                      <tr
-                        key={work.id}
-                        className="hover:bg-amber-50/60 transition-colors"
-                      >
-                        {/* Work Title - Gold for works with a link */}
-                        <td className="py-2 px-4 sm:px-6">
-                          {work.id === 'symphony-in-bb' ? (
-                            <button
-                              type="button"
-                              onClick={() => scrollToSection('macfarren-score-samples')}
-                              className="inline-flex items-center gap-2 text-left font-serif text-lg sm:text-xl text-black hover:text-amber-950 font-bold transition-all cursor-pointer group"
-                              title="Click to view Symphony in B flat work page and audio"
-                            >
-                              <span>{work.title}</span>
-                              <Volume2 className="w-4 h-4 text-amber-900 shrink-0 group-hover:scale-110 transition-transform" />
-                            </button>
-                          ) : (
-                            <span className="font-serif text-base sm:text-lg text-stone-900 font-semibold">
-                              {work.title}
-                            </span>
-                          )}
-                        </td>
-
-                        {/* Date */}
-                        <td className="py-2 px-4 sm:px-6 font-serif text-base sm:text-lg text-stone-700 text-right tabular-nums">
-                          {work.date}
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          {/* Missing Scores Note */}
-          <p className="mt-5 sm:mt-6 text-base sm:text-lg font-serif text-stone-800 leading-relaxed">
-            <span className="font-mono font-bold uppercase tracking-wider text-xs sm:text-sm text-stone-900 mr-2">
-              MISSING SCORES:
-            </span>
-            Pastoral Overture ; Hero and Leander ; Henry V ; A Winter&apos;s Tale ; Bluebeard
-          </p>
-        </section>
-
         {/* Section 3: Work Page */}
         <section id="macfarren-score-samples" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
           <div className="text-center mb-8 pb-6 border-b border-stone-200">
-            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-stone-900 mb-4">
+            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-stone-900 mb-5">
               Symphony in B flat (1879)
             </h2>
+
+            <div className="font-serif text-stone-800 text-lg sm:text-xl leading-relaxed text-left space-y-5 mb-6">
+              <p className="first-letter:text-5xl first-letter:font-bold first-letter:text-stone-900 first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:leading-none">
+                This was presumed to be lost but I was fortunate enough to discover, through much searching online, an autograph score residing in the archives of the library of North-Western University, Illinois, 4000 miles away! The very helpful library staff kindly made a copy of the score.
+              </p>
+              <p>
+                Completed in August 1879 the work is conservative in style for its time. Compared to Stanford&apos;s and Parry&apos;s 1st Symphonies from the same time it&apos;s a lightweight offering but it has some innovative touches such as the string pizzicato which dominate the slow introduction to the Allegro in the first movement.
+              </p>
+            </div>
 
             <div className="max-w-2xl mx-auto mt-3">
               {/* Embedded YouTube Recording */}
@@ -272,46 +208,27 @@ export const FeaturedPost: React.FC = () => {
                   </button>
                 ))}
               </div>
-
-              <div className="mt-4 flex justify-center">
-                <button
-                  type="button"
-                  onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-white hover:bg-stone-100 text-stone-700 hover:text-amber-900 border border-stone-300 rounded-md font-mono text-xs font-semibold tracking-wider uppercase shadow-2xs transition-colors cursor-pointer"
-                  title="Read from the top while you listen"
-                >
-                  <ArrowUp className="w-3.5 h-3.5 text-amber-900" />
-                  <span>READ FROM THE TOP WHILE YOU LISTEN</span>
-                </button>
-              </div>
             </div>
-          </div>
 
-          {/* Autograph Score Image on Left & Opening Paragraphs on Right */}
-          <div className="my-8 flex flex-col sm:flex-row gap-6 sm:gap-8 items-start">
-            <figure className="w-56 sm:w-64 md:w-72 shrink-0 mx-auto sm:mx-0 p-2.5 bg-white border-2 border-stone-300 rounded shadow-md text-center">
-              <div className="overflow-hidden rounded border border-stone-300 bg-stone-900 aspect-[240/110]">
-                <img
-                  src={`${import.meta.env.BASE_URL}assets/aistudio/symphony_cover_straight.webp`}
-                  alt="Symphony in B. Flat — Walter Macfarren 1879 score cover"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            </figure>
+            <p className="font-serif text-stone-800 text-lg sm:text-xl leading-relaxed text-left mt-6">
+              The symphony received a number of performances in some surprising places. These are noted, with dates, on the inside cover of the score. For a relatively &lsquo;minor&rsquo; composer this record of performance was impressive to say the least. However, it was not typical; many composers would achieve maybe one and if lucky a single repeat elsewhere. The work was even revived after a ten year gap just two years before Macfarren died.
+            </p>
 
-            <div className="flex-1 font-serif text-stone-800 text-lg sm:text-xl leading-relaxed pt-1">
-              <p className="first-letter:text-5xl first-letter:font-bold first-letter:text-stone-900 first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:leading-none">
-                This was presumed to be lost but I was fortunate enough to discover, through much searching online, an autograph score residing in the archives of the library of North-Western University, Illinois, 4000 miles away! The very helpful library staff kindly made a copy of the score.
-              </p>
+            {/* Performance Dates Pop-up Button under Player */}
+            <div className="mt-5 flex justify-center">
+              <button
+                type="button"
+                onClick={() => setShowDatesPopup(true)}
+                className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-amber-50/80 text-amber-900 hover:text-amber-950 border border-stone-300 hover:border-amber-800/60 rounded-md font-serif text-sm sm:text-base font-semibold shadow-2xs transition-colors cursor-pointer no-underline"
+              >
+                <Calendar className="w-4 h-4 text-amber-900 shrink-0" />
+                <span>Performance dates</span>
+              </button>
             </div>
           </div>
 
           {/* Narrative Flow */}
-          <div className="font-serif text-stone-800 text-lg sm:text-xl leading-relaxed space-y-6 mt-6">
-            <p>
-              Completed in August 1879 the work is conservative in style for its time. Compared to Stanford&apos;s and Parry&apos;s 1st Symphonies from the same time it&apos;s a lightweight offering but it has some innovative touches such as the string pizzicato which dominate the slow introduction to the Allegro in the first movement.
-            </p>
-
+          <div className="font-serif text-stone-800 text-lg sm:text-xl leading-relaxed space-y-6 mt-6 text-left">
             {/* Section Heading above Brown Accent Line */}
             <div className="flex items-center gap-2.5 pt-2">
               <h3 className="font-serif italic text-xl sm:text-2xl font-bold text-amber-950 tracking-tight">
@@ -433,87 +350,17 @@ export const FeaturedPost: React.FC = () => {
               />
             </div>
 
-            <p>
-              The premi&egrave;re of the symphony was in Brighton. Walter in his autobiography recounts an enthusiastic reception.
-            </p>
-
-            {/* Contemporary Review Card 1 */}
-            <blockquote className="my-8 p-6 sm:p-8 bg-white border-l-4 border-amber-800 border-y border-r border-stone-200 rounded-r shadow-xs space-y-4">
-              <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
-                On the 5th of February, 1880, my overture, &ldquo;Hero and Leander,&rdquo; was given at the Philharmonic as before mentioned, and my Symphony in B flat was produced at Kuhe&apos;s Brighton Festival on the 24th of the same month, and hence it has been nicknamed &ldquo;The Brighton Symphony.&rdquo;
-              </p>
-              <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
-                Many of the orchestral professors engaged at the Academy were likewise in Mr. Kuhe&apos;s Band, and others, as well as the leading students, volunteered to go down to Brighton, and thus increase the orchestra in support of their conductor, and the occasion was marked by great enthusiasm.
-              </p>
-              <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
-                My dinner-party at the &ldquo;Old Ship&rdquo; (where I was located) was augmented by the arrival of my dear brother G. A. Macfarren, accompanied by his then secretary, the late Windyer Clark, both of whom had travelled down expressly to hear the Symphony, and returned the same night.
-              </p>
-              <footer className="mt-4 pt-3 border-t border-stone-200 text-xs font-mono uppercase tracking-widest text-amber-900 font-semibold">
-                — Walter Macfarren, Memories: An Autobiography (1905)
-              </footer>
-            </blockquote>
-
-            <p>
-              A reviewer from The Sussex Daily News likewise:
-            </p>
-
-            {/* Contemporary Review Card 2 */}
-            <blockquote className="my-8 p-6 sm:p-8 bg-white border-l-4 border-amber-800 border-y border-r border-stone-200 rounded-r shadow-xs space-y-4">
-              <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
-                &lsquo;One of the prominent features in the concert was the performance by the orchestra of Walter Macfarren&rsquo;s Symphony in B flat, composed expressly for the festival, and conducted by the composer. The talented professor of the Royal Academy has on previous occasions shown his great ability in orchestral writing, several of his latest works having been produced for the first time at Mr Kuhe&rsquo;s Festival.
-              </p>
-              <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
-                The symphony performed yesterday evening enhanced the popularity of the composer, and its hearty reception by the audience must be chronicled as one of the greatest successes of the present festival. Opening with a pleasing introduction, the composition is worked out in the orthodox style. Each movement was warmly applauded; the slow movement was pleasing and effective, replete with melodious beauties, which were finely interpreted by the orchestra. The short but brightly-written scherzo led to a brilliant finale, which again revealed the powers of the composer over the difficulties of orchestration in a work of such magnitude.
-              </p>
-              <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
-                Although the symphony took nearly half an hour in its interpretation, the audience did not appear to tire, and, at its conclusion, the composer was rewarded by prolonged and hearty applause of a most enthusiastic character, compelling him to return and acknowledge the well-deserved plaudits to the performance of his work.&rsquo;
-              </p>
-              <footer className="mt-4 pt-3 border-t border-stone-200 text-xs font-mono uppercase tracking-widest text-amber-900 font-semibold">
-                — The Sussex Daily News (February 1880)
-              </footer>
-            </blockquote>
-
-            {/* Inscribed Performance Dates & Revival Text At Bottom */}
-            <p>
-              The symphony received a number of performances in some surprising places. These are noted, with dates, on the inside cover of the score.
-            </p>
-
-            {/* Autograph Score Performance Dates Row with Image on Left & Button on Right */}
-            <div className="my-6 flex flex-col sm:flex-row items-center justify-start gap-5">
-              <figure className="w-full sm:w-auto max-w-sm p-2.5 bg-white border-2 border-stone-300 rounded shadow-xs text-center shrink-0">
-                <div
-                  className="overflow-hidden rounded border border-stone-300 bg-stone-100 cursor-pointer group relative"
-                  onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/symphony_dates.webp`)}
-                  title="Click to enlarge autograph score dates"
-                >
-                  <img
-                    src={`${import.meta.env.BASE_URL}assets/aistudio/symphony_dates.webp`}
-                    alt="Inside cover of autograph score recording performance dates in Walter Macfarren's hand"
-                    className="w-full max-w-[320px] h-auto object-contain mx-auto group-hover:scale-[1.01] transition-transform duration-200"
-                  />
-                  <div className="absolute inset-0 bg-stone-950/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                    <span className="bg-stone-900/90 text-white text-xs px-2.5 py-1 rounded-full flex items-center gap-1 font-sans">
-                      <ZoomIn className="w-3.5 h-3.5" /> Enlarge
-                    </span>
-                  </div>
-                </div>
-              </figure>
-
-              <div className="flex flex-col items-start gap-2">
-                <button
-                  type="button"
-                  onClick={() => setShowDatesPopup(true)}
-                  className="px-4 py-2 bg-[#FFF8E1] hover:bg-[#FDE8B5] text-stone-900 border border-[#765B37] rounded font-serif text-sm font-semibold tracking-wide transition-all shadow-2xs hover:shadow-xs cursor-pointer flex items-center gap-2"
-                >
-                  <Calendar className="w-4 h-4 text-[#765B37]" />
-                  <span>see dates</span>
-                </button>
-              </div>
+            {/* Contemporary Reviews Pop-up Button */}
+            <div className="pt-2 flex justify-center">
+              <button
+                type="button"
+                onClick={() => setShowReviewsPopup(true)}
+                className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-amber-50/80 text-amber-900 hover:text-amber-950 border border-stone-300 hover:border-amber-800/60 rounded-md font-serif text-sm sm:text-base font-semibold shadow-2xs transition-colors cursor-pointer no-underline"
+              >
+                <Newspaper className="w-4 h-4 text-amber-900 shrink-0" />
+                <span>Contemporary reviews</span>
+              </button>
             </div>
-
-            <p>
-              For a relatively &lsquo;minor&rsquo; composer this record of performance was impressive to say the least. However, it was not typical; many composers would achieve maybe one and if lucky a single repeat elsewhere. The work was even revived after a ten year gap just two years before Macfarren died.
-            </p>
           </div>
         </section>
 
@@ -612,25 +459,29 @@ export const FeaturedPost: React.FC = () => {
         {/* Image Modal for Enlarged Leaf / Theme */}
         {activeImageModal && (
           <div
-            className="fixed inset-0 z-50 bg-stone-950/80 backdrop-blur-xs flex items-center justify-center p-4 cursor-pointer"
+            className="fixed inset-0 z-[60] bg-stone-950/80 backdrop-blur-xs flex items-center justify-center p-4 cursor-pointer"
             onClick={() => setActiveImageModal(null)}
           >
             <div
-              className="bg-white p-3 rounded-lg max-w-4xl max-h-[90vh] overflow-auto shadow-2xl relative"
+              className="bg-white border-2 border-[#765B37] rounded-lg max-w-4xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl relative cursor-default"
               onClick={(e) => e.stopPropagation()}
             >
-              <img
-                src={activeImageModal}
-                alt="Enlarged document leaf"
-                className="w-full h-auto max-h-[80vh] object-contain mx-auto"
-              />
-              <div className="mt-3 text-right">
+              <div className="flex items-center justify-end px-3 py-2 bg-white border-b border-stone-200 shrink-0">
                 <button
+                  type="button"
                   onClick={() => setActiveImageModal(null)}
-                  className="px-4 py-1.5 bg-stone-900 text-white text-xs font-serif rounded uppercase font-semibold hover:bg-stone-800 cursor-pointer"
+                  className="p-1 rounded hover:bg-stone-100 text-stone-500 hover:text-stone-900 transition-colors cursor-pointer shrink-0"
+                  aria-label="Close"
                 >
-                  Close
+                  <X className="w-5 h-5" />
                 </button>
+              </div>
+              <div className="overflow-y-auto p-3">
+                <img
+                  src={activeImageModal}
+                  alt="Enlarged document leaf"
+                  className="w-full h-auto max-h-[78vh] object-contain mx-auto"
+                />
               </div>
             </div>
           </div>
@@ -643,43 +494,132 @@ export const FeaturedPost: React.FC = () => {
             onClick={() => setShowDatesPopup(false)}
           >
             <div
-              className="bg-white border-2 border-[#765B37] rounded-lg max-w-md w-full p-6 shadow-2xl relative text-left"
+              className="bg-[#FAF8F5] border-2 border-[#765B37] rounded-lg max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl relative cursor-default overflow-hidden"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="flex items-center justify-between pb-3 mb-4 border-b border-stone-200">
+              <div className="flex items-center justify-between px-5 py-3.5 bg-white border-b border-stone-200 shrink-0">
                 <h3 className="font-serif text-xl sm:text-2xl font-bold text-stone-900">
                   Performance dates
                 </h3>
                 <button
                   type="button"
                   onClick={() => setShowDatesPopup(false)}
-                  className="p-1 rounded hover:bg-stone-100 text-stone-500 hover:text-stone-900 transition-colors cursor-pointer"
+                  className="p-1 rounded hover:bg-stone-100 text-stone-500 hover:text-stone-900 transition-colors cursor-pointer shrink-0"
                   aria-label="Close"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
-              <div className="font-serif text-base sm:text-lg text-stone-800 space-y-1.5 leading-relaxed">
-                <div>Brighton - February 1880</div>
-                <div>Bristol - May 1880</div>
-                <div>Covent Garden - August 1880</div>
-                <div>St James Hall - March 1882</div>
-                <div>Buxton - August &amp; September 1885</div>
-                <div>Westminster Orchestral Society - March 1890</div>
-                <div>Brixton Choral Society - May 1890</div>
-                <div>Edinburgh Orchestral Society - April 1892</div>
-                <div>Brixton - June 1902</div>
-              </div>
+              <div className="overflow-y-auto p-5 sm:p-6 space-y-6 text-left">
+                {/* Inside Cover Dates Image & Modern Text Transcription */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+                  <figure className="p-2.5 bg-white border-2 border-stone-300 rounded shadow-xs text-center">
+                    <div
+                      className="overflow-hidden rounded border border-stone-300 bg-stone-100 cursor-pointer group relative"
+                      onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/symphony_dates.webp`)}
+                      title="Click to enlarge autograph score dates"
+                    >
+                      <img
+                        src={`${import.meta.env.BASE_URL}assets/aistudio/symphony_dates.webp`}
+                        alt="Inside cover of autograph score recording performance dates in Walter Macfarren's hand"
+                        className="w-full h-auto object-contain mx-auto group-hover:scale-[1.01] transition-transform duration-200"
+                      />
+                      <div className="absolute inset-0 bg-stone-950/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <span className="bg-stone-900/90 text-white text-xs px-2.5 py-1 rounded-full flex items-center gap-1 font-sans">
+                          <ZoomIn className="w-3.5 h-3.5" /> Enlarge
+                        </span>
+                      </div>
+                    </div>
+                    <figcaption className="mt-2 font-serif text-xs sm:text-sm text-stone-600 italic">
+                      Inside cover — performance dates in Macfarren&rsquo;s hand
+                    </figcaption>
+                  </figure>
 
-              <div className="mt-6 pt-3 border-t border-stone-200 text-right">
+                  <div className="p-5 bg-white border border-stone-300 rounded shadow-xs">
+                    <h4 className="font-serif text-lg font-bold text-stone-900 pb-2 mb-3 border-b border-stone-200">
+                      Performance dates
+                    </h4>
+                    <div className="font-serif text-base sm:text-lg text-stone-800 space-y-1.5 leading-relaxed">
+                      <div>Brighton - February 1880</div>
+                      <div>Bristol - May 1880</div>
+                      <div>Covent Garden - August 1880</div>
+                      <div>St James Hall - March 1882</div>
+                      <div>Buxton - August &amp; September 1885</div>
+                      <div>Westminster Orchestral Society - March 1890</div>
+                      <div>Brixton Choral Society - May 1890</div>
+                      <div>Edinburgh Orchestral Society - April 1892</div>
+                      <div>Brixton - June 1902</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Contemporary Reviews Popup Dialog */}
+        {showReviewsPopup && (
+          <div
+            className="fixed inset-0 z-50 bg-stone-950/80 backdrop-blur-xs flex items-center justify-center p-4 cursor-pointer"
+            onClick={() => setShowReviewsPopup(false)}
+          >
+            <div
+              className="bg-[#FAF8F5] border-2 border-[#765B37] rounded-lg max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl relative cursor-default overflow-hidden"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between px-5 py-3.5 bg-white border-b border-stone-200 shrink-0">
+                <h3 className="font-serif text-xl sm:text-2xl font-bold text-stone-900">
+                  Contemporary reviews
+                </h3>
                 <button
                   type="button"
-                  onClick={() => setShowDatesPopup(false)}
-                  className="px-4 py-1.5 bg-[#FFF8E1] hover:bg-[#FDE8B5] text-stone-900 border border-[#765B37] rounded font-serif text-xs uppercase font-semibold tracking-wider cursor-pointer shadow-2xs"
+                  onClick={() => setShowReviewsPopup(false)}
+                  className="p-1 rounded hover:bg-stone-100 text-stone-500 hover:text-stone-900 transition-colors cursor-pointer shrink-0"
+                  aria-label="Close"
                 >
-                  Close
+                  <X className="w-5 h-5" />
                 </button>
+              </div>
+
+              <div className="overflow-y-auto p-5 sm:p-6 text-left space-y-5 font-serif text-stone-800 text-base sm:text-lg leading-relaxed">
+                <p>
+                  The premi&egrave;re of the symphony was in Brighton. Walter in his autobiography recounts an enthusiastic reception.
+                </p>
+
+                <blockquote className="p-5 sm:p-6 bg-white border-l-4 border-amber-800 border-y border-r border-stone-200 rounded-r shadow-xs space-y-3">
+                  <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
+                    On the 5th of February, 1880, my overture, &ldquo;Hero and Leander,&rdquo; was given at the Philharmonic as before mentioned, and my Symphony in B flat was produced at Kuhe&apos;s Brighton Festival on the 24th of the same month, and hence it has been nicknamed &ldquo;The Brighton Symphony.&rdquo;
+                  </p>
+                  <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
+                    Many of the orchestral professors engaged at the Academy were likewise in Mr. Kuhe&apos;s Band, and others, as well as the leading students, volunteered to go down to Brighton, and thus increase the orchestra in support of their conductor, and the occasion was marked by great enthusiasm.
+                  </p>
+                  <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
+                    My dinner-party at the &ldquo;Old Ship&rdquo; (where I was located) was augmented by the arrival of my dear brother G. A. Macfarren, accompanied by his then secretary, the late Windyer Clark, both of whom had travelled down expressly to hear the Symphony, and returned the same night.
+                  </p>
+                  <footer className="pt-3 border-t border-stone-200 text-xs font-mono uppercase tracking-widest text-amber-900 font-semibold">
+                    — Walter Macfarren, Memories: An Autobiography (1905)
+                  </footer>
+                </blockquote>
+
+                <p>
+                  A reviewer from The Sussex Daily News likewise:
+                </p>
+
+                <blockquote className="p-5 sm:p-6 bg-white border-l-4 border-amber-800 border-y border-r border-stone-200 rounded-r shadow-xs space-y-3">
+                  <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
+                    &lsquo;One of the prominent features in the concert was the performance by the orchestra of Walter Macfarren&rsquo;s Symphony in B flat, composed expressly for the festival, and conducted by the composer. The talented professor of the Royal Academy has on previous occasions shown his great ability in orchestral writing, several of his latest works having been produced for the first time at Mr Kuhe&rsquo;s Festival.
+                  </p>
+                  <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
+                    The symphony performed yesterday evening enhanced the popularity of the composer, and its hearty reception by the audience must be chronicled as one of the greatest successes of the present festival. Opening with a pleasing introduction, the composition is worked out in the orthodox style. Each movement was warmly applauded; the slow movement was pleasing and effective, replete with melodious beauties, which were finely interpreted by the orchestra. The short but brightly-written scherzo led to a brilliant finale, which again revealed the powers of the composer over the difficulties of orchestration in a work of such magnitude.
+                  </p>
+                  <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
+                    Although the symphony took nearly half an hour in its interpretation, the audience did not appear to tire, and, at its conclusion, the composer was rewarded by prolonged and hearty applause of a most enthusiastic character, compelling him to return and acknowledge the well-deserved plaudits to the performance of his work.&rsquo;
+                  </p>
+                  <footer className="pt-3 border-t border-stone-200 text-xs font-mono uppercase tracking-widest text-amber-900 font-semibold">
+                    — The Sussex Daily News (February 1880)
+                  </footer>
+                </blockquote>
               </div>
             </div>
           </div>

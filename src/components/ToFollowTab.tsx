@@ -11,6 +11,7 @@ import { ErnestAustinPost } from './ErnestAustinPost';
 import { EmanuelMoorPost } from './EmanuelMoorPost';
 import { MaryAndersonLucasPost } from './MaryAndersonLucasPost';
 import { ArthurHintonPost } from './ArthurHintonPost';
+import { WilliamHenryReedPost } from './WilliamHenryReedPost';
 import { CardsCarousel, CarouselCard } from './CardsCarousel';
 import { ArrowLeft } from 'lucide-react';
 import { trackPage } from '../lib/analytics';
@@ -76,7 +77,7 @@ export const TO_FOLLOW_ARTICLES: ToFollowArticle[] = [
     dates: '1866–1939',
     image: `${import.meta.env.BASE_URL}assets/aistudio/photo2_199f64f0.webp`,
     quote: '“A tale of two cities and three symphonies”',
-    notableWork: '2nd Symphony (Symphony No. 2 in G major, 1905)',
+    notableWork: 'Symphony No. 2 in G major (1905)',
     tags: [
       'Percy Sherwood',
       '2nd Symphony',
@@ -201,6 +202,24 @@ export const TO_FOLLOW_ARTICLES: ToFollowArticle[] = [
       'Endymion',
       'Porphyria’s Lover',
       'Rottingdean'
+    ]
+  },
+  {
+    id: 'william-henry-reed',
+    name: 'William “Billy” Reed',
+    dates: '1875–1942',
+    image: `${import.meta.env.BASE_URL}assets/aistudio/photo_4693fd63.webp`,
+    quote: '“Composer, violinist, and Elgar’s confidant”',
+    notableWork: 'Symphony for Strings (1933)',
+    tags: [
+      'William Henry Reed',
+      'Billy Reed',
+      'Symphony for Strings',
+      'Edward Elgar',
+      'London Symphony Orchestra',
+      'Bromley and Chislehurst Orchestra',
+      'Marjorie Whyte',
+      'Elgar as I Knew Him'
     ]
   }
 ];
@@ -442,6 +461,23 @@ export const ToFollowTab: React.FC<ToFollowTabProps> = ({ initialArticleId = nul
           </button>
         </div>
         <ArthurHintonPost onBack={handleBackToCarousel} />
+      </div>
+    );
+  }
+
+  if (selectedArticleId === 'william-henry-reed') {
+    return (
+      <div className="space-y-4">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-4">
+          <button
+            onClick={handleBackToCarousel}
+            className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-stone-100 text-stone-800 border border-stone-300 rounded font-serif text-sm font-semibold transition-colors cursor-pointer shadow-2xs group"
+          >
+            <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1 text-amber-900" />
+            <span>Back to Cards Carousel</span>
+          </button>
+        </div>
+        <WilliamHenryReedPost onBack={handleBackToCarousel} />
       </div>
     );
   }
