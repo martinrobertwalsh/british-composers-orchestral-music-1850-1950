@@ -4,7 +4,7 @@ import { Volume2, ArrowUp, ZoomIn, X, ArrowLeft, Play, BookOpen, PenLine, Quote,
 import { QuaversIcon } from './QuaversIcon';
 import { HolePunchMargin } from './HolePunchMargin';
 import { ListenToItAllLink } from './ListenToItAllLink';
-import { FramedYouTubePlayer } from './FramedYouTubePlayer';
+import { FramedYouTubePlayer, scrollToYouTubePlayer } from './FramedYouTubePlayer';
 import { ArchivalImageModal } from './ArchivalImageModal';
 import { useYouTubeWorkPlayer } from '../utils/youtubePlayer';
 
@@ -92,7 +92,7 @@ export const ROMorrisPost: React.FC<ROMorrisPostProps> = ({ onBack }) => {
 
                   <button
                     type="button"
-                    onClick={() => scrollToSection('morris-sinfonia-workpage')}
+                    onClick={() => scrollToYouTubePlayer('morris-sinfonia-youtube-player')}
                     className="w-full flex items-center justify-between gap-2 px-3 py-2 bg-[#FAF8F5] hover:bg-amber-50/70 border border-stone-300 hover:border-amber-800/60 rounded-md text-left transition-colors cursor-pointer group"
                   >
                     <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">

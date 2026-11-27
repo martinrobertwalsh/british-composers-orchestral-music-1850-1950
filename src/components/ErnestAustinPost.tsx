@@ -4,7 +4,7 @@ import { Volume2, ArrowUp, ZoomIn, X, ArrowLeft, BookOpen, PenLine, Newspaper } 
 import { QuaversIcon } from './QuaversIcon';
 import { HolePunchMargin } from './HolePunchMargin';
 import { ListenToItAllLink } from './ListenToItAllLink';
-import { FramedYouTubePlayer } from './FramedYouTubePlayer';
+import { FramedYouTubePlayer, scrollToYouTubePlayer } from './FramedYouTubePlayer';
 import { useYouTubeWorkPlayer } from '../utils/youtubePlayer';
 
 const AUSTIN_YT_VIDEO_ID = 'OZFYBww4xnI';
@@ -98,7 +98,7 @@ export const ErnestAustinPost: React.FC<ErnestAustinPostProps> = ({
 
                   <button
                     type="button"
-                    onClick={() => scrollToSection('austin-vicar-section')}
+                    onClick={() => scrollToYouTubePlayer('austin-vicar-youtube-player')}
                     className="w-full flex items-center justify-between gap-2 px-3 py-2 bg-[#FAF8F5] hover:bg-amber-50/70 border border-stone-300 hover:border-amber-800/60 rounded-md text-left transition-colors cursor-pointer group"
                   >
                     <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">

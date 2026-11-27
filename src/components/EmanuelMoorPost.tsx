@@ -1,7 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { Volume2, ArrowUp, ArrowLeft, ZoomIn, X, Play } from 'lucide-react';
 import { QuaversIcon } from './QuaversIcon';
-import { FramedYouTubePlayer } from './FramedYouTubePlayer';
+import { FramedYouTubePlayer, scrollToYouTubePlayer } from './FramedYouTubePlayer';
 import { ArchivalImageModal } from './ArchivalImageModal';
 import { useYouTubeWorkPlayer } from '../utils/youtubePlayer';
 
@@ -141,7 +141,7 @@ export const EmanuelMoorPost: React.FC<EmanuelMoorPostProps> = ({
                   <div className="grid grid-cols-1 gap-2 w-full">
                     <button
                       type="button"
-                      onClick={() => scrollToSection('moor-symphony-3-section')}
+                      onClick={() => scrollToYouTubePlayer('moor-symphony-3-youtube-player')}
                       className="flex items-center justify-between gap-2 px-3 py-2 bg-[#FAF8F5] hover:bg-amber-50/70 border border-stone-300 hover:border-amber-800/60 rounded-md text-left transition-colors cursor-pointer group"
                     >
                       <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">
@@ -152,7 +152,7 @@ export const EmanuelMoorPost: React.FC<EmanuelMoorPostProps> = ({
 
                     <button
                       type="button"
-                      onClick={() => scrollToSection('moor-symphony-5-section')}
+                      onClick={() => scrollToYouTubePlayer('moor-symphony-5-youtube-player')}
                       className="flex items-center justify-between gap-2 px-3 py-2 bg-[#FAF8F5] hover:bg-amber-50/70 border border-stone-300 hover:border-amber-800/60 rounded-md text-left transition-colors cursor-pointer group"
                     >
                       <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">

@@ -35,6 +35,15 @@ function formatTime(seconds: number): string {
   return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
 }
 
+export function scrollToYouTubePlayer(iframeId: string): void {
+  const el =
+    document.getElementById(`${iframeId}-container`) ||
+    document.getElementById(iframeId);
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+}
+
 export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
   player,
   iframeId,
@@ -57,7 +66,7 @@ export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
   const portraitFrameClasses = THUMBNAIL_PORTRAIT_CLASSES[player.videoId];
 
   return (
-    <div className={className}>
+    <div id={`${iframeId}-container`} className={`scroll-mt-24 ${className}`}>
       <div className="bg-white border-[5px] border-[#765B37] rounded-lg p-1 sm:p-1.5 shadow-[0_18px_40px_-4px_rgba(20,18,16,0.58),0_6px_16px_-2px_rgba(20,18,16,0.36)]">
         {/* 16:9 Video Viewport */}
         <div className="relative w-full aspect-video overflow-hidden rounded bg-stone-950 select-none">

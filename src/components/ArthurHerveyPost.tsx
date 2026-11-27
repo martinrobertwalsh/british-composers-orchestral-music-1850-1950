@@ -4,7 +4,7 @@ import { Volume2, ArrowUp, ZoomIn, ArrowLeft, BookOpen, PenLine, X, Newspaper, A
 import { QuaversIcon } from './QuaversIcon';
 import { HolePunchMargin } from './HolePunchMargin';
 import { ListenToItAllLink } from './ListenToItAllLink';
-import { FramedYouTubePlayer } from './FramedYouTubePlayer';
+import { FramedYouTubePlayer, scrollToYouTubePlayer } from './FramedYouTubePlayer';
 import { useYouTubeWorkPlayer } from '../utils/youtubePlayer';
 
 const HERVEY_YT_VIDEO_ID = '9Biwq8hOWzk';
@@ -92,7 +92,7 @@ export const ArthurHerveyPost: React.FC<ArthurHerveyPostProps> = ({ onBack, isFe
 
                   <button
                     type="button"
-                    onClick={() => scrollToSection('hervey-summer-workpage')}
+                    onClick={() => scrollToYouTubePlayer('hervey-summer-youtube-player')}
                     className="w-full flex items-center justify-between gap-2 px-3 py-2 bg-[#FAF8F5] hover:bg-amber-50/70 border border-stone-300 hover:border-amber-800/60 rounded-md text-left transition-colors cursor-pointer group"
                   >
                     <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">
