@@ -1,9 +1,10 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { ZoomIn, Calendar, X, ArrowUp, Volume2, BookOpen, PenLine, Play, Newspaper } from 'lucide-react';
+import { ZoomIn, Calendar, X, ArrowUp, Volume2, BookOpen, PenLine, Play, Newspaper, Music } from 'lucide-react';
 import { QuaversIcon } from './QuaversIcon';
 import { HolePunchMargin } from './HolePunchMargin';
 import { ListenToItAllLink } from './ListenToItAllLink';
 import { FramedYouTubePlayer } from './FramedYouTubePlayer';
+import { ArchivalImageModal } from './ArchivalImageModal';
 import { useYouTubeWorkPlayer } from '../utils/youtubePlayer';
 
 const MACFARREN_YT_VIDEO_ID = 'bMRjgkb7tpM';
@@ -207,6 +208,17 @@ export const FeaturedPost: React.FC = () => {
                     <span>{jump.label}</span>
                   </button>
                 ))}
+              </div>
+
+              <div className="mt-5 flex justify-center">
+                <button
+                  type="button"
+                  onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/snippet_89ad4c83.jpg`)}
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-amber-50/80 text-amber-900 hover:text-amber-950 border border-stone-300 hover:border-amber-800/60 rounded-md font-serif text-sm sm:text-base font-semibold shadow-2xs transition-colors cursor-pointer no-underline"
+                >
+                  <Music className="w-4 h-4 text-amber-900 shrink-0" />
+                  <span>SCORE SNIPPET</span>
+                </button>
               </div>
             </div>
 
@@ -458,33 +470,24 @@ export const FeaturedPost: React.FC = () => {
 
         {/* Image Modal for Enlarged Leaf / Theme */}
         {activeImageModal && (
-          <div
-            className="fixed inset-0 z-[60] bg-stone-950/80 backdrop-blur-xs flex items-center justify-center p-4 cursor-pointer"
-            onClick={() => setActiveImageModal(null)}
-          >
-            <div
-              className="bg-white border-2 border-[#765B37] rounded-lg max-w-4xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl relative cursor-default"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="flex items-center justify-end px-3 py-2 bg-white border-b border-stone-200 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => setActiveImageModal(null)}
-                  className="p-1 rounded hover:bg-stone-100 text-stone-500 hover:text-stone-900 transition-colors cursor-pointer shrink-0"
-                  aria-label="Close"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-              <div className="overflow-y-auto p-3">
-                <img
-                  src={activeImageModal}
-                  alt="Enlarged document leaf"
-                  className="w-full h-auto max-h-[78vh] object-contain mx-auto"
-                />
-              </div>
-            </div>
-          </div>
+          <ArchivalImageModal
+            src={activeImageModal}
+            title={
+              activeImageModal.includes('snippet_89ad4c83')
+                ? 'Score Snippet — Symphony in B♭ (1879)'
+                : activeImageModal.includes('symphony_dates')
+                ? 'Performance Dates — Autograph Score'
+                : activeImageModal.includes('symphony_cover')
+                ? 'Symphony in B♭ — Autograph Score Cover'
+                : ''
+            }
+            alt={
+              activeImageModal.includes('snippet_89ad4c83')
+                ? 'Score snippet from Walter Macfarren Symphony in B flat (1879)'
+                : 'Enlarged document leaf'
+            }
+            onClose={() => setActiveImageModal(null)}
+          />
         )}
 
         {/* Performance Dates Popup Dialog */}

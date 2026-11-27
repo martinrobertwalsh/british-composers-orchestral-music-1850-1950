@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { ArchivalImageModal } from './ArchivalImageModal';
 import { Volume2, ArrowUp, ArrowLeft, ZoomIn, X } from 'lucide-react';
 import { QuaversIcon } from './QuaversIcon';
 
@@ -171,37 +172,12 @@ export const WilliamHenryReedPost: React.FC<WilliamHenryReedPostProps> = ({
         </div>
         {/* Image Modal */}
         {activeImageModal && (
-          <div
-            className="fixed inset-0 z-50 bg-stone-950/80 backdrop-blur-xs flex items-center justify-center p-4 cursor-pointer"
-            onClick={() => setActiveImageModal(null)}
-          >
-            <div
-              className="bg-white border-2 border-[#765B37] rounded-lg max-w-xl w-full p-4 shadow-2xl relative"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="flex items-center justify-between pb-2 mb-3 border-b border-stone-200">
-                <h3 className="font-serif text-lg font-bold text-stone-900">
-                  William &ldquo;Billy&rdquo; Reed (1875–1942)
-                </h3>
-                <button
-                  type="button"
-                  onClick={() => setActiveImageModal(null)}
-                  className="p-1 rounded hover:bg-stone-100 text-stone-500 hover:text-stone-900 transition-colors cursor-pointer"
-                  aria-label="Close"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-              <div className="overflow-hidden rounded border border-stone-200 bg-stone-100">
-                <img
-                  src={activeImageModal}
-                  alt="William “Billy” Reed (1875–1942)"
-                  referrerPolicy="no-referrer"
-                  className="w-full h-auto max-h-[75vh] object-contain mx-auto"
-                />
-              </div>
-            </div>
-          </div>
+          <ArchivalImageModal
+            src={activeImageModal}
+            title="William “Billy” Reed (1875–1942)"
+            alt="William “Billy” Reed (1875–1942)"
+            onClose={() => setActiveImageModal(null)}
+          />
         )}
       </div>
     </article>

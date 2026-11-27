@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { ArchivalImageModal } from './ArchivalImageModal';
 import { Volume2, ArrowUp, ZoomIn, ArrowLeft, BookOpen, PenLine, X, Newspaper, Award, Music } from 'lucide-react';
 import { QuaversIcon } from './QuaversIcon';
 import { HolePunchMargin } from './HolePunchMargin';
@@ -338,42 +339,20 @@ export const ArthurHerveyPost: React.FC<ArthurHerveyPostProps> = ({ onBack, isFe
 
         {/* Image Modal for Full-screen Enlarge */}
         {activeImageModal && (
-          <div
-            className="fixed inset-0 z-[60] bg-stone-950/80 backdrop-blur-xs flex items-center justify-center p-4 cursor-pointer"
-            onClick={() => setActiveImageModal(null)}
-          >
-            <div
-              className="bg-white border-2 border-[#765B37] rounded-lg max-w-4xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl relative cursor-default"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="flex items-center justify-between px-4 py-2.5 bg-white border-b border-stone-200 shrink-0 gap-3">
-                <h3 className="font-serif text-base sm:text-lg font-bold text-stone-900 text-left">
-                  {activeImageModal.includes('killiane_castle')
-                    ? 'Killiane Castle, Wexford'
-                    : activeImageModal.includes('hervey_plaque')
-                    ? 'Arthur Hervey Plaque — Royal Academy of Music'
-                    : activeImageModal.includes('hervey_summer_manuscript')
-                    ? 'Score Snippet — Summer (Manuscript Excerpt)'
-                    : 'Arthur Hervey (1855–1922)'}
-                </h3>
-                <button
-                  type="button"
-                  onClick={() => setActiveImageModal(null)}
-                  className="p-1 rounded hover:bg-stone-100 text-stone-500 hover:text-stone-900 transition-colors cursor-pointer shrink-0"
-                  aria-label="Close"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-              <div className="overflow-y-auto p-3">
-                <img
-                  src={activeImageModal}
-                  alt="Enlarged document or portrait"
-                  className="w-full h-auto max-h-[78vh] object-contain mx-auto"
-                />
-              </div>
-            </div>
-          </div>
+          <ArchivalImageModal
+            src={activeImageModal}
+            title={
+              activeImageModal.includes('killiane_castle')
+                ? 'Killiane Castle, Wexford'
+                : activeImageModal.includes('hervey_plaque')
+                ? 'Arthur Hervey Plaque — Royal Academy of Music'
+                : activeImageModal.includes('hervey_summer_manuscript')
+                ? 'Score Snippet — Summer (Manuscript Excerpt)'
+                : 'Arthur Hervey (1855–1922)'
+            }
+            alt="Enlarged document or portrait"
+            onClose={() => setActiveImageModal(null)}
+          />
         )}
 
         {/* Contemporary Reviews Popup Dialog */}

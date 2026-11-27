@@ -4,6 +4,7 @@ import { QuaversIcon } from './QuaversIcon';
 import { HolePunchMargin } from './HolePunchMargin';
 import { ListenToItAllLink } from './ListenToItAllLink';
 import { FramedYouTubePlayer } from './FramedYouTubePlayer';
+import { ArchivalImageModal } from './ArchivalImageModal';
 import { useYouTubeWorkPlayer } from '../utils/youtubePlayer';
 
 const ONEILL_YT_VIDEO_ID = 'GjSFZTRtagU';
@@ -375,39 +376,12 @@ export const NormanONeillPost: React.FC<NormanONeillPostProps> = ({ onBack }) =>
 
         {/* Image Modal */}
         {activeImageModal && (
-          <div
-            className="fixed inset-0 z-[60] bg-stone-950/80 backdrop-blur-xs flex items-center justify-center p-4 cursor-pointer"
-            onClick={() => setActiveImageModal(null)}
-          >
-            <div
-              className="bg-white border-2 border-[#765B37] rounded-lg max-w-4xl w-auto min-w-[min(90vw,22rem)] max-h-[90vh] flex flex-col overflow-hidden shadow-2xl relative cursor-default"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="flex items-center justify-between px-4 py-2.5 bg-white border-b border-stone-200 shrink-0 gap-3">
-                <h3 className="font-serif text-base sm:text-lg font-bold text-stone-900 text-left">
-                  {activeImageModal.title}
-                </h3>
-                <button
-                  type="button"
-                  onClick={() => setActiveImageModal(null)}
-                  className="p-1 rounded hover:bg-stone-100 text-stone-500 hover:text-stone-900 transition-colors cursor-pointer shrink-0"
-                  aria-label="Close"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-              <div className="overflow-y-auto p-3">
-                <div className="overflow-hidden rounded border border-stone-200 bg-stone-100 flex justify-center">
-                  <img
-                    src={activeImageModal.src}
-                    alt={activeImageModal.title}
-                    referrerPolicy="no-referrer"
-                    className="max-w-full w-auto h-auto max-h-[78vh] object-contain mx-auto"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
+          <ArchivalImageModal
+            src={activeImageModal.src}
+            title={activeImageModal.title}
+            alt={activeImageModal.title}
+            onClose={() => setActiveImageModal(null)}
+          />
         )}
         {/* Delius Letter Transcription Modal */}
         {isDeliusLetterTextOpen && (

@@ -1,9 +1,10 @@
 import React, { useState, useRef } from 'react';
-import { BookOpen, Volume2, ZoomIn, PenLine, ArrowLeft, ArrowUp, X, Quote, Newspaper } from 'lucide-react';
+import { BookOpen, Volume2, ZoomIn, PenLine, ArrowLeft, ArrowUp, X, Quote, Newspaper, Music } from 'lucide-react';
 import { QuaversIcon } from './QuaversIcon';
 import { HolePunchMargin } from './HolePunchMargin';
 import { ListenToItAllLink } from './ListenToItAllLink';
 import { FramedYouTubePlayer } from './FramedYouTubePlayer';
+import { ArchivalImageModal } from './ArchivalImageModal';
 import { useYouTubeWorkPlayer } from '../utils/youtubePlayer';
 
 const SPEER_RHAPSODY_YT_VIDEO_ID = 'YaoSnd5XOdY';
@@ -308,6 +309,17 @@ export const WilliamSpeerPost: React.FC<WilliamSpeerPostProps> = ({ onBack, isFe
                 </>
               }
             />
+
+            <div className="mt-5 flex justify-center">
+              <button
+                type="button"
+                onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/snippet_acdcb2b8.jpg`)}
+                className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-amber-50/80 text-amber-900 hover:text-amber-950 border border-stone-300 hover:border-amber-800/60 rounded-md font-serif text-sm sm:text-base font-semibold shadow-2xs transition-colors cursor-pointer no-underline"
+              >
+                <Music className="w-4 h-4 text-amber-900 shrink-0" />
+                <span>SCORE SNIPPET</span>
+              </button>
+            </div>
           </div>
 
           {/* Musical Analysis */}
@@ -603,42 +615,26 @@ export const WilliamSpeerPost: React.FC<WilliamSpeerPostProps> = ({ onBack, isFe
 
       {/* Image Modal */}
       {activeImageModal && (
-        <div
-          className="fixed inset-0 z-[60] bg-stone-950/80 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-200 cursor-pointer"
-          onClick={() => setActiveImageModal(null)}
-        >
-          <div
-            className="relative max-w-4xl max-h-[90vh] flex flex-col overflow-hidden bg-white border-2 border-[#765B37] rounded-lg shadow-2xl cursor-default"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between px-4 py-2.5 bg-white border-b border-stone-200 shrink-0 gap-3">
-              <p className="font-serif text-sm sm:text-base font-bold text-stone-900 text-left">
-                {activeImageModal.includes('legacy_dc57f23c')
-                  ? 'Hastings and St Leonards Observer — Published Saturday, 17 June 1939'
-                  : activeImageModal.includes('photo_b3c2ba5c')
-                  ? 'William Henry Speer, M.A. Mus Doc. — Memorial tablet at Great Malvern Cemetery (1863–1937)'
-                  : activeImageModal.includes('speer_photo_68fbde93')
-                  ? 'William and Marion'
-                  : 'Dr. William Henry Speer (1863–1937)'}
-              </p>
-              <button
-                type="button"
-                onClick={() => setActiveImageModal(null)}
-                className="p-1 rounded hover:bg-stone-100 text-stone-500 hover:text-stone-900 transition-colors cursor-pointer shrink-0"
-                aria-label="Close image preview"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-            <div className="overflow-y-auto p-3">
-              <img
-                src={activeImageModal}
-                alt="Archival document"
-                className="max-h-[78vh] w-auto mx-auto rounded object-contain filter contrast-105"
-              />
-            </div>
-          </div>
-        </div>
+        <ArchivalImageModal
+          src={activeImageModal}
+          title={
+            activeImageModal.includes('snippet_acdcb2b8')
+              ? 'Score Snippet — Nocturne for strings (Op. 17)'
+              : activeImageModal.includes('legacy_dc57f23c')
+              ? 'Hastings and St Leonards Observer — Published Saturday, 17 June 1939'
+              : activeImageModal.includes('photo_b3c2ba5c')
+              ? 'William Henry Speer, M.A. Mus Doc. — Memorial tablet at Great Malvern Cemetery (1863–1937)'
+              : activeImageModal.includes('speer_photo_68fbde93')
+              ? 'William and Marion'
+              : 'Dr. William Henry Speer (1863–1937)'
+          }
+          alt={
+            activeImageModal.includes('snippet_acdcb2b8')
+              ? 'Score snippet from Nocturne for strings (Op. 17) by W. H. Speer'
+              : 'Archival document'
+          }
+          onClose={() => setActiveImageModal(null)}
+        />
       )}
     </article>
   );

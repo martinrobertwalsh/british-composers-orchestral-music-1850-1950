@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { ArchivalImageModal } from './ArchivalImageModal';
 import { ZoomIn, X, ArrowLeft, ArrowUp, BookOpen, PenLine, Volume2, Play } from 'lucide-react';
 import { HolePunchMargin } from './HolePunchMargin';
 import { QuaversIcon } from './QuaversIcon';
@@ -275,37 +276,13 @@ export const PercySherwoodPost: React.FC<PercySherwoodPostProps> = ({
 
         {/* Image Modal */}
         {activeImageModal && (
-          <div
-            className="fixed inset-0 z-50 bg-stone-950/80 backdrop-blur-xs flex items-center justify-center p-4 cursor-pointer"
-            onClick={() => setActiveImageModal(null)}
-          >
-            <div
-              className="bg-white border-2 border-[#765B37] rounded-lg max-w-xl w-full p-4 shadow-2xl relative"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="flex items-center justify-between pb-2 mb-3 border-b border-stone-200">
-                <h3 className="font-serif text-lg font-bold text-stone-900">
-                  Percy Sherwood (1866–1939)
-                </h3>
-                <button
-                  type="button"
-                  onClick={() => setActiveImageModal(null)}
-                  className="p-1 rounded hover:bg-stone-100 text-stone-500 hover:text-stone-900 transition-colors cursor-pointer"
-                  aria-label="Close"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-              <div className="overflow-hidden rounded border border-stone-200 bg-stone-100">
-                <img
-                  src={activeImageModal}
-                  alt="Percy Sherwood archival portrait enlargement"
-                  referrerPolicy="no-referrer"
-                  className="w-full h-auto max-h-[75vh] object-contain mx-auto filter grayscale contrast-105"
-                />
-              </div>
-            </div>
-          </div>
+          <ArchivalImageModal
+            src={activeImageModal}
+            title="Percy Sherwood (1866–1939)"
+            alt="Percy Sherwood archival portrait enlargement"
+            imgClassName="filter grayscale contrast-105"
+            onClose={() => setActiveImageModal(null)}
+          />
         )}
       </div>
     </article>

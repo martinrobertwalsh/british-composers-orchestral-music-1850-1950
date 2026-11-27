@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { Volume2, ArrowUp, ZoomIn, X, BookOpen, PenLine, Newspaper } from 'lucide-react';
+import { Volume2, ArrowUp, ZoomIn, X, BookOpen, PenLine, Newspaper, Music } from 'lucide-react';
 import { QuaversIcon } from './QuaversIcon';
 import { HolePunchMargin } from './HolePunchMargin';
 import { ListenToItAllLink } from './ListenToItAllLink';
 import { FramedYouTubePlayer } from './FramedYouTubePlayer';
+import { ArchivalImageModal } from './ArchivalImageModal';
 import { useYouTubeWorkPlayer } from '../utils/youtubePlayer';
 
 const MATTHAY_YT_VIDEO_ID = '40F3rR1Oa3g';
@@ -160,6 +161,17 @@ export const TobiasMatthayPost: React.FC = () => {
                 </>
               }
             />
+
+            <div className="mt-5 flex justify-center">
+              <button
+                type="button"
+                onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/image_39994c25.png`)}
+                className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-amber-50/80 text-amber-900 hover:text-amber-950 border border-stone-300 hover:border-amber-800/60 rounded-md font-serif text-sm sm:text-base font-semibold shadow-2xs transition-colors cursor-pointer no-underline"
+              >
+                <Music className="w-4 h-4 text-amber-900 shrink-0" />
+                <span>SCORE SNIPPET</span>
+              </button>
+            </div>
           </div>
 
           {/* Narrative Flow & Musical Analysis */}
@@ -281,46 +293,28 @@ export const TobiasMatthayPost: React.FC = () => {
 
         {/* Image Modal */}
         {activeImageModal && (
-          <div
-            className="fixed inset-0 z-50 bg-stone-950/80 backdrop-blur-xs flex items-center justify-center p-4 cursor-pointer"
-            onClick={() => setActiveImageModal(null)}
-          >
-            <div
-              className="bg-white border-2 border-[#765B37] rounded-lg max-w-2xl w-full p-4 shadow-2xl relative"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="flex items-center justify-between pb-2 mb-3 border-b border-stone-200">
-                <h3 className="font-serif text-lg font-bold text-stone-900">
-                  {activeImageModal.includes('high_marley')
-                    ? "Tobias Matthay's Country Residence: 'High Marley', Haslemere"
-                    : activeImageModal.includes('matthay_piano_school')
-                    ? 'The Tobias Matthay Piano School, Wimpole Street, London'
-                    : 'Tobias Matthay (1858–1945)'}
-                </h3>
-                <button
-                  type="button"
-                  onClick={() => setActiveImageModal(null)}
-                  className="p-1 rounded hover:bg-stone-100 text-stone-500 hover:text-stone-900 transition-colors cursor-pointer"
-                  aria-label="Close"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-              <div className="overflow-hidden rounded border border-stone-200 bg-stone-100">
-                <img
-                  src={activeImageModal}
-                  alt={
-                    activeImageModal.includes('high_marley')
-                      ? 'High Marley, Haslemere'
-                      : activeImageModal.includes('matthay_piano_school')
-                      ? 'Tobias Matthay Piano School'
-                      : 'Tobias Matthay'
-                  }
-                  className="w-full h-auto max-h-[75vh] object-contain mx-auto"
-                />
-              </div>
-            </div>
-          </div>
+          <ArchivalImageModal
+            src={activeImageModal}
+            title={
+              activeImageModal.includes('high_marley')
+                ? "Tobias Matthay's Country Residence: 'High Marley', Haslemere"
+                : activeImageModal.includes('matthay_piano_school')
+                ? 'The Tobias Matthay Piano School, Wimpole Street, London'
+                : activeImageModal.includes('image_39994c25')
+                ? 'Score Snippet — In May (Symphonic Overture)'
+                : 'Tobias Matthay (1858–1945)'
+            }
+            alt={
+              activeImageModal.includes('high_marley')
+                ? 'High Marley, Haslemere'
+                : activeImageModal.includes('matthay_piano_school')
+                ? 'Tobias Matthay Piano School'
+                : activeImageModal.includes('image_39994c25')
+                ? 'Score snippet from In May by Tobias Matthay'
+                : 'Tobias Matthay'
+            }
+            onClose={() => setActiveImageModal(null)}
+          />
         )}
 
         {/* Contemporary Reviews Modal */}

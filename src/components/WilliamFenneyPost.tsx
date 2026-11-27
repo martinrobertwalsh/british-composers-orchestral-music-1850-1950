@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { ZoomIn, X, ArrowLeft, ArrowUp, BookOpen, PenLine, Volume2, Newspaper, Quote } from 'lucide-react';
+import { ZoomIn, X, ArrowLeft, ArrowUp, BookOpen, PenLine, Volume2, Newspaper, Quote, Music } from 'lucide-react';
 import { HolePunchMargin } from './HolePunchMargin';
 import { QuaversIcon } from './QuaversIcon';
 import { ListenToItAllLink } from './ListenToItAllLink';
 import { FramedYouTubePlayer } from './FramedYouTubePlayer';
+import { ArchivalImageModal } from './ArchivalImageModal';
 import { useYouTubeWorkPlayer } from '../utils/youtubePlayer';
 
 const FENNEY_YT_VIDEO_ID = 'rEgbrM6bUms';
@@ -164,6 +165,22 @@ export const WilliamFenneyPost: React.FC<WilliamFenneyPostProps> = ({ onBack, is
                 </>
               }
             />
+
+            <div className="mt-5 flex justify-center">
+              <button
+                type="button"
+                onClick={() =>
+                  setActiveImageModal({
+                    src: `${import.meta.env.BASE_URL}assets/aistudio/snippet_42e65931.jpg`,
+                    title: 'Score Snippet — Pastoral for Small Orchestra (1916)',
+                  })
+                }
+                className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-amber-50/80 text-amber-900 hover:text-amber-950 border border-stone-300 hover:border-amber-800/60 rounded-md font-serif text-sm sm:text-base font-semibold shadow-2xs transition-colors cursor-pointer no-underline"
+              >
+                <Music className="w-4 h-4 text-amber-900 shrink-0" />
+                <span>SCORE SNIPPET</span>
+              </button>
+            </div>
           </div>
 
           <div className="font-serif text-stone-800 text-lg sm:text-xl leading-relaxed space-y-6 text-left">
@@ -280,36 +297,12 @@ export const WilliamFenneyPost: React.FC<WilliamFenneyPostProps> = ({ onBack, is
 
         {/* Image Modal */}
         {activeImageModal && (
-          <div
-            className="fixed inset-0 z-50 bg-stone-950/80 backdrop-blur-xs flex items-center justify-center p-4 cursor-pointer"
-            onClick={() => setActiveImageModal(null)}
-          >
-            <div
-              className="bg-white border-2 border-[#765B37] rounded-lg max-w-4xl w-full p-4 shadow-2xl relative"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="flex items-center justify-between pb-2 mb-3 border-b border-stone-200">
-                <h3 className="font-serif text-lg font-bold text-stone-900">
-                  {activeImageModal.title}
-                </h3>
-                <button
-                  type="button"
-                  onClick={() => setActiveImageModal(null)}
-                  className="p-1 rounded hover:bg-stone-100 text-stone-500 hover:text-stone-900 transition-colors cursor-pointer"
-                  aria-label="Close"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-              <div className="overflow-hidden rounded border border-stone-200 bg-stone-100">
-                <img
-                  src={activeImageModal.src}
-                  alt={activeImageModal.title}
-                  className="w-full h-auto max-h-[75vh] object-contain mx-auto"
-                />
-              </div>
-            </div>
-          </div>
+          <ArchivalImageModal
+            src={activeImageModal.src}
+            title={activeImageModal.title}
+            alt={activeImageModal.title}
+            onClose={() => setActiveImageModal(null)}
+          />
         )}
 
         {/* Joseph Holbrooke Quote Pop-up Modal */}

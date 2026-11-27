@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { ArchivalImageModal } from './ArchivalImageModal';
 import { Volume2, ArrowUp, ZoomIn, X, ArrowLeft, BookOpen, PenLine, Quote, Mail, Images, Newspaper, Music } from 'lucide-react';
 import { QuaversIcon } from './QuaversIcon';
 import { HolePunchMargin } from './HolePunchMargin';
@@ -522,57 +523,33 @@ export const PercyGodfreyPost: React.FC<PercyGodfreyPostProps> = ({ onBack }) =>
 
         {/* Image Modal */}
         {activeImageModal && (
-          <div
-            className="fixed inset-0 z-[60] bg-stone-950/80 backdrop-blur-xs flex items-center justify-center p-4 cursor-pointer"
-            onClick={() => setActiveImageModal(null)}
-          >
-            <div
-              className="bg-white border-2 border-[#765B37] rounded-lg max-w-4xl w-auto min-w-[min(90vw,22rem)] max-h-[90vh] flex flex-col overflow-hidden shadow-2xl relative cursor-default"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="flex items-center justify-between px-4 py-2.5 bg-white border-b border-stone-200 shrink-0 gap-3">
-                <h3 className="font-serif text-base sm:text-lg font-bold text-stone-900 text-left">
-                  {activeImageModal.includes('snippet_33f93bab')
-                    ? 'Score Snippet — Coronation Prize-March (1902)'
-                    : activeImageModal.includes('newspaper')
-                    ? 'Coronation Prize March — Contemporary Press Notice'
-                    : activeImageModal.includes('silk')
-                    ? 'Coronation March — Silk Score Replica'
-                    : activeImageModal.includes('godfrey_letter')
-                    ? 'Percy Godfrey — Autograph Letter to Colonel Newton (2nd March 1938)'
-                    : activeImageModal.includes('1910_Common_Room')
-                    ? (
-                      <span>
-                        The King’s School 1910 (Percy Godfrey back row 5th from left){' '}
-                        <span className="text-xs font-sans font-normal uppercase text-stone-500 tracking-wider">
-                          THANKS TO KING’S SCHOOL FOR PHOTO
-                        </span>
-                      </span>
-                    )
-                    : activeImageModal.includes('1914_e19aefff')
-                    ? 'Percy Godfrey (1914)'
-                    : 'Percy Godfrey (1859–1945)'}
-                </h3>
-                <button
-                  type="button"
-                  onClick={() => setActiveImageModal(null)}
-                  className="p-1 rounded hover:bg-stone-100 text-stone-500 hover:text-stone-900 transition-colors cursor-pointer shrink-0"
-                  aria-label="Close"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-              <div className="overflow-y-auto p-3">
-                <div className="overflow-hidden rounded border border-stone-200 bg-stone-100 flex justify-center">
-                  <img
-                    src={activeImageModal}
-                    alt="Archival document enlargement"
-                    className="max-w-full w-auto h-auto max-h-[78vh] object-contain mx-auto"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
+          <ArchivalImageModal
+            src={activeImageModal}
+            title={
+              activeImageModal.includes('snippet_33f93bab')
+                ? 'Score Snippet — Coronation Prize-March (1902)'
+                : activeImageModal.includes('newspaper')
+                ? 'Coronation Prize March — Contemporary Press Notice'
+                : activeImageModal.includes('silk')
+                ? 'Coronation March — Silk Score Replica'
+                : activeImageModal.includes('godfrey_letter')
+                ? 'Percy Godfrey — Autograph Letter to Colonel Newton (2nd March 1938)'
+                : activeImageModal.includes('1910_Common_Room')
+                ? (
+                  <span>
+                    The King’s School 1910 (Percy Godfrey back row 5th from left){' '}
+                    <span className="text-xs font-sans font-normal uppercase text-stone-500 tracking-wider">
+                      THANKS TO KING’S SCHOOL FOR PHOTO
+                    </span>
+                  </span>
+                )
+                : activeImageModal.includes('1914_e19aefff')
+                ? 'Percy Godfrey (1914)'
+                : 'Percy Godfrey (1859–1945)'
+            }
+            alt="Archival document enlargement"
+            onClose={() => setActiveImageModal(null)}
+          />
         )}
       </div>
     </article>

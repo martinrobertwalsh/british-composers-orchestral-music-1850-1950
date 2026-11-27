@@ -5,6 +5,7 @@ import { QuaversIcon } from './QuaversIcon';
 import { HolePunchMargin } from './HolePunchMargin';
 import { ListenToItAllLink } from './ListenToItAllLink';
 import { FramedYouTubePlayer } from './FramedYouTubePlayer';
+import { ArchivalImageModal } from './ArchivalImageModal';
 import { useYouTubeWorkPlayer } from '../utils/youtubePlayer';
 
 const MORRIS_YT_VIDEO_ID = 'oSsNHl-RUFU';
@@ -541,62 +542,38 @@ export const ROMorrisPost: React.FC<ROMorrisPostProps> = ({ onBack }) => {
 
         {/* Image Modal Lightbox */}
         {activeImageModal && (
-          <div
-            className="fixed inset-0 z-[60] bg-stone-950/80 backdrop-blur-xs flex items-center justify-center p-4 cursor-pointer"
-            onClick={() => setActiveImageModal(null)}
-          >
-            <div
-              className="bg-white border-2 border-[#765B37] rounded-lg max-w-4xl w-auto min-w-[min(90vw,22rem)] max-h-[90vh] flex flex-col overflow-hidden shadow-2xl relative cursor-default"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="flex items-center justify-between px-4 py-2.5 bg-white border-b border-stone-200 shrink-0 gap-3">
-                <h3 className="font-serif text-base sm:text-lg font-bold text-stone-900 text-left">
-                  {activeImageModal.includes('ro_morris_portrait')
-                    ? 'R. O. Morris (1886–1948)'
-                    : activeImageModal.includes('morris_book_counterpoint')
-                    ? 'Contrapuntal Technique in the Sixteenth Century (1922)'
-                    : activeImageModal.includes('morris_book_harmony')
-                    ? 'Foundations of Practical Harmony and Counterpoint (1925)'
-                    : activeImageModal.includes('morris_dedication')
-                    ? 'Sinfonia in C major — Autograph Dedication to Arthur Bliss'
-                    : activeImageModal.includes('snippet_12896501')
-                    ? 'Sinfonia in C major — Score Snippet'
-                    : activeImageModal.includes('morris_1a')
-                    ? '1st Movement — Opening Theme'
-                    : activeImageModal.includes('morris_1b')
-                    ? '1st Movement — Contrasting Theme'
-                    : activeImageModal.includes('morris_2a')
-                    ? '2nd Movement — Oboe Theme'
-                    : activeImageModal.includes('morris_2b')
-                    ? '2nd Movement — Viola Theme'
-                    : activeImageModal.includes('morris_3a')
-                    ? '3rd Movement — Gavotte Principal Theme'
-                    : activeImageModal.includes('morris_3b')
-                    ? '3rd Movement — Gavotte Secondary Theme'
-                    : activeImageModal.includes('morris_4a')
-                    ? '4th Movement — Ground Bass Theme'
-                    : 'Score Excerpt'}
-                </h3>
-                <button
-                  type="button"
-                  onClick={() => setActiveImageModal(null)}
-                  className="p-1 rounded hover:bg-stone-100 text-stone-500 hover:text-stone-900 transition-colors cursor-pointer shrink-0"
-                  aria-label="Close"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-              <div className="overflow-y-auto p-3">
-                <div className="overflow-hidden rounded border border-stone-200 bg-stone-100 flex justify-center">
-                  <img
-                    src={activeImageModal}
-                    alt="Archival document"
-                    className="max-w-full w-auto h-auto max-h-[75vh] object-contain mx-auto"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
+          <ArchivalImageModal
+            src={activeImageModal}
+            title={
+              activeImageModal.includes('ro_morris_portrait')
+                ? 'R. O. Morris (1886–1948)'
+                : activeImageModal.includes('morris_book_counterpoint')
+                ? 'Contrapuntal Technique in the Sixteenth Century (1922)'
+                : activeImageModal.includes('morris_book_harmony')
+                ? 'Foundations of Practical Harmony and Counterpoint (1925)'
+                : activeImageModal.includes('morris_dedication')
+                ? 'Sinfonia in C major — Autograph Dedication to Arthur Bliss'
+                : activeImageModal.includes('snippet_12896501')
+                ? 'Sinfonia in C major — Score Snippet'
+                : activeImageModal.includes('morris_1a')
+                ? '1st Movement — Opening Theme'
+                : activeImageModal.includes('morris_1b')
+                ? '1st Movement — Contrasting Theme'
+                : activeImageModal.includes('morris_2a')
+                ? '2nd Movement — Oboe Theme'
+                : activeImageModal.includes('morris_2b')
+                ? '2nd Movement — Viola Theme'
+                : activeImageModal.includes('morris_3a')
+                ? '3rd Movement — Gavotte Principal Theme'
+                : activeImageModal.includes('morris_3b')
+                ? '3rd Movement — Gavotte Secondary Theme'
+                : activeImageModal.includes('morris_4a')
+                ? '4th Movement — Ground Bass Theme'
+                : 'Score Excerpt'
+            }
+            alt="Archival document"
+            onClose={() => setActiveImageModal(null)}
+          />
         )}
       </div>
     </article>

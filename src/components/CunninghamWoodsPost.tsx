@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { ArrowUp, ZoomIn, X, ArrowLeft, Volume2, BookOpen, PenLine, Play, Quote } from 'lucide-react';
+import { ArchivalImageModal } from './ArchivalImageModal';
+import { ArrowUp, ZoomIn, X, ArrowLeft, Volume2, BookOpen, PenLine, Play, Quote, Music } from 'lucide-react';
 import { QuaversIcon } from './QuaversIcon';
 import { HolePunchMargin } from './HolePunchMargin';
 import { ListenToItAllLink } from './ListenToItAllLink';
@@ -244,6 +245,17 @@ export const CunninghamWoodsPost: React.FC<CunninghamWoodsPostProps> = ({
                   </span>
                 </button>
               ))}
+            </div>
+
+            <div className="mt-5 flex justify-center">
+              <button
+                type="button"
+                onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/snippet_a12f8c09.jpg`)}
+                className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-amber-50/80 text-amber-900 hover:text-amber-950 border border-stone-300 hover:border-amber-800/60 rounded-md font-serif text-sm sm:text-base font-semibold shadow-2xs transition-colors cursor-pointer no-underline"
+              >
+                <Music className="w-4 h-4 text-amber-900 shrink-0" />
+                <span>SCORE SNIPPET</span>
+              </button>
             </div>
           </div>
 
@@ -574,107 +586,78 @@ export const CunninghamWoodsPost: React.FC<CunninghamWoodsPostProps> = ({
 
         {/* Image Modal Lightbox */}
         {activeImageModal && (
-          <div
-            className="fixed inset-0 z-[60] bg-stone-950/80 backdrop-blur-xs flex items-center justify-center p-4 cursor-pointer"
-            onClick={() => setActiveImageModal(null)}
+          <ArchivalImageModal
+            src={activeImageModal}
+            title={
+              activeImageModal.includes('cunningham_woods_portrait')
+                ? 'Francis Cunningham Woods (1862–1929)'
+                : activeImageModal.includes('woods_group')
+                ? (
+                  <span>
+                    Francis Cunningham Woods (bottom row far right){' '}
+                    <span className="text-xs font-sans font-normal uppercase text-stone-500 tracking-wider">
+                      THANKS TO HIGHGATE SCHOOL FOR PHOTO
+                    </span>
+                  </span>
+                )
+                : activeImageModal.includes('school_song')
+                ? 'A Highgate School Song'
+                : activeImageModal.includes('woods_village_organist_cover')
+                ? 'The Village Organist — The Musical Times Announcement (1898)'
+                : activeImageModal.includes('woods_img_3')
+                ? 'The Village Organist — Book 1 Voluntaries Index'
+                : activeImageModal.includes('snippet_a12f8c09')
+                ? 'The Gressenhall Suite for strings — Score Snippet'
+                : 'Archival Document'
+            }
+            alt="Archival document"
+            onClose={() => setActiveImageModal(null)}
           >
-            <div
-              className="bg-white border-2 border-[#765B37] rounded-lg max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl relative cursor-default overflow-hidden"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="flex items-center justify-between px-4 sm:px-5 py-3 bg-white border-b border-stone-200 shrink-0 gap-3">
-                <h3 className="font-serif text-lg font-bold text-stone-900 text-left">
-                  {activeImageModal.includes('cunningham_woods_portrait')
-                    ? 'Francis Cunningham Woods (1862–1929)'
-                    : activeImageModal.includes('woods_group')
-                    ? (
-                      <span>
-                        Francis Cunningham Woods (bottom row far right){' '}
-                        <span className="text-xs font-sans font-normal uppercase text-stone-500 tracking-wider">
-                          THANKS TO HIGHGATE SCHOOL FOR PHOTO
-                        </span>
-                      </span>
-                    )
-                    : activeImageModal.includes('school_song')
-                    ? 'A Highgate School Song'
-                    : activeImageModal.includes('woods_village_organist_cover')
-                    ? 'The Village Organist — The Musical Times Announcement (1898)'
-                    : activeImageModal.includes('woods_img_3')
-                    ? 'The Village Organist — Book 1 Voluntaries Index'
-                    : 'Archival Document'}
-                </h3>
-                <button
-                  type="button"
-                  onClick={() => setActiveImageModal(null)}
-                  className="p-1 rounded hover:bg-stone-100 text-stone-500 hover:text-stone-900 transition-colors cursor-pointer shrink-0"
-                  aria-label="Close"
-                >
-                  <X className="w-5 h-5" />
-                </button>
+            {/* Readable Transcriptions in Lightbox Modal */}
+            {activeImageModal.includes('school_song') && (
+              <div className="mt-3 p-3.5 bg-[#FAF7F0] border border-stone-300 rounded text-left font-serif text-xs sm:text-sm text-stone-900 leading-relaxed space-y-2">
+                <p className="font-bold text-stone-950 text-sm">
+                  A HIGHGATE SCHOOL SONG <span className="font-normal italic text-stone-700">(Words by R. C. Lehmann &middot; Music by W. G. Wood)</span>
+                </p>
+                <p className="text-stone-800">
+                  <strong>1.</strong> A song, boys, a song for the School! It rejoices our hearts to stand up for the School and to sing: While round and above us, repeating our voices The walls and the rafters re-echo and ring. Sopranos and Altos and&hellip;
+                </p>
+                <p className="text-stone-800">
+                  <strong>2.</strong> For now she has thousands to cheer and befriend her In the North, in the South, in the East or the West; Wherever our England has sons to defend her there&rsquo;s a Cholmeleian there &rsquo;mid the bravest and best, Whate&rsquo;er be their path and where-&hellip;
+                </p>
+                <p className="text-2xs sm:text-xs text-stone-600 pt-1.5 border-t border-stone-200 font-sans">
+                  Laudy &amp; Co., 86 Newman St., Oxford St., London, W. &middot; J. 30 L. &middot; Price 4d. net
+                </p>
               </div>
-              <div className="overflow-y-auto p-4 sm:p-5">
-                <div className="overflow-hidden rounded border border-stone-200 bg-stone-100 mb-3">
-                  <img
-                    src={activeImageModal}
-                    alt="Archival document"
-                    className={`w-full h-auto object-contain mx-auto ${
-                      activeImageModal.includes('school_song')
-                        ? ''
-                        : activeImageModal.includes('woods_village_organist_cover') || activeImageModal.includes('woods_img_3')
-                        ? 'max-h-[58vh]'
-                        : 'max-h-[78vh]'
-                    }`}
-                  />
-                </div>
-
-                {/* Readable Transcriptions in Lightbox Modal */}
-                {activeImageModal.includes('school_song') && (
-                  <div className="p-3.5 bg-[#FAF7F0] border border-stone-300 rounded text-left font-serif text-xs sm:text-sm text-stone-900 leading-relaxed space-y-2">
-                    <p className="font-bold text-stone-950 text-sm">
-                      A HIGHGATE SCHOOL SONG <span className="font-normal italic text-stone-700">(Words by R. C. Lehmann &middot; Music by W. G. Wood)</span>
-                    </p>
-                    <p className="text-stone-800">
-                      <strong>1.</strong> A song, boys, a song for the School! It rejoices our hearts to stand up for the School and to sing: While round and above us, repeating our voices The walls and the rafters re-echo and ring. Sopranos and Altos and&hellip;
-                    </p>
-                    <p className="text-stone-800">
-                      <strong>2.</strong> For now she has thousands to cheer and befriend her In the North, in the South, in the East or the West; Wherever our England has sons to defend her there&rsquo;s a Cholmeleian there &rsquo;mid the bravest and best, Whate&rsquo;er be their path and where-&hellip;
-                    </p>
-                    <p className="text-2xs sm:text-xs text-stone-600 pt-1.5 border-t border-stone-200 font-sans">
-                      Laudy &amp; Co., 86 Newman St., Oxford St., London, W. &middot; J. 30 L. &middot; Price 4d. net
-                    </p>
-                  </div>
-                )}
-                {activeImageModal.includes('woods_village_organist_cover') && (
-                  <div className="p-3.5 bg-[#FAF7F0] border border-stone-300 rounded text-left font-serif text-xs sm:text-sm text-stone-900 leading-relaxed space-y-1">
-                    <p className="font-bold text-stone-950 text-sm">THE VILLAGE ORGANIST</p>
-                    <p className="italic text-stone-700">A Series of Pieces for Church and General Use</p>
-                    <p className="text-stone-800">Edited by <strong className="font-bold">J. Stainer</strong> and <strong className="font-bold">F. Cunningham Woods</strong>.</p>
-                    <p className="text-2xs sm:text-xs text-stone-600 pt-1.5 border-t border-stone-200 font-sans">
-                      <strong>Price:</strong> One Shilling each Book. Books 1 to 6 (cloth, 6s) ; Books 7 to 12 (cloth, 6s). — <em>The Musical Times</em>, 1 September 1898, p. 636
-                    </p>
-                  </div>
-                )}
-
-                {activeImageModal.includes('woods_img_3') && (
-                  <div className="p-3.5 bg-[#FAF7F0] border border-stone-300 rounded text-left font-serif text-xs sm:text-sm text-stone-900 leading-relaxed space-y-1.5">
-                    <p className="font-bold text-stone-950 text-sm">BOOK 1 — COMPLETE VOLUNTARIES INDEX</p>
-                    <ol className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-0.5 text-xs text-stone-800 list-decimal list-inside font-serif">
-                      <li><strong>The Good Shepherd</strong> — Myles B. Foster</li>
-                      <li><strong>Andante</strong> — W. Warder Harvey</li>
-                      <li><strong>Andante con moto</strong> — A. R. Gaul</li>
-                      <li><strong>Christmas Bells</strong> — Sir George J. Elvey</li>
-                      <li><strong>Minuet</strong> — Philip Hayes</li>
-                      <li><strong>Judex (from <em>Mors et Vita</em>)</strong> — Charles Gounod</li>
-                      <li><strong>Soft Voluntary</strong> — H. A. Harding</li>
-                      <li><strong className="text-amber-950">Slow March</strong> — F. Cunningham Woods</li>
-                      <li><strong>A Song of Praise</strong> — Sir John Stainer</li>
-                      <li><strong>Andante in G minor</strong> — E. H. Fellowes</li>
-                    </ol>
-                  </div>
-                )}
+            )}
+            {activeImageModal.includes('woods_village_organist_cover') && (
+              <div className="mt-3 p-3.5 bg-[#FAF7F0] border border-stone-300 rounded text-left font-serif text-xs sm:text-sm text-stone-900 leading-relaxed space-y-1">
+                <p className="font-bold text-stone-950 text-sm">THE VILLAGE ORGANIST</p>
+                <p className="italic text-stone-700">A Series of Pieces for Church and General Use</p>
+                <p className="text-stone-800">Edited by <strong className="font-bold">J. Stainer</strong> and <strong className="font-bold">F. Cunningham Woods</strong>.</p>
+                <p className="text-2xs sm:text-xs text-stone-600 pt-1.5 border-t border-stone-200 font-sans">
+                  <strong>Price:</strong> One Shilling each Book. Books 1 to 6 (cloth, 6s) ; Books 7 to 12 (cloth, 6s). — <em>The Musical Times</em>, 1 September 1898, p. 636
+                </p>
               </div>
-            </div>
-          </div>
+            )}
+            {activeImageModal.includes('woods_img_3') && (
+              <div className="mt-3 p-3.5 bg-[#FAF7F0] border border-stone-300 rounded text-left font-serif text-xs sm:text-sm text-stone-900 leading-relaxed space-y-1.5">
+                <p className="font-bold text-stone-950 text-sm">BOOK 1 — COMPLETE VOLUNTARIES INDEX</p>
+                <ol className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-0.5 text-xs text-stone-800 list-decimal list-inside font-serif">
+                  <li><strong>The Good Shepherd</strong> — Myles B. Foster</li>
+                  <li><strong>Andante</strong> — W. Warder Harvey</li>
+                  <li><strong>Andante con moto</strong> — A. R. Gaul</li>
+                  <li><strong>Christmas Bells</strong> — Sir George J. Elvey</li>
+                  <li><strong>Minuet</strong> — Philip Hayes</li>
+                  <li><strong>Judex (from <em>Mors et Vita</em>)</strong> — Charles Gounod</li>
+                  <li><strong>Soft Voluntary</strong> — H. A. Harding</li>
+                  <li><strong className="text-amber-950">Slow March</strong> — F. Cunningham Woods</li>
+                  <li><strong>A Song of Praise</strong> — Sir John Stainer</li>
+                  <li><strong>Andante in G minor</strong> — E. H. Fellowes</li>
+                </ol>
+              </div>
+            )}
+          </ArchivalImageModal>
         )}
       </div>
     </article>

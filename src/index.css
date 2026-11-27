@@ -62,3 +62,37 @@ q {
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(120, 53, 15, 0.35);
 }
+
+/* Smooth fade-in for all archival pop-ups */
+@keyframes popupOverlayFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes popupContentFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.fixed.inset-0.backdrop-blur-xs {
+  animation: popupOverlayFadeIn 220ms ease-out both;
+}
+
+.fixed.inset-0.backdrop-blur-xs > div {
+  animation: popupContentFadeIn 700ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fixed.inset-0.backdrop-blur-xs,
+  .fixed.inset-0.backdrop-blur-xs > div {
+    animation: none;
+  }
+}

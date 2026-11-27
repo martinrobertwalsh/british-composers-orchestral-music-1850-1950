@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { X, BookOpen, Mail, Newspaper, ArrowUp, ArrowLeft, Volume2, ZoomIn, PenLine } from 'lucide-react';
+import { X, BookOpen, Mail, Newspaper, ArrowUp, ArrowLeft, Volume2, ZoomIn, PenLine, Music } from 'lucide-react';
 import { QuaversIcon } from './QuaversIcon';
 import { HolePunchMargin } from './HolePunchMargin';
 import { ListenToItAllLink } from './ListenToItAllLink';
 import { FramedYouTubePlayer } from './FramedYouTubePlayer';
+import { ArchivalImageModal } from './ArchivalImageModal';
 import { useYouTubeWorkPlayer } from '../utils/youtubePlayer';
 
 const PITT_YT_VIDEO_ID = 'evI8NSC7o9M';
@@ -171,6 +172,17 @@ export const PercyPittPost: React.FC<PercyPittPostProps> = ({
                 </>
               }
             />
+
+            <div className="mt-5 flex justify-center">
+              <button
+                type="button"
+                onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/snippet_c9d6eaeb.jpg`)}
+                className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-amber-50/80 text-amber-900 hover:text-amber-950 border border-stone-300 hover:border-amber-800/60 rounded-md font-serif text-sm sm:text-base font-semibold shadow-2xs transition-colors cursor-pointer no-underline"
+              >
+                <Music className="w-4 h-4 text-amber-900 shrink-0" />
+                <span>SCORE SNIPPET</span>
+              </button>
+            </div>
           </div>
 
           {/* Narrative & Musical Analysis */}
@@ -551,33 +563,26 @@ export const PercyPittPost: React.FC<PercyPittPostProps> = ({
 
         {/* Image Modal for Enlarged Archival Document */}
         {activeImageModal && (
-          <div
-            className="fixed inset-0 z-[60] bg-stone-950/80 backdrop-blur-xs flex items-center justify-center p-4 cursor-pointer"
-            onClick={() => setActiveImageModal(null)}
-          >
-            <div
-              className="bg-white border-2 border-[#765B37] rounded-lg max-w-3xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl relative cursor-default"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="flex items-center justify-end px-3 py-2 bg-white border-b border-stone-200 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => setActiveImageModal(null)}
-                  className="p-1 rounded hover:bg-stone-100 text-stone-500 hover:text-stone-900 transition-colors cursor-pointer shrink-0"
-                  aria-label="Close"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-              <div className="overflow-y-auto p-3">
-                <img
-                  src={activeImageModal}
-                  alt="Enlarged autograph document excerpt"
-                  className="w-full h-auto max-h-[78vh] object-contain mx-auto"
-                />
-              </div>
-            </div>
-          </div>
+          <ArchivalImageModal
+            src={activeImageModal}
+            title={
+              activeImageModal.includes('snippet_c9d6eaeb')
+                ? 'Score Snippet — Coronation March (1896)'
+                : activeImageModal.includes('percy_pitt_sharp')
+                ? 'Percy Pitt (1869–1932)'
+                : activeImageModal.includes('hall_slight_plus')
+                ? "Henry Wood's Queen's Hall Orchestra"
+                : activeImageModal.includes('advert_79d54eef')
+                ? "St James's Gazette — Queen's Hall Promenade Concerts (1896)"
+                : ''
+            }
+            alt={
+              activeImageModal.includes('snippet_c9d6eaeb')
+                ? 'Score snippet from Coronation March (1896) by Percy Pitt'
+                : 'Enlarged autograph document excerpt'
+            }
+            onClose={() => setActiveImageModal(null)}
+          />
         )}
       </div>
     </article>
