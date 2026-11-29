@@ -215,7 +215,7 @@ export const WilliamFenneyPost: React.FC<WilliamFenneyPostProps> = ({ onBack, is
               </p>
 
               <p className="text-left m-0 italic">
-                It begins with one note on the horn, followed by bright chromatic harmonies in the strings; several fragmentary themes appear. The episode is more flowing, beginning in the woodwind instruments and leading to a brief climax. The work ends with various references to the opening themes.&rdquo;
+                It begins with one note on the horn, followed by bright chromatic harmonies in the strings <button type="button" onClick={() => pastoralPlayer.seekWithFade(38)} className="inline-flex items-center px-1.5 py-0.5 border border-amber-900/40 rounded-sm font-mono text-xs not-italic font-semibold text-amber-900 hover:bg-amber-50 cursor-pointer align-baseline" title="Play from 00:38">(00:38)</button>; several fragmentary themes appear. The episode is more flowing, beginning in the woodwind instruments <button type="button" onClick={() => pastoralPlayer.seekWithFade(114)} className="inline-flex items-center px-1.5 py-0.5 border border-amber-900/40 rounded-sm font-mono text-xs not-italic font-semibold text-amber-900 hover:bg-amber-50 cursor-pointer align-baseline" title="Play from 01:54">(01:54)</button> and leading to a brief climax <button type="button" onClick={() => pastoralPlayer.seekWithFade(192)} className="inline-flex items-center px-1.5 py-0.5 border border-amber-900/40 rounded-sm font-mono text-xs not-italic font-semibold text-amber-900 hover:bg-amber-50 cursor-pointer align-baseline" title="Play from 03:12">(03:12)</button>. The work ends with various references to the opening themes.&rdquo;
               </p>
 
               <ListenToItAllLink
