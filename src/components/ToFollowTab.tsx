@@ -1,4 +1,5 @@
-import React from 'react';
+import React,{useState} from 'react';
+import {CompactSamplePost} from './CompactSamplePost';
 import {CardsCarousel,CarouselCard} from './CardsCarousel';
 export interface ToFollowArticle {
   id: string;
@@ -10,7 +11,7 @@ export interface ToFollowArticle {
   tags: string[];
 }
 
-export const TO_FOLLOW_ARTICLES: ToFollowArticle[] = [
+const ALL_TO_FOLLOW_ARTICLES: ToFollowArticle[] = [
   {
     id: 'hervey',
     name: 'Arthur Hervey',
@@ -209,5 +210,20 @@ export const TO_FOLLOW_ARTICLES: ToFollowArticle[] = [
 ];
 
 
+export const TO_FOLLOW_ARTICLES = ALL_TO_FOLLOW_ARTICLES.filter(article=>['oneill','hervey','morris','godfrey'].includes(article.id)).map(article=>({...article,quote:'',notableWork:article.id==='hervey'?'Summer (1907)':article.id==='morris'?'Sinfonia in C major — 2nd movement (1928)':article.notableWork}));
+
 export interface ToFollowTabProps {initialArticleId?:string|null;}
-export const ToFollowTab:React.FC<ToFollowTabProps>=()=>{const cards:CarouselCard[]=TO_FOLLOW_ARTICLES.map(article=>({...article,category:'to-follow'}));return <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8"><div className="border-b border-stone-200/80 pb-4 text-center"><h2 className="font-serif text-xl sm:text-2xl font-bold tracking-wide text-amber-900">SAMPLES <span className="font-normal text-stone-500 text-lg sm:text-xl">– for future completion</span></h2></div><CardsCarousel cards={cards} centerControls={true}/></div>;};
+const SAMPLE_WORKS:Record<string,{work:string;workDate:string;videoId:string}>={
+ oneill:{work:'In Autumn',workDate:'1901',videoId:'m3VZtszG4z0'},
+ hervey:{work:'Summer',workDate:'1907',videoId:'VW4pC2-k5tw'},
+ morris:{work:'Sinfonia in C major — 2nd movement',workDate:'1928',videoId:'FsE7nqA5dT8'},
+ godfrey:{work:'Coronation Prize March',workDate:'1902',videoId:'8WcHupPBhRI'}
+};
+export const ToFollowTab:React.FC<ToFollowTabProps>=({initialArticleId=null})=>{
+ const [selectedId,setSelectedId]=useState<string|null>(initialArticleId);
+ const selected=TO_FOLLOW_ARTICLES.find(article=>article.id===selectedId);
+ const selectedWork=selectedId?SAMPLE_WORKS[selectedId]:undefined;
+ if(selected&&selectedWork)return <CompactSamplePost name={selected.name} dates={selected.dates} {...selectedWork} onBack={()=>{setSelectedId(null);window.scrollTo({top:380,behavior:'smooth'});}}/>;
+ const cards:CarouselCard[]=TO_FOLLOW_ARTICLES.map(article=>({...article,category:'to-follow'}));
+ return <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8"><div className="border-b border-stone-200/80 pb-4 text-center"><h2 className="font-serif text-xl sm:text-2xl font-bold tracking-wide text-amber-900">SAMPLES <span className="font-normal text-stone-500 text-lg sm:text-xl">– for future completion</span></h2></div><CardsCarousel cards={cards} centerControls={true} onSelectCard={id=>{if(SAMPLE_WORKS[id]){setSelectedId(id);window.scrollTo({top:380,behavior:'smooth'});}}}/></div>;
+};
