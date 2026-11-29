@@ -210,4 +210,4 @@ export const TO_FOLLOW_ARTICLES: ToFollowArticle[] = [
 
 
 export interface ToFollowTabProps {initialArticleId?:string|null;}
-export const ToFollowTab:React.FC<ToFollowTabProps>=()=>{const cards:CarouselCard[]=TO_FOLLOW_ARTICLES.map(article=>({...article,category:'to-follow'}));return <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8"><div className="border-b border-stone-200/80 pb-4 text-center"><h2 className="font-serif text-xl sm:text-2xl font-bold tracking-wide text-amber-900">TO FOLLOW</h2></div><CardsCarousel cards={cards} centerControls={true}/></div>;};
+export const ToFollowTab:React.FC<ToFollowTabProps>=()=>{const cards:CarouselCard[]=TO_FOLLOW_ARTICLES.map(article=>({...article,category:'to-follow'}));return <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8"><div className="border-b border-stone-200/80 pb-4 text-center"><h2 className="font-serif text-xl sm:text-2xl font-bold tracking-wide text-amber-900">SAMPLES <span className="font-normal text-stone-500 text-lg sm:text-xl">– for future completion</span></h2></div><CardsCarousel cards={cards} centerControls={true}/></div>;};

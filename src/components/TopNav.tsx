@@ -147,7 +147,7 @@ export const TopNav: React.FC<TopNavProps> = ({
                 }`}
               >
                 <span>
-                  TO FOLLOW{' '}
+                  SAMPLES{' '}
                   <span
                     className={`normal-case font-normal tracking-normal transition-colors ${
                       activeTab === 'to-follow'
@@ -155,7 +155,7 @@ export const TopNav: React.FC<TopNavProps> = ({
                         : 'text-stone-500 group-hover:text-amber-800'
                     }`}
                   >
-                    – for consideration
+                    – for future completion
                   </span>
                 </span>
                 <span
