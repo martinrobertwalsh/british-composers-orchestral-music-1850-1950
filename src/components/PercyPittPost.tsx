@@ -7,7 +7,7 @@ import { FramedYouTubePlayer, scrollToYouTubePlayer } from './FramedYouTubePlaye
 import { ArchivalImageModal } from './ArchivalImageModal';
 import { useYouTubeWorkPlayer } from '../utils/youtubePlayer';
 
-const PITT_YT_VIDEO_ID = 'evI8NSC7o9M';
+const PITT_YT_VIDEO_ID = '-6HZxgXJLDI';
 
 interface PercyPittPostProps {
   onBack?: () => void;
@@ -588,3 +588,4 @@ export const PercyPittPost: React.FC<PercyPittPostProps> = ({
     </article>
   );
 };
+
