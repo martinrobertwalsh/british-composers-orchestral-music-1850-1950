@@ -26,7 +26,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   return (
     <>
       <section id="site-hero" className="relative w-full aspect-[2170/350] bg-[#FAF8F5]">
-        <svg aria-label="Great Britain flag" viewBox="0 0 2170 350" className="absolute inset-0 w-full h-full pointer-events-none" style={{filter:'drop-shadow(3px 5px 4px rgba(35,25,15,.4))'}}><defs><clipPath id="original-corner-flag"><path d="M9 9 H351 C335 21 327 40 308 52 C291 64 269 62 255 76 C242 89 240 113 227 129 C212 150 194 149 177 153 C155 163 150 182 146 200 C141 219 123 233 102 234 C83 234 67 241 55 255 C42 270 39 286 25 299 C16 307 13 313 10 319 Z"/></clipPath></defs><image href={import.meta.env.BASE_URL+'MS-banner-Britain-ruffled.png'} width="2170" height="350" clipPath="url(#original-corner-flag)"/></svg>
+        <svg aria-label="Great Britain flag" viewBox="0 0 2170 350" className="absolute inset-0 w-full h-full pointer-events-none" style={{filter:'drop-shadow(3px 5px 4px rgba(35,25,15,.4))'}}><defs><clipPath id="original-corner-flag"><path d="M9 9 H351 C335 21 327 40 308 52 C291 64 269 62 255 76 C242 89 240 113 227 129 C212 150 194 149 177 153 C155 163 150 182 146 200 C141 219 123 233 102 234 C83 234 67 241 55 255 C42 270 39 286 25 299 C16 307 13 313 10 319 Z"/></clipPath></defs><image href={import.meta.env.BASE_URL+'corner-flag.webp'} width="360" height="350" clipPath="url(#original-corner-flag)"/></svg>
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-[0.65vw] text-center font-serif">
           <h1 className="text-[clamp(1rem,5vw,7rem)] font-bold leading-none text-[#171310]">
             Forgotten Composers
