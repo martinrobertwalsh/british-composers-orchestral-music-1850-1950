@@ -62,20 +62,20 @@ export default function App() {
     }
     setActiveTab(tab);
     // Smooth scroll just under the image so the top of the selected tab is in view
-    const heroHeight = window.innerHeight * 0.50;
-    window.scrollTo({ top: heroHeight - 60, behavior: 'smooth' });
+    const heroHeight = document.getElementById('site-hero')?.offsetHeight ?? 0;
+    window.scrollTo({ top: heroHeight, behavior: 'smooth' });
   };
 
   const handleOpenFeaturedFromHome = () => {
     setIsFeaturedOpen(true);
     setActiveTab('home');
-    window.scrollTo({ top: 340, behavior: 'smooth' });
+    window.scrollTo({ top: document.getElementById('site-hero')?.offsetHeight ?? 0, behavior: 'smooth' });
   };
 
   const handleSearchFromFolder = (composerName: string) => {
     setActiveTab('archive');
     setSearchQuery(composerName);
-    window.scrollTo({ top: 400, behavior: 'smooth' });
+    window.scrollTo({ top: document.getElementById('site-hero')?.offsetHeight ?? 0, behavior: 'smooth' });
   };
 
   // Save bookmarks to localStorage
@@ -185,7 +185,7 @@ export default function App() {
             isFeatured={true}
             onBack={() => {
               setIsFeaturedOpen(false);
-              window.scrollTo({ top: 300, behavior: 'smooth' });
+              window.scrollTo({ top: document.getElementById('site-hero')?.offsetHeight ?? 0, behavior: 'smooth' });
             }}
           />
         )}
