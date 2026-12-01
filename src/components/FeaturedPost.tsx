@@ -208,7 +208,7 @@ export const FeaturedPost: React.FC = () => {
                 ))}
               </div>
 
-              <div className="mt-5 flex justify-center">
+              <div className="mt-5 flex justify-start">
                 <button
                   type="button"
                   onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/snippet_89ad4c83.jpg`)}
