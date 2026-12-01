@@ -45,7 +45,7 @@ export const ResearchLedger: React.FC<ResearchLedgerProps> = ({ onSearchComposer
             <span>Primary Research Ledger</span>
           </div>
           <h3 className="font-serif text-xl font-bold text-stone-900 mb-1">
-            Curator’s Working Archive
+            Curator’s Working Full Works
           </h3>
           <p className="font-body text-xs text-stone-600 mb-4 leading-relaxed">
             Direct snapshot of Martin Walsh’s ongoing digital engraving and score reconstruction directory for 
@@ -62,7 +62,7 @@ export const ResearchLedger: React.FC<ResearchLedgerProps> = ({ onSearchComposer
           </div>
 
           <div className="mt-3 text-[11px] text-stone-400 font-mono flex items-center justify-between">
-            <span>Archive Index · 26 Folders Active</span>
+            <span>Full Works Index · 26 Folders Active</span>
             <span className="text-amber-800">britishcomposers1850-1950</span>
           </div>
         </div>

@@ -176,7 +176,7 @@ export const MacfarrenWorkModal: React.FC<MacfarrenWorkModalProps> = ({ work, on
 
         {/* Modal Footer */}
         <div className="bg-stone-100 px-6 py-3 border-t border-stone-200 flex items-center justify-between text-xs text-stone-600">
-          <span>Forgotten Composers Archive · Curated by Martin Walsh</span>
+          <span>Forgotten Composers Full Works · Curated by Martin Walsh</span>
           <button
             onClick={handleClose}
             className="px-4 py-1.5 bg-stone-800 hover:bg-stone-900 text-white rounded font-medium cursor-pointer transition-colors"

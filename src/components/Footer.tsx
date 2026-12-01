@@ -28,7 +28,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           {/* Col 2: Navigation Links */}
           <div className="space-y-2">
             <span className="text-[11px] font-serif uppercase tracking-widest text-amber-400 block mb-2">
-              Archive Navigation
+              Full Works Navigation
             </span>
             <ul className="space-y-1.5 text-stone-400">
               <li>

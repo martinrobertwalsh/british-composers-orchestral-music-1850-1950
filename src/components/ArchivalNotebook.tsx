@@ -220,7 +220,7 @@ ${c.whyForgotten}
             <span>Interactive Musicology Scholar</span>
           </div>
           <h3 className="font-serif text-2xl font-bold text-stone-900 mb-2">
-            Ask the Archive Scholar
+            Ask the Full Works Scholar
           </h3>
           <p className="font-body text-xs sm:text-sm text-stone-600 mb-4">
             Inquire about rare 1850–1950 composers, comparative harmonic analysis, archival manuscript locations, or concert programming recommendations.

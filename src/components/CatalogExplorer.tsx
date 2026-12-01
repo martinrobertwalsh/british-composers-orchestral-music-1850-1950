@@ -300,7 +300,7 @@ export const CatalogExplorer: React.FC<CatalogExplorerProps> = ({
                       </button>
                     ) : (
                       <span className="text-[11px] text-stone-400 italic font-serif">
-                        Score in Archive
+                        Score in Full Works
                       </span>
                     )}
                   </div>

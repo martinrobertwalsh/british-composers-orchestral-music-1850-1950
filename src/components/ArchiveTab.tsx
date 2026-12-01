@@ -155,15 +155,7 @@ export const ArchiveTab: React.FC<ArchiveTabProps> = ({ initialArticleId = null 
   if (selectedArticleId === 'speer') {
     return (
       <div className="space-y-4">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-4">
-          <button
-            onClick={handleBackToCarousel}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-stone-100 text-stone-800 border border-stone-300 rounded font-serif text-sm font-semibold transition-colors cursor-pointer shadow-2xs group"
-          >
-            <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1 text-amber-900" />
-            <span>Back to Cards Carousel</span>
-          </button>
-        </div>
+        
         <WilliamSpeerPost onBack={handleBackToCarousel} />
       </div>
     );
@@ -177,7 +169,7 @@ export const ArchiveTab: React.FC<ArchiveTabProps> = ({ initialArticleId = null 
         cards={archiveCards}
         centerControls={true}
         showAlphaIndex={true}
-        alphaIndexTitle="Archive Composers (A–Z)"
+        alphaIndexTitle="Full Works Composers (A–Z)"
         onSelectCard={(id) => {
           setSelectedArticleId(id);
           window.scrollTo({ top: 380, behavior: 'smooth' });

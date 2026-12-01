@@ -42,7 +42,7 @@ export const CuratorialEssays: React.FC<CuratorialEssaysProps> = ({
         {/* Left: Article Index Rail */}
         <div className="lg:col-span-4 space-y-3">
           <span className="text-xs font-serif uppercase tracking-wider text-stone-400 block px-1 mb-1">
-            Treatise Archive
+            Treatise Full Works
           </span>
 
           <div className="space-y-2">

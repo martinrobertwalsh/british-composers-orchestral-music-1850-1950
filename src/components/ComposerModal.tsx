@@ -157,7 +157,7 @@ export const ComposerModal: React.FC<ComposerModalProps> = ({
             <div className="flex items-center justify-between pb-3 border-b border-stone-200 mb-4">
               <div>
                 <span className="text-xs font-serif uppercase tracking-widest text-amber-900 block">
-                  Archive Catalog
+                  Full Works Catalog
                 </span>
                 <h3 className="font-serif text-2xl font-bold text-stone-900">
                   Documented Orchestral & Concert Works
@@ -250,7 +250,7 @@ export const ComposerModal: React.FC<ComposerModalProps> = ({
 
         {/* Modal Footer */}
         <div className="bg-[#F7F4EE] px-6 py-4 border-t border-stone-200 flex items-center justify-between text-xs text-stone-500 font-sans">
-          <span>Forgotten Composers (1850–1950) Archive Project</span>
+          <span>Forgotten Composers (1850–1950) Full Works Project</span>
           <button
             onClick={onClose}
             className="px-4 py-2 bg-stone-900 text-stone-100 rounded hover:bg-stone-800 transition-colors font-medium cursor-pointer"

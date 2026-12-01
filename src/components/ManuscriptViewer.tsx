@@ -12,7 +12,7 @@ interface AnnotationPoint {
   x: number; // percentage from left
   y: number; // percentage from top
   title: string;
-  category: 'Notation' | 'Editorial' | 'Archive Mark' | 'Harmonic';
+  category: 'Notation' | 'Editorial' | 'Full Works Mark' | 'Harmonic';
   description: string;
 }
 
@@ -34,7 +34,7 @@ export const ManuscriptViewer: React.FC<ManuscriptViewerProps> = ({ onPlayTheme 
       x: 88,
       y: 20,
       title: 'Archival Library Accession Stamp',
-      category: 'Archive Mark',
+      category: 'Full Works Mark',
       description: 'Authentic 19th-century library collection stamp confirming acquisition into European institutional archives (Biblioteca Musicale Fond. 1843, N. 492), preserving it through two world wars.',
     },
     {

@@ -36,7 +36,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         </div>
       </section>
 
-      {/* Buttons Directly Under Image: HOME · WELCOME · SAMPLES · ARCHIVE · CONTACT - Sticky at top of page while scrolling */}
+      {/* Buttons Directly Under Image: HOME · WELCOME · SAMPLES · FULL WORKS · CONTACT - Sticky at top of page while scrolling */}
       <TopNav activeTab={activeTab} onTabChange={onTabChange} onOpenWelcome={onOpenWelcome} archiveTotal={archiveTotal} toFollowTotal={toFollowTotal} />
     </>
   );

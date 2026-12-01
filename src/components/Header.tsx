@@ -85,7 +85,7 @@ export const Header: React.FC<HeaderProps> = ({
                 : 'hover:text-stone-950'
             }`}
           >
-            Score Archive
+            Score Full Works
           </button>
         </nav>
 

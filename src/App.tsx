@@ -126,7 +126,7 @@ export default function App() {
         trackPage('/to-follow', 'To Follow — Forgotten Composers');
         break;
       case 'archive':
-        trackPage('/archive', 'Archive — Forgotten Composers');
+        trackPage('/archive', 'Full Works — Forgotten Composers');
         break;
       case 'contact':
         trackPage('/contact', 'Contact — Forgotten Composers');
@@ -162,7 +162,7 @@ export default function App() {
 
   return (
     <div className="w-full min-h-screen bg-[#FAF8F5] text-stone-900 flex flex-col selection:bg-amber-200 selection:text-stone-900">
-      {/* Queen's Hall Hero Section with 4 buttons directly under image: HOME · WELCOME · ARCHIVE · CONTACT */}
+      {/* Queen's Hall Hero Section with 4 buttons directly under image: HOME · WELCOME · FULL WORKS · CONTACT */}
       <HeroSection
         activeTab={activeTab}
         onTabChange={handleTabChange}
@@ -225,7 +225,7 @@ export default function App() {
         {/* TO FOLLOW TAB: Arthur Hervey, Norman O'Neill, Percy Godfrey, R. O. Morris, Percy Sherwood, Sam Hartley Braithwaite, William George Cusins, Ernest Austin, Emanuel Moór, Mary Anderson Lucas, Arthur Hinton, William Henry "Billy" Reed */}
         
 
-        {/* ARCHIVE TAB: Walter Macfarren, Tobias Matthay, Francis Cunningham Woods, William Fenney, William Henry Speer */}
+        {/* FULL WORKS TAB: Walter Macfarren, Tobias Matthay, Francis Cunningham Woods, William Fenney, William Henry Speer */}
         
 
         {/* CONTACT TAB: Direct Inquiry Form */}
@@ -346,7 +346,7 @@ export default function App() {
         )}
       </React.Suspense></main>
 
-      {/* Composer Detail Modal for Archive */}
+      {/* Composer Detail Modal for Full Works */}
       <ComposerModal
         composer={selectedComposer}
         onClose={() => setSelectedComposer(null)}
