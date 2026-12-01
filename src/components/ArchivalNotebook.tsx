@@ -71,7 +71,7 @@ Like Brahms's First Symphony, Löhr's D minor Symphony opens with relentless, br
       } else if (lower.includes('concerto') || lower.includes('pair') || lower.includes('elgar')) {
         responseMock = `For a modern concert programmer looking to revitalize standard orchestral repertoire:
 
-1. Percy Sherwood's Piano Concerto No. 1 in C minor (Op. 7, 1887): An electrifying German-Romantic tour de force that pairs seamlessly with Brahms's Tragic Overture or Elgar's In the South. The slow movement (Andante sostenuto) features sublime horn cantilenas.
+1. Percy Sherwood's Piano Concerto No. 1 in C minor (, 1887): An electrifying German-Romantic tour de force that pairs seamlessly with Brahms's Tragic Overture or Elgar's In the South. The slow movement (Andante sostenuto) features sublime horn cantilenas.
 2. Alice Mary Smith's Clarinet Concerto in B-flat major (1869): An exquisite companion piece to Weber or Mendelssohn's concert overtures, highlighting bel canto woodwind virtuosity.
 3. Sir Henry Walford Davies's Symphonic Phantasy "Big Ben Looks On" (1937): The ideal coronation/ceremonial overture to open an English concert before Elgar's Enigma Variations.`;
       } else if (lower.includes('women') || lower.includes('female') || lower.includes('alice')) {

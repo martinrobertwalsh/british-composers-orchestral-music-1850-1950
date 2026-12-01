@@ -194,9 +194,7 @@ export const MaryAndersonLucasPost: React.FC<MaryAndersonLucasPostProps> = ({
 
             {/* Interactive Movement Timestamp Buttons */}
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-              <span className="font-mono text-xs uppercase tracking-wider text-stone-600 font-semibold mr-1">
-                Movements:
-              </span>
+              
               {CIRCUS_MOVEMENTS.map((mov) =>
                 mov.time !== null && mov.timeStr ? (
                   <button

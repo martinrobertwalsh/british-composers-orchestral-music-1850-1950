@@ -223,9 +223,7 @@ export const CunninghamWoodsPost: React.FC<CunninghamWoodsPostProps> = ({
 
             {/* Quick Movement Jump Buttons Bar under Audio */}
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-              <span className="font-mono text-xs uppercase tracking-wider text-stone-600 font-semibold mr-1">
-                Movements:
-              </span>
+              
               {GRESSENHALL_MOVEMENTS.map((mov) => (
                 <button
                   key={mov.num}
@@ -400,7 +398,7 @@ export const CunninghamWoodsPost: React.FC<CunninghamWoodsPostProps> = ({
 
               <blockquote className="p-6 sm:p-7 bg-white border-l-4 border-amber-800 border-y border-r border-stone-200 rounded-r shadow-xs space-y-3">
                 <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
-                  &ldquo;The Lovely Sweetness of Enchanted Strings&rdquo;&ndash;a short programme to be given by the Bournemouth Station String Orchestra on October 18th, will include the &ldquo;Serenade&rdquo; (Op. 20) by Sir Edward Elgar, and &ldquo;The Gressenhall,&rdquo; a suite for strings by Francis Woods.
+                  &ldquo;The Lovely Sweetness of Enchanted Strings&rdquo;&ndash;a short programme to be given by the Bournemouth Station String Orchestra on October 18th, will include the &ldquo;Serenade&rdquo; by Sir Edward Elgar, and &ldquo;The Gressenhall,&rdquo; a suite for strings by Francis Woods.
                 </p>
                 <footer className="mt-3 pt-3 border-t border-stone-200 text-xs font-mono uppercase tracking-widest text-amber-900 font-semibold not-italic">
                   &mdash; South Gloucestershire Gazette (15 October 1927)

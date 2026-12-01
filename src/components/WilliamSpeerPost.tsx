@@ -291,11 +291,11 @@ export const WilliamSpeerPost: React.FC<WilliamSpeerPostProps> = ({ onBack, isFe
         <section id="speer-nocturne-workpage" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
           <div className="text-center mb-8 pb-6 border-b border-stone-200">
             <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-stone-900 mb-4">
-              Nocturne for strings (Op. 17)
+              Nocturne for strings
             </h2>
 
             <p className="font-serif text-stone-800 text-lg sm:text-xl leading-relaxed text-left mb-6 first-letter:text-5xl first-letter:font-bold first-letter:text-stone-900 first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:leading-none">
-              Speer&apos;s <em>Nocturne for strings</em> (Op. 17) is clearly a later work than all of his other remaining scores. There is a greater maturity and complexity in the writing; rich contrapuntal textures and long breathed lyrical melodies abound.
+              Speer&apos;s <em>Nocturne for strings</em> is clearly a later work than all of his other remaining scores. There is a greater maturity and complexity in the writing; rich contrapuntal textures and long breathed lyrical melodies abound.
             </p>
 
             {/* Embedded YouTube Recording */}
@@ -305,7 +305,7 @@ export const WilliamSpeerPost: React.FC<WilliamSpeerPostProps> = ({ onBack, isFe
               title="William Speer - Nocturne"
               caption={
                 <>
-                  William Henry Speer — <em>Nocturne for strings</em> (Op. 17)
+                  William Henry Speer — <em>Nocturne for strings</em>
                 </>
               }
             />
@@ -619,7 +619,7 @@ export const WilliamSpeerPost: React.FC<WilliamSpeerPostProps> = ({ onBack, isFe
           src={activeImageModal}
           title={
             activeImageModal.includes('snippet_acdcb2b8')
-              ? 'Score Snippet — Nocturne for strings (Op. 17)'
+              ? 'Score Snippet — Nocturne for strings'
               : activeImageModal.includes('legacy_dc57f23c')
               ? 'Hastings and St Leonards Observer — Published Saturday, 17 June 1939'
               : activeImageModal.includes('photo_b3c2ba5c')
@@ -630,7 +630,7 @@ export const WilliamSpeerPost: React.FC<WilliamSpeerPostProps> = ({ onBack, isFe
           }
           alt={
             activeImageModal.includes('snippet_acdcb2b8')
-              ? 'Score snippet from Nocturne for strings (Op. 17) by W. H. Speer'
+              ? 'Score snippet from Nocturne for strings by W. H. Speer'
               : 'Archival document'
           }
           onClose={() => setActiveImageModal(null)}

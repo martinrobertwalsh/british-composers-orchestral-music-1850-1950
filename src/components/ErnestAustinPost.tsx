@@ -156,7 +156,7 @@ export const ErnestAustinPost: React.FC<ErnestAustinPostProps> = ({
                 >
                   <img
                     src={`${import.meta.env.BASE_URL}assets/aistudio/cover_balanced.webp`}
-                    alt="The Vicar of Bray — Variations for String Orchestra (Op. 35) score cover"
+                    alt="The Vicar of Bray — Variations for String Orchestra score cover"
                     className="h-64 sm:h-80 w-auto object-contain mx-auto group-hover:scale-102 transition-transform duration-200"
                   />
                   <div className="absolute inset-0 bg-stone-950/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">

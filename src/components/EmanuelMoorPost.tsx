@@ -145,7 +145,7 @@ export const EmanuelMoorPost: React.FC<EmanuelMoorPostProps> = ({
                       className="flex items-center justify-between gap-2 px-3 py-2 bg-[#FAF8F5] hover:bg-amber-50/70 border border-stone-300 hover:border-amber-800/60 rounded-md text-left transition-colors cursor-pointer group"
                     >
                       <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">
-                        Symphony No. 3 in D minor, Op. 45 (1895–96)
+                        Symphony No. 3 in D minor (1895–96)
                       </div>
                       <Volume2 className="w-4 h-4 text-amber-900 shrink-0 transition-transform group-hover:scale-110" />
                     </button>
@@ -156,7 +156,7 @@ export const EmanuelMoorPost: React.FC<EmanuelMoorPostProps> = ({
                       className="flex items-center justify-between gap-2 px-3 py-2 bg-[#FAF8F5] hover:bg-amber-50/70 border border-stone-300 hover:border-amber-800/60 rounded-md text-left transition-colors cursor-pointer group"
                     >
                       <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">
-                        Symphony No. 5 in A minor, Op. 53a (1901)
+                        Symphony No. 5 in A minor (1901)
                       </div>
                       <Volume2 className="w-4 h-4 text-amber-900 shrink-0 transition-transform group-hover:scale-110" />
                     </button>
@@ -171,14 +171,14 @@ export const EmanuelMoorPost: React.FC<EmanuelMoorPostProps> = ({
           </div>
         </section>
 
-        {/* Section 2: Work Page — Symphony No. 3 in D minor, Op. 45 */}
+        {/* Section 2: Work Page — Symphony No. 3 in D minor */}
         <section
           id="moor-symphony-3-section"
           className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20"
         >
           <div className="text-center mb-8 pb-6 border-b border-stone-200">
             <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-stone-900 mb-4">
-              Symphony No. 3 in D minor, Op. 45 (1895–96)
+              Symphony No. 3 in D minor (1895–96)
             </h2>
 
             {/* Framed Archival YouTube Player */}
@@ -188,16 +188,14 @@ export const EmanuelMoorPost: React.FC<EmanuelMoorPostProps> = ({
               title="Emanuel Moór - Symphony No 3 in D minor"
               caption={
                 <>
-                  Emanuel Moór — <em>Symphony No. 3 in D minor, Op. 45</em> (1895–96)
+                  Emanuel Moór — <em>Symphony No. 3 in D minor</em> (1895–96)
                 </>
               }
             />
 
             {/* Interactive Movement Timestamp Buttons */}
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-              <span className="font-mono text-xs uppercase tracking-wider text-stone-600 font-semibold mr-1">
-                Movements:
-              </span>
+              
               {SYMPHONY_3_MOVEMENTS.map((mov) => (
                 <button
                   key={mov.num}
@@ -241,14 +239,14 @@ export const EmanuelMoorPost: React.FC<EmanuelMoorPostProps> = ({
           </div>
         </section>
 
-        {/* Section 4: Work Page — Symphony No. 5 in A minor, Op. 53a */}
+        {/* Section 4: Work Page — Symphony No. 5 in A minor */}
         <section
           id="moor-symphony-5-section"
           className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20"
         >
           <div className="text-center mb-8 pb-6 border-b border-stone-200">
             <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-stone-900 mb-4">
-              Symphony No. 5 in A minor, Op. 53a (1901)
+              Symphony No. 5 in A minor (1901)
             </h2>
 
             {/* Framed Archival YouTube Player */}
@@ -258,16 +256,14 @@ export const EmanuelMoorPost: React.FC<EmanuelMoorPostProps> = ({
               title="Emanuel Moór - Symphony No 5 in A minor"
               caption={
                 <>
-                  Emanuel Moór — <em>Symphony No. 5 in A minor, Op. 53a</em> (1901)
+                  Emanuel Moór — <em>Symphony No. 5 in A minor</em> (1901)
                 </>
               }
             />
 
             {/* Interactive Movement Timestamp Buttons */}
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-              <span className="font-mono text-xs uppercase tracking-wider text-stone-600 font-semibold mr-1">
-                Movements:
-              </span>
+              
               {SYMPHONY_5_MOVEMENTS.map((mov) => (
                 <button
                   key={mov.num}

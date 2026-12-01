@@ -158,10 +158,10 @@ export const WilliamFenneyPost: React.FC<WilliamFenneyPostProps> = ({ onBack, is
             <FramedYouTubePlayer
               player={pastoralPlayer}
               iframeId="fenney-pastoral-youtube-player"
-              title="William Fenney - Pastoral for Small Orchestra (Op. 5)"
+              title="William Fenney - Pastoral for Small Orchestra"
               caption={
                 <>
-                  William Fenney — <em>Pastoral for Small Orchestra</em> (Op. 5)
+                  William Fenney — <em>Pastoral for Small Orchestra</em>
                 </>
               }
             />
