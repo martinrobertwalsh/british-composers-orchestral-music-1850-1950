@@ -26,7 +26,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   return (
     <>
       <section id="site-hero" className="relative w-full aspect-[2170/350] min-h-[6.5rem] sm:min-h-0 bg-[#FAF8F5]" style={{backgroundImage:`linear-gradient(rgba(250,248,245,.35),rgba(250,248,245,.35)),url(${import.meta.env.BASE_URL}header-paper-texture.png)`,backgroundRepeat:'repeat'}}> 
-        <img src={import.meta.env.BASE_URL+'british-circle-flag.svg'} alt="Great Britain flag" className="absolute left-[1.4%] top-[5.7%] h-[88.6%] aspect-square object-contain pointer-events-none" style={{filter:'drop-shadow(2px 4px 3px rgba(35,25,15,.25))',zIndex:55}} />
+        <img src={import.meta.env.BASE_URL+'british-circle-flag.svg'} alt="Great Britain flag" className="absolute left-[1.4%] top-[5.7%] h-[44.3%] aspect-square object-contain pointer-events-none" style={{filter:'drop-shadow(2px 4px 3px rgba(35,25,15,.25))',zIndex:55}} />
         <div className="pointer-events-none absolute inset-y-0 left-[24.3%] right-[0.7%] text-center" style={{fontFamily:"'Cormorant Garamond', Georgia, serif"}}>
           <h1 style={{textShadow:"0 2px 3px rgba(35,25,15,.35), 0 5px 10px rgba(35,25,15,.18)"}} className="absolute inset-x-0 top-[18.4%] h-[38.8%] flex items-center justify-center text-[clamp(1rem,4.72vw,7rem)] font-bold leading-none text-[#171310] whitespace-nowrap">
             Forgotten Composers
