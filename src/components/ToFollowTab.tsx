@@ -225,5 +225,5 @@ export const ToFollowTab:React.FC<ToFollowTabProps>=({initialArticleId=null})=>{
  const selectedWork=selectedId?SAMPLE_WORKS[selectedId]:undefined;
  if(selected&&selectedWork)return <CompactSamplePost name={selected.name} dates={selected.dates} {...selectedWork} onBack={()=>{setSelectedId(null);window.scrollTo({top:380,behavior:'smooth'});}}/>;
  const cards:CarouselCard[]=TO_FOLLOW_ARTICLES.map(article=>({...article,category:'to-follow'}));
- return <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8"><div className="border-b border-stone-200/80 pb-4 text-center"><h2 className="font-serif text-xl sm:text-2xl font-bold tracking-wide text-amber-900">SAMPLES <span className="font-normal text-stone-500 text-lg sm:text-xl">– for future completion</span></h2></div><CardsCarousel cards={cards} centerControls={true} onSelectCard={id=>{if(SAMPLE_WORKS[id]){setSelectedId(id);window.scrollTo({top:380,behavior:'smooth'});}}}/></div>;
+ return <div className="w-full min-w-0"><CardsCarousel cards={cards} centerControls={true} onSelectCard={id=>{if(SAMPLE_WORKS[id]){setSelectedId(id);window.scrollTo({top:380,behavior:'smooth'});}}}/></div>;
 };
