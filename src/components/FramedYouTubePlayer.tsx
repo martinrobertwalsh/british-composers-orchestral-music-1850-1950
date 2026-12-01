@@ -79,7 +79,7 @@ export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
           <iframe
             ref={player.iframeRef}
             id={iframeId}
-            src={player.iframeSrc}
+            src={player.iframeSrc || undefined}
             onLoad={player.handleLoad}
             title={title}
             tabIndex={-1}

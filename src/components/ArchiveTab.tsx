@@ -1,10 +1,10 @@
-import {PercyPittPost} from './PercyPittPost';
+const PercyPittPost=React.lazy(()=>import('./PercyPittPost').then(module=>({default:module.PercyPittPost})));
 import React, { useState, useEffect, useRef } from 'react';
-import { FeaturedPost } from './FeaturedPost';
-import { TobiasMatthayPost } from './TobiasMatthayPost';
-import { CunninghamWoodsPost } from './CunninghamWoodsPost';
-import { WilliamFenneyPost } from './WilliamFenneyPost';
-import { WilliamSpeerPost } from './WilliamSpeerPost';
+const FeaturedPost=React.lazy(()=>import('./FeaturedPost').then(module=>({default:module.FeaturedPost})));
+const TobiasMatthayPost=React.lazy(()=>import('./TobiasMatthayPost').then(module=>({default:module.TobiasMatthayPost})));
+const CunninghamWoodsPost=React.lazy(()=>import('./CunninghamWoodsPost').then(module=>({default:module.CunninghamWoodsPost})));
+const WilliamFenneyPost=React.lazy(()=>import('./WilliamFenneyPost').then(module=>({default:module.WilliamFenneyPost})));
+const WilliamSpeerPost=React.lazy(()=>import('./WilliamSpeerPost').then(module=>({default:module.WilliamSpeerPost})));
 import { CardsCarousel, CarouselCard } from './CardsCarousel';
 import { ArrowLeft } from 'lucide-react';
 import { trackPage } from '../lib/analytics';

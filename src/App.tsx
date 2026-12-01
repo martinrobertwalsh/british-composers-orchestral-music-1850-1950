@@ -1,8 +1,6 @@
 import {CollectionBrowser} from './components/CollectionBrowser';
 import React, { useState, useEffect, useRef } from 'react';
 import { HeroSection } from './components/HeroSection';
-import { HomeColumns } from './components/HomeColumns';
-import { PercyPittPost } from './components/PercyPittPost';
 import { ComposerModal } from './components/ComposerModal';
 import { WelcomeModal } from './components/WelcomeModal';
 import { ArchiveTab } from './components/ArchiveTab';
@@ -175,7 +173,7 @@ export default function App() {
       />
 
       {/* Main Tab Views */}
-      <main className="flex-1">
+      <main className="flex-1"><React.Suspense fallback={<div role="status" className="px-6 py-10 font-serif text-stone-600">Loading…</div>}>
 {(activeTab==='home'||activeTab==='archive'||activeTab==='to-follow')&&<CollectionBrowser collection={collection} resetKey={collectionReset} onChange={handleTabChange}/>}
         {/* WELCOME TAB: Curator's Welcome & Historical Context */}
         {activeTab === 'welcome' && (
@@ -346,7 +344,7 @@ export default function App() {
             </div>
           </div>
         )}
-      </main>
+      </React.Suspense></main>
 
       {/* Composer Detail Modal for Archive */}
       <ComposerModal

@@ -1,5 +1,5 @@
 import React,{useState} from 'react';
-import {CompactSamplePost} from './CompactSamplePost';
+const CompactSamplePost=React.lazy(()=>import('./CompactSamplePost').then(module=>({default:module.CompactSamplePost})));
 import {CardsCarousel,CarouselCard} from './CardsCarousel';
 export interface ToFollowArticle {
   id: string;
