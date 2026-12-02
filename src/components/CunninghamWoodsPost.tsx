@@ -100,7 +100,7 @@ export const CunninghamWoodsPost: React.FC<CunninghamWoodsPostProps> = ({
 
                   <button
                     type="button"
-                    onClick={() => { gressenhallPlayer.play(); }}
+                    onClick={() => { gressenhallPlayer.togglePlay(); }}
                     className="audio-work-link w-full flex items-center justify-between gap-2 px-3 py-2 bg-[#FAF8F5] hover:bg-amber-50/70 border border-stone-300 hover:border-amber-800/60 rounded-md text-left transition-colors cursor-pointer group"
                   >
                     <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">

@@ -96,7 +96,7 @@ useEffect(() => {
 
                   <button
                     type="button"
-                    onClick={() => { symphonyPlayer.play(); }}
+                    onClick={() => { symphonyPlayer.togglePlay(); }}
                     aria-busy={symphonyPlayer.isLoading}
                     id="macfarren-audio-start"
                     className="audio-work-link relative overflow-hidden w-full flex items-center justify-between gap-2 px-3 py-2 bg-[#FAF8F5] hover:bg-amber-50/70 border border-stone-300 hover:border-amber-800/60 rounded-md text-left transition-colors cursor-pointer group"
