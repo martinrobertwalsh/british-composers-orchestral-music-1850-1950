@@ -303,7 +303,7 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
                     : 'cursor-default'
                 }`}
               >
-                {article.id==='macfarren'?<><div className="px-5 pt-4 pb-3"><h3 className="font-serif text-xl sm:text-2xl font-bold text-amber-900 leading-snug">{article.name}</h3><p className="font-serif text-sm sm:text-base font-medium text-stone-600 tabular-nums mt-0.5">({article.dates})</p></div><MacfarrenPhotoPlayer/></>:<>{/* Original portrait */}                {/* Portrait Container - cleanly proportioned photo, left-justified */}
+                {article.id==='macfarren'?<><div className="px-5 pt-4 pb-3"><h3 className="font-serif text-xl sm:text-2xl font-bold text-amber-900 leading-snug">{article.name}</h3><p className="font-serif text-sm sm:text-base font-medium text-stone-600 tabular-nums mt-0.5">({article.dates})</p><p className="mt-2 font-serif text-base sm:text-lg text-stone-800 leading-snug">Symphony in B flat major (1879)</p></div><MacfarrenPhotoPlayer/></>:<>{/* Original portrait */}                {/* Portrait Container - cleanly proportioned photo, left-justified */}
                 <div className="p-5 bg-stone-100/70 border-b border-stone-200/80 flex items-center justify-start">
                   {/* Photo */}
                   <div
