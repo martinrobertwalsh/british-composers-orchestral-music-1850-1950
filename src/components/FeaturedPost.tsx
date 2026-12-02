@@ -78,11 +78,7 @@ useEffect(() => {
     <article id="featured-post" className="w-full bg-[#FAF8F5] text-stone-900 py-12 px-4 sm:px-6 lg:px-8 selection:bg-amber-200 selection:text-stone-900">
       <div className="max-w-4xl mx-auto">
         {/* Header Bar: Featured Post label on left, Jump to Audio right-justified on same level */}
-        <div className="flex items-center justify-between mb-3">
-          <span className="font-mono text-xs sm:text-sm font-semibold tracking-widest text-stone-600 uppercase">
-            FEATURED POST
-          </span>
-        </div>
+        
 
         {/* Post Title */}
         <header className="text-center mb-8 pb-6 border-b border-stone-200">
