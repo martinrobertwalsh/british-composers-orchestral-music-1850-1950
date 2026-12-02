@@ -273,7 +273,7 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
                   isToFollow
                     ? 'w-[268px] sm:w-[314px] first:ml-auto last:mr-auto'
                     : 'w-[268px] sm:w-[314px]'
-                } shrink-0 snap-start bg-white rounded-lg border border-stone-200/90 overflow-hidden shadow-2xs transition-all duration-200 flex flex-col select-none ${
+                } shrink-0 self-start snap-start bg-white rounded-lg border border-stone-200/90 overflow-hidden shadow-2xs transition-all duration-200 flex flex-col select-none ${
                   onSelectCard
                     ? 'hover:shadow-md group cursor-pointer'
                     : 'cursor-default'
@@ -338,6 +338,9 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
                   {/* Actions / Status footer */}
 
                 </div>
+                {article.id==='macfarren'&&<div className="mx-3 mb-4 rounded border border-[#b08a36] p-1 bg-white" onClick={event=>event.stopPropagation()} onMouseDown={event=>event.stopPropagation()} onTouchStart={event=>event.stopPropagation()}>
+                  <iframe title="Walter Macfarren — Symphony in B flat major" src="https://www.youtube.com/embed/bMRjgkb7tpM?controls=1&playsinline=1&rel=0" loading="lazy" className="block w-full h-[200px] border-0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen/>
+                </div>}
               </article>
             );
           })}
