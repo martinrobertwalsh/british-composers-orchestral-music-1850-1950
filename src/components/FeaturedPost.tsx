@@ -117,7 +117,7 @@ useEffect(() => {
                     }`}
                     title={`Jump to ${jump.title} (${jump.timeStr})`}
                   >
-                    <Play className="w-3 h-3 text-amber-900" />
+                    
                     <span>{jump.label}</span>
                   </button>
                 ))}

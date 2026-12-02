@@ -1,3 +1,4 @@
+import {ReadOnPopup} from './ReadOnPopup';
 import {AudioLoadingLabel} from './AudioLoadingLabel';
 import React, { useState } from 'react';
 import { Volume2, ArrowUp, ZoomIn, X, BookOpen, PenLine, Newspaper, Music } from 'lucide-react';
@@ -36,6 +37,28 @@ export const TobiasMatthayPost: React.FC = () => {
             Tobias Matthay (1858–1945)
           </h1>
         </header>
+<div className="w-full space-y-8 text-left"><FramedYouTubePlayer
+              player={inMayPlayer}
+              iframeId="matthay-in-may-youtube-player"
+              title="Tobias Matthay - In May, Symphonic Overture (1883)"
+              caption={
+                <>
+                  Tobias Matthay — <em>In May</em>, Symphonic Overture (1883)
+                </>
+              }
+            />
+
+            <div className="mt-5 flex justify-center">
+              <button
+                type="button"
+                onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/image_39994c25.png`)}
+                className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-amber-50/80 text-amber-900 hover:text-amber-950 border border-stone-300 hover:border-amber-800/60 rounded-md font-serif text-sm sm:text-base font-semibold shadow-2xs transition-colors cursor-pointer no-underline"
+              >
+                <Music className="w-4 h-4 text-amber-900 shrink-0" />
+                <span>SCORE SNIPPET</span>
+              </button>
+            </div></div>
+<ReadOnPopup id="tobiasmatthaypost">
 
         {/* Section 1: Biography */}
         <section id="matthay-bio">
@@ -45,30 +68,7 @@ export const TobiasMatthayPost: React.FC = () => {
 
             <div className="flex-1 min-w-0 w-full flex flex-col gap-5">
               {/* Audio Realisations Work-Page Selector */}
-              <div
-                id="matthay-audio-selector"
-                className="w-full sm:w-1/2 scroll-mt-24"
-              >
-                <div className="w-full bg-white border border-stone-300 rounded-lg px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-2xs text-left">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="font-serif text-base sm:text-lg font-bold tracking-wider text-amber-900 uppercase">
-                      Audio Realisation
-                    </span>
-                    <QuaversIcon ascending className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => { inMayPlayer.togglePlay(); }}
-                    className="audio-work-link w-full flex items-center justify-between gap-2 px-3 py-2 bg-[#FAF8F5] hover:bg-amber-50/70 border border-stone-300 hover:border-amber-800/60 rounded-md text-left transition-colors cursor-pointer group"
-                  >
-                    <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">
-                      In May &ndash; Symphonic Overture (1883)
-                    </div>
-                    
-                  <AudioLoadingLabel player={inMayPlayer} speaker/></button>
-                </div>
-              </div>
+              
 
               <p className="font-serif text-stone-800 text-lg sm:text-xl leading-relaxed text-left first-letter:text-5xl first-letter:font-bold first-letter:text-stone-900 first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:leading-none">
                 Tobias Matthay was one of the most influential figures in twentieth-century piano teaching. Glorified by some and villified by others, he left copious theoretical writings which today are little studied by serious pianists and teachers.
@@ -132,27 +132,7 @@ export const TobiasMatthayPost: React.FC = () => {
             </p>
 
             {/* Embedded YouTube Recording */}
-            <FramedYouTubePlayer
-              player={inMayPlayer}
-              iframeId="matthay-in-may-youtube-player"
-              title="Tobias Matthay - In May, Symphonic Overture (1883)"
-              caption={
-                <>
-                  Tobias Matthay — <em>In May</em>, Symphonic Overture (1883)
-                </>
-              }
-            />
-
-            <div className="mt-5 flex justify-center">
-              <button
-                type="button"
-                onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/image_39994c25.png`)}
-                className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-amber-50/80 text-amber-900 hover:text-amber-950 border border-stone-300 hover:border-amber-800/60 rounded-md font-serif text-sm sm:text-base font-semibold shadow-2xs transition-colors cursor-pointer no-underline"
-              >
-                <Music className="w-4 h-4 text-amber-900 shrink-0" />
-                <span>SCORE SNIPPET</span>
-              </button>
-            </div>
+            
           </div>
 
           {/* Narrative Flow & Musical Analysis */}
@@ -272,7 +252,8 @@ export const TobiasMatthayPost: React.FC = () => {
 
         </div>
 
-        {/* Image Modal */}
+        </ReadOnPopup>
+{/* Image Modal */}
         {activeImageModal && (
           <ArchivalImageModal
             src={activeImageModal}

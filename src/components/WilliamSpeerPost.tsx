@@ -1,3 +1,4 @@
+import {ReadOnPopup} from './ReadOnPopup';
 import {AudioLoadingLabel} from './AudioLoadingLabel';
 import React, { useState, useRef } from 'react';
 import { BookOpen, Volume2, ZoomIn, PenLine, ArrowLeft, ArrowUp, X, Quote, Newspaper, Music } from 'lucide-react';
@@ -61,6 +62,38 @@ export const WilliamSpeerPost: React.FC<WilliamSpeerPostProps> = ({ onBack, isFe
             William Henry Speer (1863–1937)
           </h1>
         </header>
+<div className="w-full space-y-8 text-left"><FramedYouTubePlayer
+              player={rhapsodyPlayer}
+              iframeId="speer-rhapsody-youtube-player"
+              title="William Speer - Rhapsody in Eb"
+              caption={
+                <>
+                  William Henry Speer — <em>Rhapsody in E&#9837;</em>
+                </>
+              }
+            />
+<FramedYouTubePlayer
+              player={nocturnePlayer}
+              iframeId="speer-nocturne-youtube-player"
+              title="William Speer - Nocturne"
+              caption={
+                <>
+                  William Henry Speer — <em>Nocturne for strings</em>
+                </>
+              }
+            />
+
+            <div className="mt-5 flex justify-center">
+              <button
+                type="button"
+                onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/snippet_acdcb2b8.jpg`)}
+                className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-amber-50/80 text-amber-900 hover:text-amber-950 border border-stone-300 hover:border-amber-800/60 rounded-md font-serif text-sm sm:text-base font-semibold shadow-2xs transition-colors cursor-pointer no-underline"
+              >
+                <Music className="w-4 h-4 text-amber-900 shrink-0" />
+                <span>SCORE SNIPPET</span>
+              </button>
+            </div></div>
+<ReadOnPopup id="williamspeerpost">
 
         {/* William Speer Photo on Left & Compact Audio Realisations + Opening Paragraph on Right */}
         <div className="mt-8 mb-4 flex flex-col sm:flex-row gap-6 sm:gap-8 items-center sm:items-start">
@@ -68,43 +101,7 @@ export const WilliamSpeerPost: React.FC<WilliamSpeerPostProps> = ({ onBack, isFe
 
           <div className="flex-1 min-w-0 w-full flex flex-col gap-5">
             {/* Audio Realisations Work-Page Selector */}
-            <div
-              id="speer-audio-selector"
-              className="w-full sm:w-1/2 scroll-mt-24"
-            >
-              <div className="w-full bg-white border border-stone-300 rounded-lg px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-2xs text-left">
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="font-serif text-base sm:text-lg font-bold tracking-wider text-amber-900 uppercase">
-                    Audio Realisations
-                  </span>
-                  <QuaversIcon ascending className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
-                </div>
-
-                <div className="grid grid-cols-1 gap-2 w-full">
-                  <button
-                    type="button"
-                    onClick={() => { rhapsodyPlayer.togglePlay(); }}
-                    className="audio-work-link flex items-center justify-between gap-2 px-3 py-2 bg-[#FAF8F5] hover:bg-amber-50/70 border border-stone-300 hover:border-amber-800/60 rounded-md text-left transition-colors cursor-pointer group"
-                  >
-                    <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">
-                      Rhapsody in E&#9837;
-                    </div>
-                    
-                  <AudioLoadingLabel player={rhapsodyPlayer} speaker/></button>
-
-                  <button
-                    type="button"
-                    onClick={() => { nocturnePlayer.togglePlay(); }}
-                    className="audio-work-link flex items-center justify-between gap-2 px-3 py-2 bg-[#FAF8F5] hover:bg-amber-50/70 border border-stone-300 hover:border-amber-800/60 rounded-md text-left transition-colors cursor-pointer group"
-                  >
-                    <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">
-                      Nocturne for strings
-                    </div>
-                    
-                  <AudioLoadingLabel player={nocturnePlayer} speaker/></button>
-                </div>
-              </div>
-            </div>
+            
 
             <p className="font-serif text-stone-800 text-lg sm:text-xl leading-relaxed text-left first-letter:text-5xl first-letter:font-bold first-letter:text-stone-900 first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:leading-none">
               William Henry Speer was born in London in 1863. He studied with Charles Harford Lloyd at Gloucester and later enrolled at the Royal College of Organists in London, where he eventually gained a Doctorate. Here he joined the long list of aspiring musicians who were taught by Charles Villiers Stanford, who had so much influence at Trinity College Cambridge, which William also attended.
@@ -142,16 +139,7 @@ export const WilliamSpeerPost: React.FC<WilliamSpeerPostProps> = ({ onBack, isFe
             </h2>
 
             {/* Embedded YouTube Recording */}
-            <FramedYouTubePlayer
-              player={rhapsodyPlayer}
-              iframeId="speer-rhapsody-youtube-player"
-              title="William Speer - Rhapsody in Eb"
-              caption={
-                <>
-                  William Henry Speer — <em>Rhapsody in E&#9837;</em>
-                </>
-              }
-            />
+            
           </div>
 
           {/* Musical Analysis — Rhapsody in Eb */}
@@ -279,27 +267,7 @@ export const WilliamSpeerPost: React.FC<WilliamSpeerPostProps> = ({ onBack, isFe
             </p>
 
             {/* Embedded YouTube Recording */}
-            <FramedYouTubePlayer
-              player={nocturnePlayer}
-              iframeId="speer-nocturne-youtube-player"
-              title="William Speer - Nocturne"
-              caption={
-                <>
-                  William Henry Speer — <em>Nocturne for strings</em>
-                </>
-              }
-            />
-
-            <div className="mt-5 flex justify-center">
-              <button
-                type="button"
-                onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/snippet_acdcb2b8.jpg`)}
-                className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-amber-50/80 text-amber-900 hover:text-amber-950 border border-stone-300 hover:border-amber-800/60 rounded-md font-serif text-sm sm:text-base font-semibold shadow-2xs transition-colors cursor-pointer no-underline"
-              >
-                <Music className="w-4 h-4 text-amber-900 shrink-0" />
-                <span>SCORE SNIPPET</span>
-              </button>
-            </div>
+            
           </div>
 
           {/* Musical Analysis */}
@@ -437,7 +405,8 @@ export const WilliamSpeerPost: React.FC<WilliamSpeerPostProps> = ({ onBack, isFe
         <p className="mt-8 pt-6 border-t border-stone-200/80 text-sm sm:text-base font-serif italic text-stone-700 leading-relaxed text-center">
           I am grateful to Caroline Hart, William Henry Speer’s granddaughter, for permission to create and share realisations of his music.
         </p>
-      </div>
+      </ReadOnPopup>
+</div>
 
       {/* Caroline Hart Memoir Pop-up */}
       {showHartPopup && (

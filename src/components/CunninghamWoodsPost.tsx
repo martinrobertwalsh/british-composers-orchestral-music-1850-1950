@@ -1,3 +1,4 @@
+import {ReadOnPopup} from './ReadOnPopup';
 import {AudioLoadingLabel} from './AudioLoadingLabel';
 import React, { useState } from 'react';
 import { ArchivalImageModal } from './ArchivalImageModal';
@@ -77,38 +78,19 @@ export const CunninghamWoodsPost: React.FC<CunninghamWoodsPostProps> = ({
             Francis Cunningham Woods (1862–1929)
           </h1>
         </header>
+<div className="w-full space-y-8 text-left"><FramedYouTubePlayer
+              player={gressenhallPlayer}
+              iframeId="woods-gressenhall-youtube-player"
+              title="Francis Cunningham Woods - The Gressenhall Suite for strings (1915)"
+              caption={
+                <>
+                  Francis Cunningham Woods — <em>The Gressenhall Suite for strings</em> (1915)
+                </>
+              }
+            />
 
-        {/* Section 1: Biography */}
-        <section id="woods-bio">
-          {/* Portrait on Left & Compact Audio Realisations + Opening Paragraph on Right */}
-          <div className="mt-8 mb-4 flex flex-col sm:flex-row gap-6 sm:gap-8 items-center sm:items-start">
-            
-
-            <div className="flex-1 min-w-0 w-full flex flex-col gap-5">
-              {/* Audio Realisations Work-Page Selector */}
-              <div
-                id="woods-audio-selector"
-                className="w-full sm:w-1/2 scroll-mt-24"
-              >
-                <div className="w-full bg-white border border-stone-300 rounded-lg px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-2xs text-left">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="font-serif text-base sm:text-lg font-bold tracking-wider text-amber-900 uppercase">
-                      Audio Realisation
-                    </span>
-                    <QuaversIcon ascending className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => { gressenhallPlayer.togglePlay(); }}
-                    className="audio-work-link w-full flex items-center justify-between gap-2 px-3 py-2 bg-[#FAF8F5] hover:bg-amber-50/70 border border-stone-300 hover:border-amber-800/60 rounded-md text-left transition-colors cursor-pointer group"
-                  >
-                    <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">
-                      The Gressenhall Suite for strings (1915)
-                    </div>
-                    
-                  <AudioLoadingLabel player={gressenhallPlayer} speaker/></button>
-<div data-top-movement-controls="" className="top-movement-controls mt-4 flex flex-wrap items-center justify-center gap-2">
+            {/* Quick Movement Jump Buttons Bar under Audio */}
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
               
               {GRESSENHALL_MOVEMENTS.map((mov) => (
                 <button
@@ -122,7 +104,7 @@ export const CunninghamWoodsPost: React.FC<CunninghamWoodsPostProps> = ({
                   }`}
                   title={`Jump to ${mov.label} (${mov.timeStr})`}
                 >
-                  <Play className="w-3 h-3 text-amber-900 shrink-0" />
+                  
                   <span>{mov.label}</span>
                   <span className="font-mono text-[11px] text-amber-900">
                     ({mov.timeStr})
@@ -131,8 +113,27 @@ export const CunninghamWoodsPost: React.FC<CunninghamWoodsPostProps> = ({
               ))}
             </div>
 
-                </div>
-              </div>
+            <div className="mt-5 flex justify-center">
+              <button
+                type="button"
+                onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/snippet_a12f8c09.jpg`)}
+                className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-amber-50/80 text-amber-900 hover:text-amber-950 border border-stone-300 hover:border-amber-800/60 rounded-md font-serif text-sm sm:text-base font-semibold shadow-2xs transition-colors cursor-pointer no-underline"
+              >
+                <Music className="w-4 h-4 text-amber-900 shrink-0" />
+                <span>SCORE SNIPPET</span>
+              </button>
+            </div></div>
+<ReadOnPopup id="cunninghamwoodspost">
+
+        {/* Section 1: Biography */}
+        <section id="woods-bio">
+          {/* Portrait on Left & Compact Audio Realisations + Opening Paragraph on Right */}
+          <div className="mt-8 mb-4 flex flex-col sm:flex-row gap-6 sm:gap-8 items-center sm:items-start">
+            
+
+            <div className="flex-1 min-w-0 w-full flex flex-col gap-5">
+              {/* Audio Realisations Work-Page Selector */}
+              
 
               <p className="font-serif text-stone-800 text-lg sm:text-xl leading-relaxed text-left first-letter:text-5xl first-letter:font-bold first-letter:text-stone-900 first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:leading-none">
                 Born in London, Cunningham Woods was the son of court dressmaker Alfred Woods. From 1877 to 1880 he attended the National Training School for Music. This was a music conservatory located in Kensington, which in 1882 was absorbed into the newly created Royal College of Music, opening its doors to pupils in 1883. At the National Training School, Woods was taught by Sir Arthur Sullivan and Ebenezer Prout.
@@ -214,51 +215,7 @@ export const CunninghamWoodsPost: React.FC<CunninghamWoodsPostProps> = ({
             </div>
 
             {/* Embedded YouTube Recording */}
-            <FramedYouTubePlayer
-              player={gressenhallPlayer}
-              iframeId="woods-gressenhall-youtube-player"
-              title="Francis Cunningham Woods - The Gressenhall Suite for strings (1915)"
-              caption={
-                <>
-                  Francis Cunningham Woods — <em>The Gressenhall Suite for strings</em> (1915)
-                </>
-              }
-            />
-
-            {/* Quick Movement Jump Buttons Bar under Audio */}
-            <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-              
-              {GRESSENHALL_MOVEMENTS.map((mov) => (
-                <button
-                  key={mov.num}
-                  type="button"
-                  onClick={() => handleJumpToMovement(mov.time, mov.title)}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 border border-stone-300 rounded font-serif text-xs sm:text-sm font-semibold transition-all cursor-pointer shadow-2xs ${
-                    activeMovement === mov.title
-                      ? 'bg-amber-100 ring-2 ring-amber-800 text-stone-900 shadow-xs'
-                      : 'bg-white hover:bg-amber-50 text-stone-800 hover:border-amber-400'
-                  }`}
-                  title={`Jump to ${mov.label} (${mov.timeStr})`}
-                >
-                  <Play className="w-3 h-3 text-amber-900 shrink-0" />
-                  <span>{mov.label}</span>
-                  <span className="font-mono text-[11px] text-amber-900">
-                    ({mov.timeStr})
-                  </span>
-                </button>
-              ))}
-            </div>
-
-            <div className="mt-5 flex justify-center">
-              <button
-                type="button"
-                onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/snippet_a12f8c09.jpg`)}
-                className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-amber-50/80 text-amber-900 hover:text-amber-950 border border-stone-300 hover:border-amber-800/60 rounded-md font-serif text-sm sm:text-base font-semibold shadow-2xs transition-colors cursor-pointer no-underline"
-              >
-                <Music className="w-4 h-4 text-amber-900 shrink-0" />
-                <span>SCORE SNIPPET</span>
-              </button>
-            </div>
+            
           </div>
 
           {/* Narrative & Musical Analysis */}
@@ -437,7 +394,8 @@ export const CunninghamWoodsPost: React.FC<CunninghamWoodsPostProps> = ({
           
         </div>
 
-        {/* The Village Organist Pop-up Modal */}
+        </ReadOnPopup>
+{/* The Village Organist Pop-up Modal */}
         {showVillageOrganistPopup && (
           <div
             className="fixed inset-0 z-50 bg-stone-950/80 backdrop-blur-xs flex items-center justify-center p-4 cursor-pointer"

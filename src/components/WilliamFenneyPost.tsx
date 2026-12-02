@@ -1,3 +1,4 @@
+import {ReadOnPopup} from './ReadOnPopup';
 import {AudioLoadingLabel} from './AudioLoadingLabel';
 import React, { useState } from 'react';
 import { ZoomIn, X, ArrowLeft, ArrowUp, BookOpen, PenLine, Volume2, Newspaper, Quote, Music } from 'lucide-react';
@@ -44,6 +45,33 @@ export const WilliamFenneyPost: React.FC<WilliamFenneyPostProps> = ({ onBack, is
             William Fenney (1891–1957)
           </h1>
         </header>
+<div className="w-full space-y-8 text-left"><FramedYouTubePlayer
+              player={pastoralPlayer}
+              iframeId="fenney-pastoral-youtube-player"
+              title="William Fenney - Pastoral for Small Orchestra"
+              caption={
+                <>
+                  William Fenney — <em>Pastoral for Small Orchestra</em>
+                </>
+              }
+            />
+
+            <div className="mt-5 flex justify-center">
+              <button
+                type="button"
+                onClick={() =>
+                  setActiveImageModal({
+                    src: `${import.meta.env.BASE_URL}assets/aistudio/snippet_42e65931.jpg`,
+                    title: 'Score Snippet — Pastoral for Small Orchestra (1916)',
+                  })
+                }
+                className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-amber-50/80 text-amber-900 hover:text-amber-950 border border-stone-300 hover:border-amber-800/60 rounded-md font-serif text-sm sm:text-base font-semibold shadow-2xs transition-colors cursor-pointer no-underline"
+              >
+                <Music className="w-4 h-4 text-amber-900 shrink-0" />
+                <span>SCORE SNIPPET</span>
+              </button>
+            </div></div>
+<ReadOnPopup id="williamfenneypost">
 
         {/* Section 1: Biography */}
         <section id="fenney-bio">
@@ -53,30 +81,7 @@ export const WilliamFenneyPost: React.FC<WilliamFenneyPostProps> = ({ onBack, is
 
             <div className="flex-1 min-w-0 w-full flex flex-col gap-5">
               {/* Audio Realisations Work-Page Selector */}
-              <div
-                id="fenney-audio-selector"
-                className="w-full sm:w-1/2 scroll-mt-24"
-              >
-                <div className="w-full bg-white border border-stone-300 rounded-lg px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-2xs text-left">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="font-serif text-base sm:text-lg font-bold tracking-wider text-amber-900 uppercase">
-                      Audio Realisation
-                    </span>
-                    <QuaversIcon ascending className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => { pastoralPlayer.togglePlay(); }}
-                    className="audio-work-link w-full flex items-center justify-between gap-2 px-3 py-2 bg-[#FAF8F5] hover:bg-amber-50/70 border border-stone-300 hover:border-amber-800/60 rounded-md text-left transition-colors cursor-pointer group"
-                  >
-                    <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">
-                      Pastoral for Small Orchestra (1916)
-                    </div>
-                    
-                  <AudioLoadingLabel player={pastoralPlayer} speaker/></button>
-                </div>
-              </div>
+              
 
               <p className="font-serif text-stone-800 text-lg sm:text-xl leading-relaxed text-left first-letter:text-5xl first-letter:font-bold first-letter:text-stone-900 first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:leading-none">
                 William Fenney was born in Handsworth, Birmingham. Despite having a very keen interest in music early on he went into the insurance business as a clerk at the age of 20. In his spare time he worked hard at composition, completely self taught. He was soon fortunate enough to then study composition with Granville Bantock at the Midland Institute School of Music.
@@ -131,32 +136,7 @@ export const WilliamFenneyPost: React.FC<WilliamFenneyPostProps> = ({ onBack, is
             </p>
 
             {/* Embedded YouTube Recording */}
-            <FramedYouTubePlayer
-              player={pastoralPlayer}
-              iframeId="fenney-pastoral-youtube-player"
-              title="William Fenney - Pastoral for Small Orchestra"
-              caption={
-                <>
-                  William Fenney — <em>Pastoral for Small Orchestra</em>
-                </>
-              }
-            />
-
-            <div className="mt-5 flex justify-center">
-              <button
-                type="button"
-                onClick={() =>
-                  setActiveImageModal({
-                    src: `${import.meta.env.BASE_URL}assets/aistudio/snippet_42e65931.jpg`,
-                    title: 'Score Snippet — Pastoral for Small Orchestra (1916)',
-                  })
-                }
-                className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-amber-50/80 text-amber-900 hover:text-amber-950 border border-stone-300 hover:border-amber-800/60 rounded-md font-serif text-sm sm:text-base font-semibold shadow-2xs transition-colors cursor-pointer no-underline"
-              >
-                <Music className="w-4 h-4 text-amber-900 shrink-0" />
-                <span>SCORE SNIPPET</span>
-              </button>
-            </div>
+            
           </div>
 
           <div className="font-serif text-stone-800 text-lg sm:text-xl leading-relaxed space-y-6 text-left">
@@ -271,7 +251,8 @@ export const WilliamFenneyPost: React.FC<WilliamFenneyPostProps> = ({ onBack, is
           )}
         </div>
 
-        {/* Image Modal */}
+        </ReadOnPopup>
+{/* Image Modal */}
         {activeImageModal && (
           <ArchivalImageModal
             src={activeImageModal.src}
