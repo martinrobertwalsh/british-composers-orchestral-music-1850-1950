@@ -213,3 +213,5 @@ article [id$="-audio-selector"]{width:100%!important;max-width:28rem;min-width:0
 /* Keep the page navigation out of view while a popup is open. */
 html.archival-popup-open nav:has(> .country-action-bar){visibility:hidden;pointer-events:none}
 
+
+button.player-upward-back[aria-label='Back to previous page']{width:100px;height:60px!important;margin-bottom:.5rem!important;padding:0}
