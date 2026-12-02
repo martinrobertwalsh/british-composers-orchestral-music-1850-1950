@@ -122,7 +122,7 @@ export const EmanuelMoorPost: React.FC<EmanuelMoorPostProps> = ({
                     <button
                       type="button"
                       onClick={() => { symphony3Player.play(); }}
-                      className="flex items-center justify-between gap-2 px-3 py-2 bg-[#FAF8F5] hover:bg-amber-50/70 border border-stone-300 hover:border-amber-800/60 rounded-md text-left transition-colors cursor-pointer group"
+                      className="audio-work-link flex items-center justify-between gap-2 px-3 py-2 bg-[#FAF8F5] hover:bg-amber-50/70 border border-stone-300 hover:border-amber-800/60 rounded-md text-left transition-colors cursor-pointer group"
                     >
                       <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">
                         Symphony No. 3 in D minor (1895–96)
@@ -133,7 +133,7 @@ export const EmanuelMoorPost: React.FC<EmanuelMoorPostProps> = ({
                     <button
                       type="button"
                       onClick={() => { symphony5Player.play(); }}
-                      className="flex items-center justify-between gap-2 px-3 py-2 bg-[#FAF8F5] hover:bg-amber-50/70 border border-stone-300 hover:border-amber-800/60 rounded-md text-left transition-colors cursor-pointer group"
+                      className="audio-work-link flex items-center justify-between gap-2 px-3 py-2 bg-[#FAF8F5] hover:bg-amber-50/70 border border-stone-300 hover:border-amber-800/60 rounded-md text-left transition-colors cursor-pointer group"
                     >
                       <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">
                         Symphony No. 5 in A minor (1901)
