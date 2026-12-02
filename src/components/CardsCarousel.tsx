@@ -6,9 +6,22 @@ import { createPortal } from 'react-dom';
 import React, { useLayoutEffect, useRef, useState, useEffect, useCallback, useMemo } from 'react';
 import { ChevronLeft, ChevronRight, BookOpen, X } from 'lucide-react';
 
-function MacfarrenCardPlayer(){
- const player=useYouTubeWorkPlayer('bMRjgkb7tpM');
- return <FramedYouTubePlayer player={player} iframeId="macfarren-card-player" title="Walter Macfarren — Symphony in B flat major" caption="Walter Macfarren — Symphony in B flat major (1879)" className="w-full mt-0" showNavigation={false}/>;
+const cardRecordings:Record<string,Array<{videoId:string;work:string}>>={
+ 'percy-pitt':[{videoId:'-6HZxgXJLDI',work:'Coronation March (1896)'}],
+ macfarren:[{videoId:'bMRjgkb7tpM',work:'Symphony in B flat major (1879)'}],
+ matthay:[{videoId:'40F3rR1Oa3g',work:'In May (1883)'}],
+ 'cunningham-woods':[{videoId:'ycqz2UDNdq0',work:'The Gressenhall Suite (1915)'}],
+ fenney:[{videoId:'rEgbrM6bUms',work:'Pastoral for Small Orchestra (1916)'}],
+ speer:[{videoId:'YaoSnd5XOdY',work:'Rhapsody in E flat (1898)'},{videoId:'oLGJG2fb7fw',work:'Nocturne for strings (1907)'}],
+};
+function CardRecordingPlayer({cardId,name,videoId,work}:{cardId:string;name:string;videoId:string;work:string}){
+ const player=useYouTubeWorkPlayer(videoId);
+ return <FramedYouTubePlayer player={player} iframeId={cardId+'-card-'+videoId} title={name+' — '+work} caption={name+' — '+work} className="w-full mt-0" showNavigation={false}/>;
+}
+function CardRecordings({article}:{article:CarouselCard}){
+ const holder=useRef<HTMLDivElement>(null);const [visible,setVisible]=useState(false);
+ useEffect(()=>{const element=holder.current;if(!element)return;if(!('IntersectionObserver' in window)){setVisible(true);return;}const observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){setVisible(true);observer.disconnect();}},{rootMargin:'100px'});observer.observe(element);return()=>observer.disconnect();},[]);
+ return <div ref={holder} className="space-y-4 min-h-[240px]">{visible&&cardRecordings[article.id].map(recording=><CardRecordingPlayer key={recording.videoId} cardId={article.id} name={article.name} {...recording}/>)}</div>;
 }
 
 const savedCarouselPositions = new Map<string, number>();
@@ -345,8 +358,8 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
                   {/* Actions / Status footer */}
 
                 </div>
-                {article.id==='macfarren'&&<div className="mx-3 mb-4" onClick={event=>event.stopPropagation()} onMouseDown={event=>event.stopPropagation()} onTouchStart={event=>event.stopPropagation()}>
-                  <MacfarrenCardPlayer/>
+                {!isToFollow&&cardRecordings[article.id]&&<div className="mx-3 mb-4" onClick={event=>event.stopPropagation()} onMouseDown={event=>event.stopPropagation()} onTouchStart={event=>event.stopPropagation()}>
+                  <CardRecordings article={article}/>
                 </div>}
               </article>
             );
