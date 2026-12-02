@@ -1,3 +1,4 @@
+import {AudioLoadingLabel} from './AudioLoadingLabel';
 import React, { useState } from 'react';
 import { ArchivalImageModal } from './ArchivalImageModal';
 import { Volume2, ArrowUp, ZoomIn, X, ArrowLeft, BookOpen, PenLine, Newspaper } from 'lucide-react';
@@ -84,7 +85,7 @@ export const ErnestAustinPost: React.FC<ErnestAustinPostProps> = ({
                       Variations on &ldquo;The Vicar of Bray&rdquo;
                     </div>
                     <Volume2 className="w-4 h-4 text-amber-900 shrink-0 transition-transform group-hover:scale-110" />
-                  </button>
+                  <AudioLoadingLabel player={vicarPlayer}/></button>
                 </div>
               </div>
 

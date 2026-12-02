@@ -1,3 +1,4 @@
+import {AudioLoadingLabel} from './AudioLoadingLabel';
 import React, { useState } from 'react';
 import { RO_MORRIS_THEORETICAL_BOOKS } from '../data/roMorrisData';
 import { Volume2, ArrowUp, ZoomIn, X, ArrowLeft, Play, BookOpen, PenLine, Quote, Music } from 'lucide-react';
@@ -79,7 +80,7 @@ export const ROMorrisPost: React.FC<ROMorrisPostProps> = ({ onBack }) => {
                       Sinfonia in C major (1928)
                     </div>
                     <Volume2 className="w-4 h-4 text-amber-900 shrink-0 transition-transform group-hover:scale-110" />
-                  </button>
+                  <AudioLoadingLabel player={sinfoniaPlayer}/></button>
                 </div>
               </div>
 

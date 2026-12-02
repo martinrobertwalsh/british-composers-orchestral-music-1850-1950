@@ -1,3 +1,4 @@
+import {AudioLoadingLabel} from './AudioLoadingLabel';
 import React, { useState, useRef } from 'react';
 import { BookOpen, Volume2, ZoomIn, PenLine, ArrowLeft, ArrowUp, X, Quote, Newspaper, Music } from 'lucide-react';
 import { QuaversIcon } from './QuaversIcon';
@@ -89,7 +90,7 @@ export const WilliamSpeerPost: React.FC<WilliamSpeerPostProps> = ({ onBack, isFe
                       Rhapsody in E&#9837;
                     </div>
                     <Volume2 className="w-4 h-4 text-amber-900 shrink-0 transition-transform group-hover:scale-110" />
-                  </button>
+                  <AudioLoadingLabel player={rhapsodyPlayer}/></button>
 
                   <button
                     type="button"
@@ -100,7 +101,7 @@ export const WilliamSpeerPost: React.FC<WilliamSpeerPostProps> = ({ onBack, isFe
                       Nocturne for strings
                     </div>
                     <Volume2 className="w-4 h-4 text-amber-900 shrink-0 transition-transform group-hover:scale-110" />
-                  </button>
+                  <AudioLoadingLabel player={nocturnePlayer}/></button>
                 </div>
               </div>
             </div>

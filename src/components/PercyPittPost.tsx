@@ -1,3 +1,4 @@
+import {AudioLoadingLabel} from './AudioLoadingLabel';
 import React, { useState } from 'react';
 import { X, BookOpen, Mail, Newspaper, ArrowUp, ArrowLeft, Volume2, ZoomIn, PenLine, Music } from 'lucide-react';
 import { QuaversIcon } from './QuaversIcon';
@@ -78,7 +79,7 @@ export const PercyPittPost: React.FC<PercyPittPostProps> = ({
                     Coronation March
                   </div>
                   <Volume2 className="w-4 h-4 text-amber-900 shrink-0 transition-transform group-hover:scale-110" />
-                </button>
+                <AudioLoadingLabel player={coronationPlayer}/></button>
               </div>
             </div>
 

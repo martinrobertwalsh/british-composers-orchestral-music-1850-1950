@@ -186,3 +186,8 @@ article:has(h1) .flex-1.min-w-0.w-full.flex.flex-col{width:100%}
 @keyframes macfarren-audio-loading{0%,100%{opacity:1}50%{opacity:0.45}}
 .macfarren-loading-label{animation:macfarren-audio-loading 1.2s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.macfarren-loading-label{animation:none}}
+
+/* Loading remains visible until the recording has played for two seconds. */
+@keyframes audio-loading-pulse{0%,100%{opacity:1}50%{opacity:.45}}
+.audio-loading-label{animation:audio-loading-pulse 1.2s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.audio-loading-label{animation:none}}

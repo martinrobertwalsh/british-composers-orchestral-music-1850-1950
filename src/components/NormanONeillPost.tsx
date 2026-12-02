@@ -1,3 +1,4 @@
+import {AudioLoadingLabel} from './AudioLoadingLabel';
 import React, { useState } from 'react';
 import { Volume2, ArrowUp, ZoomIn, X, ArrowLeft, BookOpen, PenLine, ExternalLink, Newspaper, Mail, Music } from 'lucide-react';
 import { QuaversIcon } from './QuaversIcon';
@@ -71,7 +72,7 @@ export const NormanONeillPost: React.FC<NormanONeillPostProps> = ({ onBack }) =>
                       In Autumn (Tone Poem)
                     </div>
                     <Volume2 className="w-4 h-4 text-amber-900 shrink-0 transition-transform group-hover:scale-110" />
-                  </button>
+                  <AudioLoadingLabel player={inAutumnPlayer}/></button>
                 </div>
               </div>
 

@@ -1,3 +1,4 @@
+import {AudioLoadingLabel} from './AudioLoadingLabel';
 import React, { useState } from 'react';
 import { ArchivalImageModal } from './ArchivalImageModal';
 import { ZoomIn, X, ArrowLeft, ArrowUp, BookOpen, PenLine, Volume2, Play } from 'lucide-react';
@@ -104,7 +105,7 @@ export const PercySherwoodPost: React.FC<PercySherwoodPostProps> = ({
                       Symphony No. 2 in G major (1905)
                     </div>
                     <Volume2 className="w-4 h-4 text-amber-900 shrink-0 transition-transform group-hover:scale-110" />
-                  </button>
+                  <AudioLoadingLabel player={sherwoodPlayer}/></button>
                 </div>
               </div>
 

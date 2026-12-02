@@ -1,3 +1,4 @@
+import {AudioLoadingLabel} from './AudioLoadingLabel';
 import React, { useState } from 'react';
 import { ZoomIn, X, ArrowLeft, ArrowUp, BookOpen, PenLine, Volume2, Newspaper, Quote, Music } from 'lucide-react';
 import { HolePunchMargin } from './HolePunchMargin';
@@ -73,7 +74,7 @@ export const WilliamFenneyPost: React.FC<WilliamFenneyPostProps> = ({ onBack, is
                       Pastoral for Small Orchestra (1916)
                     </div>
                     <Volume2 className="w-4 h-4 text-amber-900 shrink-0 transition-transform group-hover:scale-110" />
-                  </button>
+                  <AudioLoadingLabel player={pastoralPlayer}/></button>
                 </div>
               </div>
 

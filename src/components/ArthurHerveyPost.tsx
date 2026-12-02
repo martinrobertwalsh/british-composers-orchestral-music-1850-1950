@@ -1,3 +1,4 @@
+import {AudioLoadingLabel} from './AudioLoadingLabel';
 import React, { useState } from 'react';
 import { ArchivalImageModal } from './ArchivalImageModal';
 import { Volume2, ArrowUp, ZoomIn, ArrowLeft, BookOpen, PenLine, X, Newspaper, Award, Music } from 'lucide-react';
@@ -78,7 +79,7 @@ export const ArthurHerveyPost: React.FC<ArthurHerveyPostProps> = ({ onBack, isFe
                       Summer (Tone Poem)
                     </div>
                     <Volume2 className="w-4 h-4 text-amber-900 shrink-0 transition-transform group-hover:scale-110" />
-                  </button>
+                  <AudioLoadingLabel player={summerPlayer}/></button>
                 </div>
               </div>
 

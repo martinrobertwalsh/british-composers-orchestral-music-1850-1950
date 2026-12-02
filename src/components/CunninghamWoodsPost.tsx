@@ -1,3 +1,4 @@
+import {AudioLoadingLabel} from './AudioLoadingLabel';
 import React, { useState } from 'react';
 import { ArchivalImageModal } from './ArchivalImageModal';
 import { ArrowUp, ZoomIn, X, ArrowLeft, Volume2, BookOpen, PenLine, Play, Quote, Music } from 'lucide-react';
@@ -106,7 +107,7 @@ export const CunninghamWoodsPost: React.FC<CunninghamWoodsPostProps> = ({
                       The Gressenhall Suite for strings (1915)
                     </div>
                     <Volume2 className="w-4 h-4 text-amber-900 shrink-0 transition-transform group-hover:scale-110" />
-                  </button>
+                  <AudioLoadingLabel player={gressenhallPlayer}/></button>
                 </div>
               </div>
 
