@@ -181,3 +181,8 @@ button[aria-label='Close menu']{font-size:2rem!important;line-height:1}
 /* Compact introductions now that portraits remain on the carousel only. */
 article:has(h1) section[id$="-bio"]>div:first-child{margin-top:0.75rem!important}
 article:has(h1) .flex-1.min-w-0.w-full.flex.flex-col{width:100%}
+
+/* Trial loading label on Macfarren's top audio link only. */
+@keyframes macfarren-audio-loading{0%,100%{opacity:1}50%{opacity:0.45}}
+.macfarren-loading-label{animation:macfarren-audio-loading 1.2s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.macfarren-loading-label{animation:none}}
