@@ -244,3 +244,5 @@ article:has(h1){padding-top:.25rem!important}
 article .full-recording-player,article .sample-recording-player{margin-top:0!important}
 
 button.player-composer-return[aria-label='Back to previous page']{font-weight:700!important}
+
+button.player-composer-return[aria-label='Back to previous page']{font-size:18px!important}
