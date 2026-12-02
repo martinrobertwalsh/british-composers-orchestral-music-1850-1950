@@ -1,0 +1,92 @@
+[
+  {
+    "id": "percy-pitt",
+    "name": "Percy Pitt",
+    "dates": "1869–1932",
+    "work": "Coronation March (1896)",
+    "image": "/british-composers-orchestral-music-1850-1950/assets/aistudio/percy_pitt_sharp.webp?v=4",
+    "collection": "archive",
+    "url": "https://martinrobertwalsh.github.io/british-composers-orchestral-music-1850-1950/share/archive/percy-pitt/"
+  },
+  {
+    "id": "macfarren",
+    "name": "Walter Macfarren",
+    "dates": "1826–1905",
+    "work": "Symphony in B flat (1879)",
+    "image": "/british-composers-orchestral-music-1850-1950/assets/aistudio/photo_200faca6.webp?v=4",
+    "collection": "archive",
+    "url": "https://martinrobertwalsh.github.io/british-composers-orchestral-music-1850-1950/share/archive/macfarren/"
+  },
+  {
+    "id": "matthay",
+    "name": "Tobias Matthay",
+    "dates": "1858–1945",
+    "work": "In May — Tone Poem (1883)",
+    "image": "/british-composers-orchestral-music-1850-1950/assets/aistudio/tobias_matthay_portrait.webp?v=4",
+    "collection": "archive",
+    "url": "https://martinrobertwalsh.github.io/british-composers-orchestral-music-1850-1950/share/archive/matthay/"
+  },
+  {
+    "id": "cunningham-woods",
+    "name": "Francis Cunningham Woods",
+    "dates": "1862–1929",
+    "work": "The Gressenhall Suite for strings (1915)",
+    "image": "/british-composers-orchestral-music-1850-1950/assets/aistudio/cunningham_woods_portrait.webp?v=4",
+    "collection": "archive",
+    "url": "https://martinrobertwalsh.github.io/british-composers-orchestral-music-1850-1950/share/archive/cunningham-woods/"
+  },
+  {
+    "id": "fenney",
+    "name": "William Fenney",
+    "dates": "1891–1957",
+    "work": "Pastoral for Small Orchestra (1916)",
+    "image": "/british-composers-orchestral-music-1850-1950/assets/aistudio/william_fenney_portrait.webp?v=4",
+    "collection": "archive",
+    "url": "https://martinrobertwalsh.github.io/british-composers-orchestral-music-1850-1950/share/archive/fenney/"
+  },
+  {
+    "id": "speer",
+    "name": "William Henry Speer",
+    "dates": "1863–1937",
+    "work": "Rhapsody in E♭ (1898) · Nocturne for strings (1907)",
+    "image": "/british-composers-orchestral-music-1850-1950/assets/aistudio/speer_portrait_restored.webp?v=4",
+    "collection": "archive",
+    "url": "https://martinrobertwalsh.github.io/british-composers-orchestral-music-1850-1950/share/archive/speer/"
+  },
+  {
+    "id": "hervey",
+    "name": "Arthur Hervey",
+    "dates": "1855–1922",
+    "work": "Summer (1907)",
+    "image": "/british-composers-orchestral-music-1850-1950/assets/aistudio/arthur_hervey_portrait.webp?v=4",
+    "collection": "to-follow",
+    "url": "https://martinrobertwalsh.github.io/british-composers-orchestral-music-1850-1950/share/to-follow/hervey/"
+  },
+  {
+    "id": "oneill",
+    "name": "Norman O’Neill",
+    "dates": "1875–1934",
+    "work": "In Autumn — Tone Poem (1901)",
+    "image": "/british-composers-orchestral-music-1850-1950/assets/aistudio/norman_oneill_portrait.webp?v=4",
+    "collection": "to-follow",
+    "url": "https://martinrobertwalsh.github.io/british-composers-orchestral-music-1850-1950/share/to-follow/oneill/"
+  },
+  {
+    "id": "godfrey",
+    "name": "Percy Godfrey",
+    "dates": "1859–1945",
+    "work": "Coronation Prize-March (1902)",
+    "image": "/british-composers-orchestral-music-1850-1950/assets/aistudio/percy_godfrey_portrait.webp?v=2",
+    "collection": "to-follow",
+    "url": "https://martinrobertwalsh.github.io/british-composers-orchestral-music-1850-1950/share/to-follow/godfrey/"
+  },
+  {
+    "id": "morris",
+    "name": "R. O. Morris",
+    "dates": "1886–1948",
+    "work": "Sinfonia in C major — 2nd movement (1928)",
+    "image": "/british-composers-orchestral-music-1850-1950/assets/aistudio/ro_morris_portrait.webp?v=2",
+    "collection": "to-follow",
+    "url": "https://martinrobertwalsh.github.io/british-composers-orchestral-music-1850-1950/share/to-follow/morris/"
+  }
+]

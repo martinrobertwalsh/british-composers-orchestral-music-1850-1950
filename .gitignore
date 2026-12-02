@@ -6,3 +6,6 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Share previews are generated before each production build.
+public/share/
