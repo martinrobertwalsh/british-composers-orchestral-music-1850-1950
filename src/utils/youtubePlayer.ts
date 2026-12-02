@@ -71,8 +71,10 @@ export interface YouTubeWorkPlayerController {
 
 export function useYouTubeWorkPlayer(
   videoId: string,
-  onPlayStart?: () => void
+  onPlayStart?: () => void,
+  options: { openingFadeMs?: number } = {}
 ): YouTubeWorkPlayerController {
+  const openingFadeMs = options.openingFadeMs ?? 0;
   const widgetIdRef = useRef<number>(0);
   if (widgetIdRef.current === 0) {
     widgetIdRef.current = nextWidgetInstanceId++;
@@ -193,6 +195,7 @@ export function useYouTubeWorkPlayer(
       const targetVol = targetVolumeRef.current;
       isFadingRef.current = true;
       postCommand('setVolume', [0]);
+      if (openingFadeMs > 0) postCommand('unMute');
 
       const initiatedAt = performance.now();
       let fadeStartedAt: number | null = null;
@@ -230,12 +233,12 @@ export function useYouTubeWorkPlayer(
         }
       }, 35);
     },
-    [cancelFade, postCommand]
+    [cancelFade, postCommand, openingFadeMs]
   );
 
   const scheduleAutoplayFallback = useCallback(
     (targetSeconds: number, withFade: boolean) => {
-      setIframeSrc(current=>current||buildYouTubeEmbedUrl(videoId,widgetIdRef.current,targetSeconds,undefined,false));
+      setIframeSrc(current=>current||buildYouTubeEmbedUrl(videoId,widgetIdRef.current,targetSeconds,undefined,false)+(openingFadeMs > 0 && withFade ? '&mute=1' : ''));
       clearPlayFallbackTimer();
       playFallbackTimerRef.current = window.setTimeout(() => {
         if (!wantPlayingRef.current) return;
@@ -251,19 +254,19 @@ export function useYouTubeWorkPlayer(
               widgetIdRef.current,
               targetSeconds,
               createRefreshToken()
-            )
+            ) + (openingFadeMs > 0 && withFade ? '&mute=1' : '')
           );
         }
       }, 1800);
     },
-    [videoId, clearPlayFallbackTimer]
+    [videoId, clearPlayFallbackTimer, openingFadeMs]
   );
 
   const executeReadyAction = useCallback(
     (action: PendingPlayerAction) => {
-      if (action.type === 'seekWithFade') {
-        const clamped = Math.max(0, action.seconds);
-        awaitingPostSeekPlayRef.current = true;
+      if (action.type === 'seekWithFade' || (openingFadeMs > 0 && (action.type === 'playFromStart' || (action.type === 'play' && action.seconds < 0.1)))) {
+        const clamped = action.type === 'playFromStart' ? 0 : Math.max(0, action.seconds);
+        awaitingPostSeekPlayRef.current = action.type === 'seekWithFade';
         pendingSeekTargetRef.current = clamped;
         postCommand('setVolume', [0]);
         if (hasStartedPlaybackRef.current) {
@@ -272,7 +275,7 @@ export function useYouTubeWorkPlayer(
         } else {
           postCommand('loadVideoById', [videoId, clamped]);
         }
-        startFadeIn();
+        startFadeIn(clamped < 0.1 && openingFadeMs > 0 ? openingFadeMs : 2200);
         scheduleAutoplayFallback(clamped, true);
       } else if (action.type === 'playFromStart') {
         cancelFade(true);
@@ -315,7 +318,7 @@ export function useYouTubeWorkPlayer(
         }
       }
     },
-    [videoId, cancelFade, postCommand, startFadeIn, scheduleAutoplayFallback]
+    [videoId, openingFadeMs, cancelFade, postCommand, startFadeIn, scheduleAutoplayFallback]
   );
 
   const resetToOriginal = useCallback(() => {
@@ -429,7 +432,7 @@ export function useYouTubeWorkPlayer(
           if (pendingFallbackFadeRef.current) {
             pendingFallbackFadeRef.current = false;
             awaitingPostSeekPlayRef.current = false;
-            startFadeIn();
+            startFadeIn((pendingSeekTargetRef.current ?? 0) < 0.1 && openingFadeMs > 0 ? openingFadeMs : 2200);
           }
 
           if (pendingActionRef.current) {
@@ -515,7 +518,7 @@ export function useYouTubeWorkPlayer(
           }
         }
 
-        if (typeof infoObj.muted === 'boolean') {
+        if (typeof infoObj.muted === 'boolean' && !(openingFadeMs > 0 && isFadingRef.current)) {
           isMutedRef.current = infoObj.muted;
           setIsMuted(infoObj.muted);
         }
@@ -632,9 +635,9 @@ export function useYouTubeWorkPlayer(
       executeReadyAction(action);
     } else {
       pendingActionRef.current = action;
-      scheduleAutoplayFallback(resumeAt, false);
+      scheduleAutoplayFallback(resumeAt, openingFadeMs > 0 && resumeAt < 0.1);
     }
-  }, [executeReadyAction, scheduleAutoplayFallback]);
+  }, [executeReadyAction, scheduleAutoplayFallback, openingFadeMs]);
 
   const togglePlay = useCallback(() => {
     if (wantPlayingRef.current || isPlaying) {
@@ -716,9 +719,9 @@ export function useYouTubeWorkPlayer(
       executeReadyAction(action);
     } else {
       pendingActionRef.current = action;
-      scheduleAutoplayFallback(0, false);
+      scheduleAutoplayFallback(0, openingFadeMs > 0);
     }
-  }, [executeReadyAction, scheduleAutoplayFallback]);
+  }, [executeReadyAction, scheduleAutoplayFallback, openingFadeMs]);
 
   const setUserVolume = useCallback(
     (volumePercent: number) => {
