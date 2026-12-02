@@ -16,6 +16,15 @@ export const FeaturedPost: React.FC = () => {
   const [activeJumpLabel, setActiveJumpLabel] = useState<string | null>(null);
   const jumpTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const symphonyPlayer = useYouTubeWorkPlayer(MACFARREN_YT_VIDEO_ID);
+  const [topAudioLoading,setTopAudioLoading]=useState(false);
+  const topAudioStartTime=useRef(0);
+  useEffect(()=>{
+    if(!topAudioLoading)return;
+    const advancing=symphonyPlayer.isPlaying&&!symphonyPlayer.isBuffering&&symphonyPlayer.currentTime>topAudioStartTime.current+0.25;
+    const cancelled=!symphonyPlayer.isPlaying&&!symphonyPlayer.isBuffering;
+    if(advancing||cancelled)setTopAudioLoading(false);
+  },[topAudioLoading,symphonyPlayer.isPlaying,symphonyPlayer.isBuffering,symphonyPlayer.currentTime]);
+  const topAudioBusy=topAudioLoading||symphonyPlayer.isBuffering;
 
   useEffect(() => {
     return () => {
@@ -96,15 +105,15 @@ export const FeaturedPost: React.FC = () => {
 
                   <button
                     type="button"
-                    onClick={() => { symphonyPlayer.play(); }}
-                    aria-busy={symphonyPlayer.isBuffering}
+                    onClick={() => { topAudioStartTime.current=symphonyPlayer.currentTime;setTopAudioLoading(true);symphonyPlayer.play(); }}
+                    aria-busy={topAudioBusy}
                     id="macfarren-audio-start"
                     className="relative overflow-hidden w-full flex items-center justify-between gap-2 px-3 py-2 bg-[#FAF8F5] hover:bg-amber-50/70 border border-stone-300 hover:border-amber-800/60 rounded-md text-left transition-colors cursor-pointer group"
                   >
                     <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">
                       Symphony in B flat (1879)
                     </div>
-                    {symphonyPlayer.isBuffering ? <span className="macfarren-loading-label shrink-0 text-xs font-normal text-amber-900" role="status">Loading…</span> : <Volume2 className="w-4 h-4 text-amber-900 shrink-0 transition-transform group-hover:scale-110" />}
+                    {topAudioBusy ? <span className="macfarren-loading-label shrink-0 text-xs font-normal text-amber-900" role="status">Loading…</span> : <Volume2 className="w-4 h-4 text-amber-900 shrink-0 transition-transform group-hover:scale-110" />}
                   </button>
                 </div>
               </div>
