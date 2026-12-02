@@ -104,6 +104,39 @@ export const MaryAndersonLucasPost: React.FC<MaryAndersonLucasPostProps> = ({
                     </div>
                     
                   <AudioLoadingLabel player={circusPlayer} speaker/></button>
+<div data-top-movement-controls="" className="top-movement-controls mt-4 flex flex-wrap items-center justify-center gap-2">
+              
+              {CIRCUS_MOVEMENTS.map((mov) =>
+                mov.time !== null && mov.timeStr ? (
+                  <button
+                    key={mov.num}
+                    type="button"
+                    onClick={() => handleJumpToMovement(mov)}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 border border-stone-300 rounded font-serif text-xs sm:text-sm font-semibold transition-all cursor-pointer shadow-2xs whitespace-nowrap ${
+                      activeMovement === mov.num
+                        ? 'bg-amber-100 ring-2 ring-amber-800 text-stone-900 shadow-xs'
+                        : 'bg-white hover:bg-amber-50 text-stone-800 hover:border-amber-400'
+                    }`}
+                    title={`Jump to ${mov.label} (${mov.timeStr})`}
+                  >
+                    <Play className="w-3 h-3 text-amber-900 shrink-0" />
+                    <span>{mov.label}</span>
+                    <span className="font-mono text-[11px] text-amber-900">
+                      ({mov.timeStr})
+                    </span>
+                  </button>
+                ) : (
+                  <span
+                    key={mov.num}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-stone-200 rounded bg-stone-50 font-serif text-xs sm:text-sm font-semibold text-stone-600 whitespace-nowrap"
+                    title={`${mov.label} — timestamp to follow`}
+                  >
+                    <span>{mov.label}</span>
+                  </span>
+                )
+              )}
+            </div>
+
                 </div>
               </div>
 
