@@ -63,7 +63,9 @@ export const PercyPittPost: React.FC<PercyPittPostProps> = ({
               }
             />
 
-            <div className="mt-5 flex justify-center">
+            </div>
+<ReadOnPopup id="percypittpost">
+<div className="mt-5 flex justify-center">
               <button
                 type="button"
                 onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/snippet_c9d6eaeb.jpg`)}
@@ -72,8 +74,7 @@ export const PercyPittPost: React.FC<PercyPittPostProps> = ({
                 <Music className="w-4 h-4 text-amber-900 shrink-0" />
                 <span>SCORE SNIPPET</span>
               </button>
-            </div></div>
-<ReadOnPopup id="percypittpost">
+            </div>
 
         {/* Percy Pitt Photo on Left & Compact Audio Realisations + Opening Paragraph on Right */}
         <div className="mt-8 mb-4 flex flex-col sm:flex-row gap-6 sm:gap-8 items-center sm:items-start">

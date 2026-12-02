@@ -113,7 +113,9 @@ export const CunninghamWoodsPost: React.FC<CunninghamWoodsPostProps> = ({
               ))}
             </div>
 
-            <div className="mt-5 flex justify-center">
+            </div>
+<ReadOnPopup id="cunninghamwoodspost">
+<div className="mt-5 flex justify-center">
               <button
                 type="button"
                 onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/snippet_a12f8c09.jpg`)}
@@ -122,8 +124,7 @@ export const CunninghamWoodsPost: React.FC<CunninghamWoodsPostProps> = ({
                 <Music className="w-4 h-4 text-amber-900 shrink-0" />
                 <span>SCORE SNIPPET</span>
               </button>
-            </div></div>
-<ReadOnPopup id="cunninghamwoodspost">
+            </div>
 
         {/* Section 1: Biography */}
         <section id="woods-bio">

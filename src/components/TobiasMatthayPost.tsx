@@ -48,7 +48,9 @@ export const TobiasMatthayPost: React.FC = () => {
               }
             />
 
-            <div className="mt-5 flex justify-center">
+            </div>
+<ReadOnPopup id="tobiasmatthaypost">
+<div className="mt-5 flex justify-center">
               <button
                 type="button"
                 onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/image_39994c25.png`)}
@@ -57,8 +59,7 @@ export const TobiasMatthayPost: React.FC = () => {
                 <Music className="w-4 h-4 text-amber-900 shrink-0" />
                 <span>SCORE SNIPPET</span>
               </button>
-            </div></div>
-<ReadOnPopup id="tobiasmatthaypost">
+            </div>
 
         {/* Section 1: Biography */}
         <section id="matthay-bio">

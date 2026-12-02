@@ -83,7 +83,9 @@ export const WilliamSpeerPost: React.FC<WilliamSpeerPostProps> = ({ onBack, isFe
               }
             />
 
-            <div className="mt-5 flex justify-center">
+            </div>
+<ReadOnPopup id="williamspeerpost">
+<div className="mt-5 flex justify-center">
               <button
                 type="button"
                 onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/snippet_acdcb2b8.jpg`)}
@@ -92,8 +94,7 @@ export const WilliamSpeerPost: React.FC<WilliamSpeerPostProps> = ({ onBack, isFe
                 <Music className="w-4 h-4 text-amber-900 shrink-0" />
                 <span>SCORE SNIPPET</span>
               </button>
-            </div></div>
-<ReadOnPopup id="williamspeerpost">
+            </div>
 
         {/* William Speer Photo on Left & Compact Audio Realisations + Opening Paragraph on Right */}
         <div className="mt-8 mb-4 flex flex-col sm:flex-row gap-6 sm:gap-8 items-center sm:items-start">

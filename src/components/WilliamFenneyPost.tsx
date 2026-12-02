@@ -56,7 +56,9 @@ export const WilliamFenneyPost: React.FC<WilliamFenneyPostProps> = ({ onBack, is
               }
             />
 
-            <div className="mt-5 flex justify-center">
+            </div>
+<ReadOnPopup id="williamfenneypost">
+<div className="mt-5 flex justify-center">
               <button
                 type="button"
                 onClick={() =>
@@ -70,8 +72,7 @@ export const WilliamFenneyPost: React.FC<WilliamFenneyPostProps> = ({ onBack, is
                 <Music className="w-4 h-4 text-amber-900 shrink-0" />
                 <span>SCORE SNIPPET</span>
               </button>
-            </div></div>
-<ReadOnPopup id="williamfenneypost">
+            </div>
 
         {/* Section 1: Biography */}
         <section id="fenney-bio">
