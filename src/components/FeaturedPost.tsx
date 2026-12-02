@@ -15,7 +15,7 @@ export const FeaturedPost: React.FC = () => {
   const [showReviewsPopup, setShowReviewsPopup] = useState<boolean>(false);
   const [activeJumpLabel, setActiveJumpLabel] = useState<string | null>(null);
   const jumpTimeoutRef = useRef<NodeJS.Timeout | null>(null);
-  const symphonyPlayer = useYouTubeWorkPlayer(MACFARREN_YT_VIDEO_ID, undefined, { openingFadeMs: 1500 });
+  const symphonyPlayer = useYouTubeWorkPlayer(MACFARREN_YT_VIDEO_ID);
 
   useEffect(() => {
     return () => {
