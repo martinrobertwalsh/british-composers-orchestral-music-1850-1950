@@ -216,3 +216,5 @@ html.archival-popup-open nav:has(> .country-action-bar){visibility:hidden;pointe
 
 button.player-upward-back[aria-label='Back to previous page']{width:100px;height:60px!important;margin-bottom:.5rem!important;padding:0}
 
+
+button.player-list-back[aria-label='Back to previous page']{display:inline-flex;flex-direction:row!important;align-items:center;gap:.75rem;width:auto;height:48px!important;margin-bottom:.5rem!important;padding:0}
