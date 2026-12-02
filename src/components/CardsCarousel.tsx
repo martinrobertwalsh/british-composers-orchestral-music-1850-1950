@@ -14,6 +14,10 @@ const cardRecordings:Record<string,Array<{videoId:string;work:string}>>={
  fenney:[{videoId:'rEgbrM6bUms',work:'Pastoral for Small Orchestra (1916)'}],
  speer:[{videoId:'YaoSnd5XOdY',work:'Rhapsody in E flat (1898)'},{videoId:'oLGJG2fb7fw',work:'Nocturne for strings (1907)'}],
 };
+function MacfarrenPhotoPlayer(){
+ const player=useYouTubeWorkPlayer('bMRjgkb7tpM');
+ return <div onClick={event=>event.stopPropagation()} onMouseDown={event=>event.stopPropagation()} onTouchStart={event=>event.stopPropagation()}><FramedYouTubePlayer player={player} iframeId="macfarren-photo-card-player" title="Walter Macfarren — Symphony in B flat major" caption={null} className="w-full mt-0" showNavigation={false} cover={<div className="relative w-full h-full bg-[#211c16] overflow-hidden"><img src={import.meta.env.BASE_URL+'assets/aistudio/photo_200faca6.webp?v=4'} alt="Walter Macfarren" className="absolute inset-0 w-full h-full object-contain"/><div className="absolute inset-0 flex flex-col items-center justify-center px-4 text-center text-[#e5c16b] font-serif" style={{opacity:player.isPlaying?1:0,transition:'opacity 2s ease',background:'rgba(0,0,0,.35)',textShadow:'0 2px 4px #000'}}><div className="text-2xl leading-tight">Symphony in B flat major</div><div className="mt-2 text-lg">1879</div></div></div>}/></div>;
+}
 function CardRecordingPlayer({cardId,name,videoId,work}:{cardId:string;name:string;videoId:string;work:string}){
  const player=useYouTubeWorkPlayer(videoId);
  return <FramedYouTubePlayer player={player} iframeId={cardId+'-card-'+videoId} title={name+' — '+work} caption={name+' — '+work} className="w-full mt-0" showNavigation={false}/>;
@@ -299,7 +303,7 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
                     : 'cursor-default'
                 }`}
               >
-                {/* Portrait Container - cleanly proportioned photo, left-justified */}
+                {article.id==='macfarren'?<MacfarrenPhotoPlayer/>:<>{/* Original portrait */}                {/* Portrait Container - cleanly proportioned photo, left-justified */}
                 <div className="p-5 bg-stone-100/70 border-b border-stone-200/80 flex items-center justify-start">
                   {/* Photo */}
                   <div
@@ -336,6 +340,7 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
                   </div>
                 </div>
 
+</>}
                 {/* Content body */}
                 <div className="p-5 flex-1 flex flex-col justify-between">
                   <div>
@@ -358,7 +363,7 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
                   {/* Actions / Status footer */}
 
                 </div>
-                {!isToFollow&&cardRecordings[article.id]&&<div className="mx-3 mb-4" onClick={event=>event.stopPropagation()} onMouseDown={event=>event.stopPropagation()} onTouchStart={event=>event.stopPropagation()}>
+                {article.id!=='macfarren'&&!isToFollow&&cardRecordings[article.id]&&<div className="mx-3 mb-4" onClick={event=>event.stopPropagation()} onMouseDown={event=>event.stopPropagation()} onTouchStart={event=>event.stopPropagation()}>
                   <CardRecordings article={article}/>
                 </div>}
               </article>

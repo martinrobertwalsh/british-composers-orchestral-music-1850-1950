@@ -22,6 +22,7 @@ interface FramedYouTubePlayerProps {
   className?: string;
   aspectClassName?: string;
   showNavigation?: boolean;
+  cover?: React.ReactNode;
 }
 
 // Exact bounding boxes around the composer portrait inside each 16:9 YouTube thumbnail
@@ -57,6 +58,7 @@ export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
   className = 'max-w-md mx-auto mt-4',
   aspectClassName = 'aspect-video',
   showNavigation = true,
+  cover,
 }) => {
   const isSample = aspectClassName.includes('square');
   useEffect(()=>{const iframe=player.iframeRef.current;const article=iframe?.closest('article');if(!iframe||!article)return;const headings=Array.from(article.querySelectorAll('h2')).filter(h=>Boolean(h.compareDocumentPosition(iframe)&Node.DOCUMENT_POSITION_FOLLOWING));const heading=headings.at(-1);heading?.classList.add('player-work-heading');return()=>heading?.classList.remove('player-work-heading');},[player.iframeRef,title]);
@@ -108,7 +110,7 @@ export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
           )}
 
           {/* Clean Archival Thumbnail Cover whenever unstarted or paused — completely hides YouTube's "More videos" overlay */}
-          {!player.isCoverVisible && <div className="absolute inset-0 z-20 pointer-events-none"><FullRecordingCover playing={player.isPlaying} caption={caption} title={title} sample={aspectClassName.includes('square')}/></div>}
+          {!player.isCoverVisible && <div className="absolute inset-0 z-20 pointer-events-none">{cover ?? <FullRecordingCover playing={player.isPlaying} caption={caption} title={title} sample={aspectClassName.includes('square')}/>}</div>}
           {player.isCoverVisible && (
             <button
               type="button"
@@ -117,7 +119,7 @@ export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
               title={player.currentTime > 1 ? `Resume ${title}` : `Play ${title}`}
               aria-label={player.currentTime > 1 ? `Resume ${title}` : `Play ${title}`}
             >
-              <FullRecordingCover playing={player.isPlaying} caption={caption} title={title} sample={aspectClassName.includes('square')}/>
+              {cover ?? <FullRecordingCover playing={player.isPlaying} caption={caption} title={title} sample={aspectClassName.includes('square')}/>}
               <div className={'hidden'}>
                 <span className="w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-[#2A2621]/90 group-hover:bg-[#765B37] border-2 border-[#FAF8F5]/90 text-[#FAF8F5] shadow-lg flex items-center justify-center transition-all duration-200 group-hover:scale-105">
                   {player.isBuffering ? (
