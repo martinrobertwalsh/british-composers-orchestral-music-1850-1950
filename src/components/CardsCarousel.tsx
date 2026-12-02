@@ -1,8 +1,15 @@
+import {FramedYouTubePlayer} from './FramedYouTubePlayer';
+import {useYouTubeWorkPlayer} from '../utils/youtubePlayer';
 import {useSharedComposer} from '../utils/shareNavigation';
 import {carouselPortrait} from '../utils/carouselPortrait';
 import { createPortal } from 'react-dom';
 import React, { useLayoutEffect, useRef, useState, useEffect, useCallback, useMemo } from 'react';
 import { ChevronLeft, ChevronRight, BookOpen, X } from 'lucide-react';
+
+function MacfarrenCardPlayer(){
+ const player=useYouTubeWorkPlayer('bMRjgkb7tpM');
+ return <FramedYouTubePlayer player={player} iframeId="macfarren-card-player" title="Walter Macfarren — Symphony in B flat major" caption="Walter Macfarren — Symphony in B flat major (1879)" className="w-full mt-0" showNavigation={false} titleCard={{portraitSrc:import.meta.env.BASE_URL+'assets/aistudio/photo_200faca6.webp?v=4',portraitAlt:'Walter Macfarren',composerName:'Walter Macfarren',dates:'1826–1905',workTitle:'Symphony in B flat major'}}/>;
+}
 
 const savedCarouselPositions = new Map<string, number>();
 
@@ -338,8 +345,8 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
                   {/* Actions / Status footer */}
 
                 </div>
-                {article.id==='macfarren'&&<div className="mx-3 mb-4 rounded border border-[#b08a36] p-1 bg-white" onClick={event=>event.stopPropagation()} onMouseDown={event=>event.stopPropagation()} onTouchStart={event=>event.stopPropagation()}>
-                  <iframe title="Walter Macfarren — Symphony in B flat major" src="https://www.youtube.com/embed/bMRjgkb7tpM?controls=1&playsinline=1&rel=0" loading="lazy" className="block w-full h-[200px] border-0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen/>
+                {article.id==='macfarren'&&<div className="mx-3 mb-4" onClick={event=>event.stopPropagation()} onMouseDown={event=>event.stopPropagation()} onTouchStart={event=>event.stopPropagation()}>
+                  <MacfarrenCardPlayer/>
                 </div>}
               </article>
             );
