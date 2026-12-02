@@ -6,17 +6,18 @@ import { HolePunchMargin } from './HolePunchMargin';
 import { ListenToItAllLink } from './ListenToItAllLink';
 import { FramedYouTubePlayer, scrollToYouTubePlayer } from './FramedYouTubePlayer';
 import { ArchivalImageModal } from './ArchivalImageModal';
-import { useYouTubeWorkPlayer } from '../utils/youtubePlayer';
+import { useYouTubeWorkPlayer, type YouTubeWorkPlayerController } from '../utils/youtubePlayer';
 
 const MACFARREN_YT_VIDEO_ID = 'bMRjgkb7tpM';
 
-export const FeaturedPost: React.FC<{hideScoreSnippet?:boolean}> = ({hideScoreSnippet=false}) => {
+export const FeaturedPost: React.FC<{hideScoreSnippet?:boolean;hidePlayer?:boolean;sharedPlayer?:YouTubeWorkPlayerController}> = ({hideScoreSnippet=false,hidePlayer=false,sharedPlayer}) => {
   const [activeImageModal, setActiveImageModal] = useState<string | null>(null);
   const [showDatesPopup, setShowDatesPopup] = useState<boolean>(false);
   const [showReviewsPopup, setShowReviewsPopup] = useState<boolean>(false);
   const [activeJumpLabel, setActiveJumpLabel] = useState<string | null>(null);
   const jumpTimeoutRef = useRef<NodeJS.Timeout | null>(null);
-  const symphonyPlayer = useYouTubeWorkPlayer(MACFARREN_YT_VIDEO_ID);
+  const localPlayer = useYouTubeWorkPlayer(MACFARREN_YT_VIDEO_ID);
+  const symphonyPlayer = sharedPlayer ?? localPlayer;
 useEffect(() => {
     return () => {
       if (jumpTimeoutRef.current) {
@@ -177,7 +178,7 @@ useEffect(() => {
 
             <div className="max-w-2xl mx-auto mt-3">
               {/* Embedded YouTube Recording */}
-              <FramedYouTubePlayer
+              {!hidePlayer&&              <FramedYouTubePlayer
                 player={symphonyPlayer}
                 iframeId="macfarren-symphony-youtube-player"
                 title="Walter Macfarren - Symphony in B flat major"
@@ -186,7 +187,7 @@ useEffect(() => {
                     Walter Macfarren — <em>Symphony in B&#9837;</em> (1879)
                   </>
                 }
-              />
+              />}
 
               {/* Quick Movement Jump Buttons Bar under Audio */}
               <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
