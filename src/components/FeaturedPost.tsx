@@ -20,7 +20,7 @@ export const FeaturedPost: React.FC = () => {
   const topAudioStartTime=useRef(0);
   useEffect(()=>{
     if(!topAudioLoading)return;
-    const advancing=symphonyPlayer.isPlaying&&!symphonyPlayer.isBuffering&&symphonyPlayer.currentTime>topAudioStartTime.current+0.25;
+    const advancing=symphonyPlayer.isPlaying&&!symphonyPlayer.isBuffering&&symphonyPlayer.currentTime>topAudioStartTime.current+2;
     const cancelled=!symphonyPlayer.isPlaying&&!symphonyPlayer.isBuffering;
     if(advancing||cancelled)setTopAudioLoading(false);
   },[topAudioLoading,symphonyPlayer.isPlaying,symphonyPlayer.isBuffering,symphonyPlayer.currentTime]);
