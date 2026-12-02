@@ -8,7 +8,7 @@ import { ChevronLeft, ChevronRight, BookOpen, X } from 'lucide-react';
 
 function MacfarrenCardPlayer(){
  const player=useYouTubeWorkPlayer('bMRjgkb7tpM');
- return <FramedYouTubePlayer player={player} iframeId="macfarren-card-player" title="Walter Macfarren — Symphony in B flat major" caption="Walter Macfarren — Symphony in B flat major (1879)" className="w-full mt-0" showNavigation={false} titleCard={{portraitSrc:import.meta.env.BASE_URL+'assets/aistudio/photo_200faca6.webp?v=4',portraitAlt:'Walter Macfarren',composerName:'Walter Macfarren',dates:'1826–1905',workTitle:'Symphony in B flat major'}}/>;
+ return <FramedYouTubePlayer player={player} iframeId="macfarren-card-player" title="Walter Macfarren — Symphony in B flat major" caption="Walter Macfarren — Symphony in B flat major (1879)" className="w-full mt-0" showNavigation={false}/>;
 }
 
 const savedCarouselPositions = new Map<string, number>();

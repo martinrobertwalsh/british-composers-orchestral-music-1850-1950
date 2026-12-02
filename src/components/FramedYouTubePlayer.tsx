@@ -21,6 +21,7 @@ interface FramedYouTubePlayerProps {
   caption: React.ReactNode;
   className?: string;
   aspectClassName?: string;
+  showNavigation?: boolean;
 }
 
 // Exact bounding boxes around the composer portrait inside each 16:9 YouTube thumbnail
@@ -55,6 +56,7 @@ export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
   caption,
   className = 'max-w-md mx-auto mt-4',
   aspectClassName = 'aspect-video',
+  showNavigation = true,
 }) => {
   const isSample = aspectClassName.includes('square');
   useEffect(()=>{const iframe=player.iframeRef.current;const article=iframe?.closest('article');if(!iframe||!article)return;const headings=Array.from(article.querySelectorAll('h2')).filter(h=>Boolean(h.compareDocumentPosition(iframe)&Node.DOCUMENT_POSITION_FOLLOWING));const heading=headings.at(-1);heading?.classList.add('player-work-heading');return()=>heading?.classList.remove('player-work-heading');},[player.iframeRef,title]);
