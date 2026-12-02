@@ -209,3 +209,7 @@ article [id$="-audio-selector"]{width:100%!important;max-width:28rem;min-width:0
 
 /* Compact equal-width navigation buttons, centred on wide screens. */
 .country-action-bar{width:100%;max-width:32rem!important}
+
+/* Keep the page navigation out of view while a popup is open. */
+html.archival-popup-open nav:has(> .country-action-bar){visibility:hidden;pointer-events:none}
+
