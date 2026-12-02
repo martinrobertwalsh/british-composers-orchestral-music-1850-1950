@@ -50,16 +50,7 @@ export const TobiasMatthayPost: React.FC = () => {
 
             </div>
 <ReadOnPopup id="tobiasmatthaypost">
-<div className="mt-5 flex justify-center">
-              <button
-                type="button"
-                onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/image_39994c25.png`)}
-                className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-amber-50/80 text-amber-900 hover:text-amber-950 border border-stone-300 hover:border-amber-800/60 rounded-md font-serif text-sm sm:text-base font-semibold shadow-2xs transition-colors cursor-pointer no-underline"
-              >
-                <Music className="w-4 h-4 text-amber-900 shrink-0" />
-                <span>SCORE SNIPPET</span>
-              </button>
-            </div>
+
 
         {/* Section 1: Biography */}
         <section id="matthay-bio">
@@ -127,6 +118,16 @@ export const TobiasMatthayPost: React.FC = () => {
             <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-stone-900 mb-6">
               In May - Symphonic Overture (1883)
             </h2>
+<div className="mt-2 mb-5 flex justify-center">
+              <button
+                type="button"
+                onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/image_39994c25.png`)}
+                className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-amber-50/80 text-amber-900 hover:text-amber-950 border border-stone-300 hover:border-amber-800/60 rounded-md font-serif text-sm sm:text-base font-semibold shadow-2xs transition-colors cursor-pointer no-underline"
+              >
+                <Music className="w-4 h-4 text-amber-900 shrink-0" />
+                <span>SCORE SNIPPET</span>
+              </button>
+            </div>
 
             <p className="font-serif text-stone-800 text-lg sm:text-xl leading-relaxed text-left mb-6">
               Among these early orchestral works, his symphonic overture <em>In May</em> (1883) was a significant achievement. Awarded second prize in a Philharmonic Society competition, the work had to wait nearly two decades for its public unveiling, when Dan Godfrey championed it at the Bournemouth Winter Gardens in November 1902 with the Bournemouth Symphony Orchestra.

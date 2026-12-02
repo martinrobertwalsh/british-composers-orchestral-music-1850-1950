@@ -129,16 +129,7 @@ useEffect(() => {
             </div>
         <button ref={readOnTrigger} type="button" onClick={()=>setReadOnOpen(true)} className="mt-5 inline-block font-serif text-3xl sm:text-4xl text-amber-900 underline underline-offset-8 hover:text-amber-950 cursor-pointer">Read on ....</button>
         {readOnOpen&&createPortal(<div className="fixed inset-0 z-40 bg-stone-950/75 flex items-center justify-center p-4" onClick={closeReadOn}><div ref={readOnPanel} role="dialog" aria-modal="true" aria-labelledby="macfarren-read-on-title" className="w-full max-w-4xl max-h-[85dvh] overflow-y-auto overscroll-contain bg-[#FAF8F5] rounded-lg border border-[#bda77e] shadow-2xl" onClick={event=>event.stopPropagation()}><div className="sticky top-0 z-10 flex justify-between items-center gap-4 p-4 bg-[#FAF8F5] border-b border-stone-200"><h2 id="macfarren-read-on-title" className="font-serif text-2xl text-amber-900">Read on ....</h2><button type="button" aria-label="Close Read on popup" onClick={closeReadOn} className="cursor-pointer"><X className="w-7 h-7"/></button></div><div className="p-4 sm:p-6">
-<div className="mt-5 flex justify-start">
-                <button
-                  type="button"
-                  onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/snippet_89ad4c83.jpg`)}
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-amber-50/80 text-amber-900 hover:text-amber-950 border border-stone-300 hover:border-amber-800/60 rounded-md font-serif text-sm sm:text-base font-semibold shadow-2xs transition-colors cursor-pointer no-underline"
-                >
-                  <Music className="w-4 h-4 text-amber-900 shrink-0" />
-                  <span>SCORE SNIPPET</span>
-                </button>
-              </div>        {/* Section 1: Biography */}
+        {/* Section 1: Biography */}
         <section id="macfarren-bio">
           {/* Walter Macfarren Photo on Left & Compact Audio Realisations + Opening Paragraph on Right */}
           <div className="mt-8 mb-4 flex flex-col sm:flex-row gap-6 sm:gap-8 items-center sm:items-start">
@@ -184,6 +175,16 @@ useEffect(() => {
             <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-stone-900 mb-5">
               Symphony in B flat (1879)
             </h2>
+<div className="mt-2 mb-5 flex justify-start">
+                <button
+                  type="button"
+                  onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/snippet_89ad4c83.jpg`)}
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-amber-50/80 text-amber-900 hover:text-amber-950 border border-stone-300 hover:border-amber-800/60 rounded-md font-serif text-sm sm:text-base font-semibold shadow-2xs transition-colors cursor-pointer no-underline"
+                >
+                  <Music className="w-4 h-4 text-amber-900 shrink-0" />
+                  <span>SCORE SNIPPET</span>
+                </button>
+              </div>
 
             <div className="font-serif text-stone-800 text-lg sm:text-xl leading-relaxed text-left space-y-5 mb-6">
               <p className="first-letter:text-5xl first-letter:font-bold first-letter:text-stone-900 first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:leading-none">

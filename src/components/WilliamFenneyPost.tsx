@@ -58,21 +58,7 @@ export const WilliamFenneyPost: React.FC<WilliamFenneyPostProps> = ({ onBack, is
 
             </div>
 <ReadOnPopup id="williamfenneypost">
-<div className="mt-5 flex justify-center">
-              <button
-                type="button"
-                onClick={() =>
-                  setActiveImageModal({
-                    src: `${import.meta.env.BASE_URL}assets/aistudio/snippet_42e65931.jpg`,
-                    title: 'Score Snippet — Pastoral for Small Orchestra (1916)',
-                  })
-                }
-                className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-amber-50/80 text-amber-900 hover:text-amber-950 border border-stone-300 hover:border-amber-800/60 rounded-md font-serif text-sm sm:text-base font-semibold shadow-2xs transition-colors cursor-pointer no-underline"
-              >
-                <Music className="w-4 h-4 text-amber-900 shrink-0" />
-                <span>SCORE SNIPPET</span>
-              </button>
-            </div>
+
 
         {/* Section 1: Biography */}
         <section id="fenney-bio">
@@ -131,6 +117,21 @@ export const WilliamFenneyPost: React.FC<WilliamFenneyPostProps> = ({ onBack, is
             <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-stone-900 mb-5">
               Pastoral for Small Orchestra (1916)
             </h2>
+<div className="mt-2 mb-5 flex justify-center">
+              <button
+                type="button"
+                onClick={() =>
+                  setActiveImageModal({
+                    src: `${import.meta.env.BASE_URL}assets/aistudio/snippet_42e65931.jpg`,
+                    title: 'Score Snippet — Pastoral for Small Orchestra (1916)',
+                  })
+                }
+                className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-amber-50/80 text-amber-900 hover:text-amber-950 border border-stone-300 hover:border-amber-800/60 rounded-md font-serif text-sm sm:text-base font-semibold shadow-2xs transition-colors cursor-pointer no-underline"
+              >
+                <Music className="w-4 h-4 text-amber-900 shrink-0" />
+                <span>SCORE SNIPPET</span>
+              </button>
+            </div>
 
             <p className="font-serif text-stone-800 text-lg sm:text-xl leading-relaxed text-left mb-6 first-letter:text-5xl first-letter:font-bold first-letter:text-stone-900 first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:leading-none">
               Fenney&rsquo;s <em>Pastoral</em> is described as for small orchestra. In fact all the surviving single movement works are labelled such except for &ldquo;Dawn&rdquo; which is for just orchestra. It was first performed as part of a Bournemouth Municipal Orchestra Concert given at the Bournemouth Winter Gardens on 10 January 1918. This was Fenney&rsquo;s first appearance at these concerts; it was also to be his last.
