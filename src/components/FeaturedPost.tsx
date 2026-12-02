@@ -127,7 +127,7 @@ useEffect(() => {
 
               
             </div>
-        <button ref={readOnTrigger} type="button" onClick={()=>setReadOnOpen(true)} className="mt-5 inline-block font-serif text-3xl sm:text-4xl text-amber-900 underline underline-offset-8 hover:text-amber-950 cursor-pointer">Read on ....</button>
+        <button ref={readOnTrigger} type="button" onClick={()=>setReadOnOpen(true)} className="mt-5 inline-block font-serif text-3xl sm:text-4xl text-black underline underline-offset-8 hover:text-black cursor-pointer">Read on ....</button>
         {readOnOpen&&createPortal(<div className="fixed inset-0 z-40 bg-stone-950/75 flex items-center justify-center p-4" onClick={closeReadOn}><div ref={readOnPanel} role="dialog" aria-modal="true" aria-labelledby="macfarren-read-on-title" className="w-full max-w-4xl max-h-[85dvh] overflow-y-auto overscroll-contain bg-[#FAF8F5] rounded-lg border border-[#bda77e] shadow-2xl" onClick={event=>event.stopPropagation()}><div className="sticky top-0 z-10 flex justify-between items-center gap-4 p-4 bg-[#FAF8F5] border-b border-stone-200"><h2 id="macfarren-read-on-title" className="font-serif text-2xl text-amber-900">Read on ....</h2><button type="button" aria-label="Close Read on popup" onClick={closeReadOn} className="cursor-pointer"><X className="w-7 h-7"/></button></div><div className="p-4 sm:p-6">
         {/* Section 1: Biography */}
         <section id="macfarren-bio">
