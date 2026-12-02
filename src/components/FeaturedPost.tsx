@@ -6,18 +6,17 @@ import { HolePunchMargin } from './HolePunchMargin';
 import { ListenToItAllLink } from './ListenToItAllLink';
 import { FramedYouTubePlayer, scrollToYouTubePlayer } from './FramedYouTubePlayer';
 import { ArchivalImageModal } from './ArchivalImageModal';
-import { useYouTubeWorkPlayer, type YouTubeWorkPlayerController } from '../utils/youtubePlayer';
+import { useYouTubeWorkPlayer } from '../utils/youtubePlayer';
 
 const MACFARREN_YT_VIDEO_ID = 'bMRjgkb7tpM';
 
-export const FeaturedPost: React.FC<{hideScoreSnippet?:boolean;hidePlayer?:boolean;sharedPlayer?:YouTubeWorkPlayerController}> = ({hideScoreSnippet=false,hidePlayer=false,sharedPlayer}) => {
+export const FeaturedPost: React.FC = () => {
   const [activeImageModal, setActiveImageModal] = useState<string | null>(null);
   const [showDatesPopup, setShowDatesPopup] = useState<boolean>(false);
   const [showReviewsPopup, setShowReviewsPopup] = useState<boolean>(false);
   const [activeJumpLabel, setActiveJumpLabel] = useState<string | null>(null);
   const jumpTimeoutRef = useRef<NodeJS.Timeout | null>(null);
-  const localPlayer = useYouTubeWorkPlayer(MACFARREN_YT_VIDEO_ID);
-  const symphonyPlayer = sharedPlayer ?? localPlayer;
+  const symphonyPlayer = useYouTubeWorkPlayer(MACFARREN_YT_VIDEO_ID);
 useEffect(() => {
     return () => {
       if (jumpTimeoutRef.current) {
@@ -121,7 +120,7 @@ useEffect(() => {
                     }`}
                     title={`Jump to ${jump.title} (${jump.timeStr})`}
                   >
-                    
+                    <Play className="w-3 h-3 text-amber-900" />
                     <span>{jump.label}</span>
                   </button>
                 ))}
@@ -178,7 +177,7 @@ useEffect(() => {
 
             <div className="max-w-2xl mx-auto mt-3">
               {/* Embedded YouTube Recording */}
-              {!hidePlayer&&              <FramedYouTubePlayer
+              <FramedYouTubePlayer
                 player={symphonyPlayer}
                 iframeId="macfarren-symphony-youtube-player"
                 title="Walter Macfarren - Symphony in B flat major"
@@ -187,7 +186,7 @@ useEffect(() => {
                     Walter Macfarren — <em>Symphony in B&#9837;</em> (1879)
                   </>
                 }
-              />}
+              />
 
               {/* Quick Movement Jump Buttons Bar under Audio */}
               <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
@@ -204,13 +203,13 @@ useEffect(() => {
                     }`}
                     title={`Jump to ${jump.title} (${jump.timeStr})`}
                   >
-                    
+                    <Play className="w-3 h-3 text-amber-900" />
                     <span>{jump.label}</span>
                   </button>
                 ))}
               </div>
 
-              {!hideScoreSnippet&&              <div className="mt-5 flex justify-start">
+              <div className="mt-5 flex justify-start">
                 <button
                   type="button"
                   onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/snippet_89ad4c83.jpg`)}
@@ -219,7 +218,7 @@ useEffect(() => {
                   <Music className="w-4 h-4 text-amber-900 shrink-0" />
                   <span>SCORE SNIPPET</span>
                 </button>
-              </div>}
+              </div>
             </div>
 
             <p className="font-serif text-stone-800 text-lg sm:text-xl leading-relaxed text-left mt-6">

@@ -1,4 +1,3 @@
-import {CardPopupContext} from '../utils/CardPopupContext';
 import {AudioLoadingLabel} from './AudioLoadingLabel';
 import {ComposerShareLink} from './ComposerShareLink';
 import {FullRecordingCover} from './FullRecordingCover';
@@ -22,8 +21,6 @@ interface FramedYouTubePlayerProps {
   caption: React.ReactNode;
   className?: string;
   aspectClassName?: string;
-  showNavigation?: boolean;
-  cover?: React.ReactNode;
 }
 
 // Exact bounding boxes around the composer portrait inside each 16:9 YouTube thumbnail
@@ -58,8 +55,6 @@ export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
   caption,
   className = 'max-w-md mx-auto mt-4',
   aspectClassName = 'aspect-video',
-  showNavigation = true,
-  cover,
 }) => {
   const isSample = aspectClassName.includes('square');
   useEffect(()=>{const iframe=player.iframeRef.current;const article=iframe?.closest('article');if(!iframe||!article)return;const headings=Array.from(article.querySelectorAll('h2')).filter(h=>Boolean(h.compareDocumentPosition(iframe)&Node.DOCUMENT_POSITION_FOLLOWING));const heading=headings.at(-1);heading?.classList.add('player-work-heading');return()=>heading?.classList.remove('player-work-heading');},[player.iframeRef,title]);
@@ -78,13 +73,10 @@ export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
 
   const portraitFrameClasses = THUMBNAIL_PORTRAIT_CLASSES[player.videoId];
 
-  const cardPopup=React.useContext(CardPopupContext);
-  if(cardPopup)return null;
-
   return (
     <div id={`${iframeId}-container`} className={`scroll-mt-24 ${className} ${isSample ? 'sample-recording-player' : 'full-recording-player'}`}>
-      {showNavigation&&<><button type="button" aria-label="Back to previous page" title="Back to previous page" onClick={() => { const home = Array.from(document.querySelectorAll<HTMLButtonElement>('nav button')).find(button => ['HOME', 'BACK TO LIST'].includes(button.textContent?.trim() || '')); home?.click(); }} className="mb-2 inline-flex h-11 w-[52px] items-center justify-start pl-1 text-[#ad8b43] hover:text-[#8c6c2d] rounded focus-visible:outline-2 focus-visible:outline-amber-800 cursor-pointer"><svg viewBox="0 0 24 24" width="35" height="28" preserveAspectRatio="none" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 20h-9a4 4 0 0 1-4-4V4m-5 5 5-5 5 5"/></svg></button>
-      <ComposerShareLink/></>}
+      <button type="button" aria-label="Back to previous page" title="Back to previous page" onClick={() => { const home = Array.from(document.querySelectorAll<HTMLButtonElement>('nav button')).find(button => ['HOME', 'BACK TO LIST'].includes(button.textContent?.trim() || '')); home?.click(); }} className="mb-2 inline-flex h-11 w-[52px] items-center justify-start pl-1 text-[#ad8b43] hover:text-[#8c6c2d] rounded focus-visible:outline-2 focus-visible:outline-amber-800 cursor-pointer"><svg viewBox="0 0 24 24" width="35" height="28" preserveAspectRatio="none" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 20h-9a4 4 0 0 1-4-4V4m-5 5 5-5 5 5"/></svg></button>
+      <ComposerShareLink/>
       <AudioLoadingLabel player={player}/>
       {player.playbackError&&<div role="alert" className="mb-2 text-sm text-amber-900">{player.playbackError} <button type="button" onClick={player.play} className="underline font-semibold cursor-pointer">Retry</button></div>}
       <div className="bg-white border-[5px] border-[#765B37] rounded-lg p-1 sm:p-1.5 shadow-[0_18px_40px_-4px_rgba(20,18,16,0.58),0_6px_16px_-2px_rgba(20,18,16,0.36)]">
@@ -114,7 +106,7 @@ export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
           )}
 
           {/* Clean Archival Thumbnail Cover whenever unstarted or paused — completely hides YouTube's "More videos" overlay */}
-          {!player.isCoverVisible && <div className="absolute inset-0 z-20 pointer-events-none">{cover ?? <FullRecordingCover playing={player.isPlaying} caption={caption} title={title} sample={aspectClassName.includes('square')}/>}</div>}
+          {!player.isCoverVisible && <div className="absolute inset-0 z-20 pointer-events-none"><FullRecordingCover caption={caption} title={title} sample={aspectClassName.includes('square')}/></div>}
           {player.isCoverVisible && (
             <button
               type="button"
@@ -123,7 +115,7 @@ export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
               title={player.currentTime > 1 ? `Resume ${title}` : `Play ${title}`}
               aria-label={player.currentTime > 1 ? `Resume ${title}` : `Play ${title}`}
             >
-              {cover ?? <FullRecordingCover playing={player.isPlaying} caption={caption} title={title} sample={aspectClassName.includes('square')}/>}
+              <FullRecordingCover caption={caption} title={title} sample={aspectClassName.includes('square')}/>
               <div className={'hidden'}>
                 <span className="w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-[#2A2621]/90 group-hover:bg-[#765B37] border-2 border-[#FAF8F5]/90 text-[#FAF8F5] shadow-lg flex items-center justify-center transition-all duration-200 group-hover:scale-105">
                   {player.isBuffering ? (

@@ -1,4 +1,3 @@
-import {CardPopupContext} from '../utils/CardPopupContext';
 import {AudioLoadingLabel} from './AudioLoadingLabel';
 import React, { useState } from 'react';
 import { ArchivalImageModal } from './ArchivalImageModal';
@@ -35,7 +34,6 @@ export const CunninghamWoodsPost: React.FC<CunninghamWoodsPostProps> = ({
   onBack,
   isFeatured = false,
 }) => {
- const cardPopup=React.useContext(CardPopupContext);
   const [activeImageModal, setActiveImageModal] = useState<string | null>(null);
   const [showVillageOrganistPopup, setShowVillageOrganistPopup] = useState<boolean>(false);
   const [showBackgroundPopup, setShowBackgroundPopup] = useState<boolean>(false);
@@ -124,7 +122,7 @@ export const CunninghamWoodsPost: React.FC<CunninghamWoodsPostProps> = ({
                   }`}
                   title={`Jump to ${mov.label} (${mov.timeStr})`}
                 >
-                  
+                  <Play className="w-3 h-3 text-amber-900 shrink-0" />
                   <span>{mov.label}</span>
                   <span className="font-mono text-[11px] text-amber-900">
                     ({mov.timeStr})
@@ -242,7 +240,7 @@ export const CunninghamWoodsPost: React.FC<CunninghamWoodsPostProps> = ({
                   }`}
                   title={`Jump to ${mov.label} (${mov.timeStr})`}
                 >
-                  
+                  <Play className="w-3 h-3 text-amber-900 shrink-0" />
                   <span>{mov.label}</span>
                   <span className="font-mono text-[11px] text-amber-900">
                     ({mov.timeStr})
@@ -252,14 +250,14 @@ export const CunninghamWoodsPost: React.FC<CunninghamWoodsPostProps> = ({
             </div>
 
             <div className="mt-5 flex justify-center">
-              {!cardPopup&&<button
+              <button
                 type="button"
                 onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/snippet_a12f8c09.jpg`)}
                 className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-amber-50/80 text-amber-900 hover:text-amber-950 border border-stone-300 hover:border-amber-800/60 rounded-md font-serif text-sm sm:text-base font-semibold shadow-2xs transition-colors cursor-pointer no-underline"
               >
                 <Music className="w-4 h-4 text-amber-900 shrink-0" />
                 <span>SCORE SNIPPET</span>
-              </button>}
+              </button>
             </div>
           </div>
 

@@ -1,4 +1,3 @@
-import {CardPopupContext} from '../utils/CardPopupContext';
 import {AudioLoadingLabel} from './AudioLoadingLabel';
 import React, { useState } from 'react';
 import { Volume2, ArrowUp, ZoomIn, X, BookOpen, PenLine, Newspaper, Music } from 'lucide-react';
@@ -12,7 +11,6 @@ import { useYouTubeWorkPlayer } from '../utils/youtubePlayer';
 const MATTHAY_YT_VIDEO_ID = '40F3rR1Oa3g';
 
 export const TobiasMatthayPost: React.FC = () => {
- const cardPopup=React.useContext(CardPopupContext);
   const [activeImageModal, setActiveImageModal] = useState<string | null>(null);
   const [showReviewsModal, setShowReviewsModal] = useState(false);
   const inMayPlayer = useYouTubeWorkPlayer(MATTHAY_YT_VIDEO_ID);
@@ -146,14 +144,14 @@ export const TobiasMatthayPost: React.FC = () => {
             />
 
             <div className="mt-5 flex justify-center">
-              {!cardPopup&&<button
+              <button
                 type="button"
                 onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/image_39994c25.png`)}
                 className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-amber-50/80 text-amber-900 hover:text-amber-950 border border-stone-300 hover:border-amber-800/60 rounded-md font-serif text-sm sm:text-base font-semibold shadow-2xs transition-colors cursor-pointer no-underline"
               >
                 <Music className="w-4 h-4 text-amber-900 shrink-0" />
                 <span>SCORE SNIPPET</span>
-              </button>}
+              </button>
             </div>
           </div>
 
