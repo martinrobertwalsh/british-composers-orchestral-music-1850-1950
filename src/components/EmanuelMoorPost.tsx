@@ -127,8 +127,8 @@ export const EmanuelMoorPost: React.FC<EmanuelMoorPostProps> = ({
                       <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">
                         Symphony No. 3 in D minor (1895–96)
                       </div>
-                      <Volume2 className="w-4 h-4 text-amber-900 shrink-0 transition-transform group-hover:scale-110" />
-                    <AudioLoadingLabel player={symphony3Player}/></button>
+                      
+                    <AudioLoadingLabel player={symphony3Player} speaker/></button>
 
                     <button
                       type="button"
@@ -138,8 +138,8 @@ export const EmanuelMoorPost: React.FC<EmanuelMoorPostProps> = ({
                       <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">
                         Symphony No. 5 in A minor (1901)
                       </div>
-                      <Volume2 className="w-4 h-4 text-amber-900 shrink-0 transition-transform group-hover:scale-110" />
-                    <AudioLoadingLabel player={symphony5Player}/></button>
+                      
+                    <AudioLoadingLabel player={symphony5Player} speaker/></button>
                   </div>
                 </div>
               </div>

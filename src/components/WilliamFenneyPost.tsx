@@ -73,8 +73,8 @@ export const WilliamFenneyPost: React.FC<WilliamFenneyPostProps> = ({ onBack, is
                     <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">
                       Pastoral for Small Orchestra (1916)
                     </div>
-                    <Volume2 className="w-4 h-4 text-amber-900 shrink-0 transition-transform group-hover:scale-110" />
-                  <AudioLoadingLabel player={pastoralPlayer}/></button>
+                    
+                  <AudioLoadingLabel player={pastoralPlayer} speaker/></button>
                 </div>
               </div>
 

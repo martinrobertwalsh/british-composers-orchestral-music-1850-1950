@@ -84,8 +84,8 @@ export const ErnestAustinPost: React.FC<ErnestAustinPostProps> = ({
                     <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">
                       Variations on &ldquo;The Vicar of Bray&rdquo;
                     </div>
-                    <Volume2 className="w-4 h-4 text-amber-900 shrink-0 transition-transform group-hover:scale-110" />
-                  <AudioLoadingLabel player={vicarPlayer}/></button>
+                    
+                  <AudioLoadingLabel player={vicarPlayer} speaker/></button>
                 </div>
               </div>
 

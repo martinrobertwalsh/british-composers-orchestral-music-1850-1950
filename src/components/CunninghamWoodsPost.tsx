@@ -106,8 +106,8 @@ export const CunninghamWoodsPost: React.FC<CunninghamWoodsPostProps> = ({
                     <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">
                       The Gressenhall Suite for strings (1915)
                     </div>
-                    <Volume2 className="w-4 h-4 text-amber-900 shrink-0 transition-transform group-hover:scale-110" />
-                  <AudioLoadingLabel player={gressenhallPlayer}/></button>
+                    
+                  <AudioLoadingLabel player={gressenhallPlayer} speaker/></button>
                 </div>
               </div>
 

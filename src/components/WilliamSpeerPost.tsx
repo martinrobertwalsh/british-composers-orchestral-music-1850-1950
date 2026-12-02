@@ -89,8 +89,8 @@ export const WilliamSpeerPost: React.FC<WilliamSpeerPostProps> = ({ onBack, isFe
                     <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">
                       Rhapsody in E&#9837;
                     </div>
-                    <Volume2 className="w-4 h-4 text-amber-900 shrink-0 transition-transform group-hover:scale-110" />
-                  <AudioLoadingLabel player={rhapsodyPlayer}/></button>
+                    
+                  <AudioLoadingLabel player={rhapsodyPlayer} speaker/></button>
 
                   <button
                     type="button"
@@ -100,8 +100,8 @@ export const WilliamSpeerPost: React.FC<WilliamSpeerPostProps> = ({ onBack, isFe
                     <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">
                       Nocturne for strings
                     </div>
-                    <Volume2 className="w-4 h-4 text-amber-900 shrink-0 transition-transform group-hover:scale-110" />
-                  <AudioLoadingLabel player={nocturnePlayer}/></button>
+                    
+                  <AudioLoadingLabel player={nocturnePlayer} speaker/></button>
                 </div>
               </div>
             </div>

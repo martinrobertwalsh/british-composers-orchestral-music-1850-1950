@@ -78,8 +78,8 @@ export const ArthurHerveyPost: React.FC<ArthurHerveyPostProps> = ({ onBack, isFe
                     <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">
                       Summer (Tone Poem)
                     </div>
-                    <Volume2 className="w-4 h-4 text-amber-900 shrink-0 transition-transform group-hover:scale-110" />
-                  <AudioLoadingLabel player={summerPlayer}/></button>
+                    
+                  <AudioLoadingLabel player={summerPlayer} speaker/></button>
                 </div>
               </div>
 

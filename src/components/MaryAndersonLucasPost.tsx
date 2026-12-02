@@ -102,8 +102,8 @@ export const MaryAndersonLucasPost: React.FC<MaryAndersonLucasPostProps> = ({
                     <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">
                       The Circus, suite for orchestra (1939)
                     </div>
-                    <Volume2 className="w-4 h-4 text-amber-900 shrink-0 transition-transform group-hover:scale-110" />
-                  <AudioLoadingLabel player={circusPlayer}/></button>
+                    
+                  <AudioLoadingLabel player={circusPlayer} speaker/></button>
                 </div>
               </div>
 

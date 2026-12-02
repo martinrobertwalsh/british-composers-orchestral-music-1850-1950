@@ -83,8 +83,8 @@ export const WilliamGeorgeCusinsPost: React.FC<WilliamGeorgeCusinsPostProps> = (
                     <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">
                       Les Travailleurs de la mer (1869)
                     </div>
-                    <Volume2 className="w-4 h-4 text-amber-900 shrink-0 transition-transform group-hover:scale-110" />
-                  <AudioLoadingLabel player={travailleursPlayer}/></button>
+                    
+                  <AudioLoadingLabel player={travailleursPlayer} speaker/></button>
                 </div>
               </div>
 

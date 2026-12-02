@@ -71,8 +71,8 @@ export const NormanONeillPost: React.FC<NormanONeillPostProps> = ({ onBack }) =>
                     <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">
                       In Autumn (Tone Poem)
                     </div>
-                    <Volume2 className="w-4 h-4 text-amber-900 shrink-0 transition-transform group-hover:scale-110" />
-                  <AudioLoadingLabel player={inAutumnPlayer}/></button>
+                    
+                  <AudioLoadingLabel player={inAutumnPlayer} speaker/></button>
                 </div>
               </div>
 

@@ -104,8 +104,8 @@ export const PercySherwoodPost: React.FC<PercySherwoodPostProps> = ({
                     <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">
                       Symphony No. 2 in G major (1905)
                     </div>
-                    <Volume2 className="w-4 h-4 text-amber-900 shrink-0 transition-transform group-hover:scale-110" />
-                  <AudioLoadingLabel player={sherwoodPlayer}/></button>
+                    
+                  <AudioLoadingLabel player={sherwoodPlayer} speaker/></button>
                 </div>
               </div>
 
