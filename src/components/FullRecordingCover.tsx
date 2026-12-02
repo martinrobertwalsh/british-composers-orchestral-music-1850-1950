@@ -1,7 +1,8 @@
+import catalog from '../data/shareCatalog.json';
 import React,{useEffect,useRef,useState} from 'react';
 const samplePortraits:Record<string,string>={"Arthur Hervey":"assets/aistudio/arthur_hervey_portrait.webp?v=4","Norman O’Neill":"assets/aistudio/norman_oneill_portrait.webp?v=4","Percy Godfrey":"assets/aistudio/percy_godfrey_portrait.webp?v=2","R. O. Morris":"assets/aistudio/ro_morris_portrait.webp?v=2","Percy Sherwood":"assets/aistudio/photo2_199f64f0.webp","Sam Hartley Braithwaite":"assets/aistudio/sam_hartley_braithwaite_portrait.webp","William George Cusins":"assets/aistudio/cusins_portrait_bw.webp?v=4","Ernest Austin":"assets/aistudio/ernest_austin_portrait.webp?v=5","Emanuel Moór":"assets/aistudio/emanuel_moor_portrait.webp?v=4","Mary Anderson Lucas":"assets/aistudio/photo_8de8d51a.webp","Arthur Hinton":"assets/aistudio/photo_fbef27ce.webp?v=4","William “Billy” Reed":"assets/aistudio/photo_4693fd63.webp"};
 interface CoverDetails{composerName?:string;dates?:string;portraitSrc?:string;workTitle?:string;workSubtitle?:string;workDate?:string;}
-export function FullRecordingCover({title,details,sample=false,caption}:{title:string;details?:CoverDetails;sample?:boolean;caption?:React.ReactNode}){
+export function FullRecordingCover({title,details,sample=false,caption,playing=false}:{title:string;details?:CoverDetails;sample?:boolean;caption?:React.ReactNode;playing?:boolean}){
  const root=useRef<HTMLDivElement>(null);
  const [discovered,setDiscovered]=useState<CoverDetails>({});
  useEffect(()=>{
@@ -39,10 +40,14 @@ export function FullRecordingCover({title,details,sample=false,caption}:{title:s
    paragraph.querySelectorAll('a').forEach(link=>{if(link.querySelector('.audio-work-reference')){const span=document.createElement('span');span.append(...Array.from(link.childNodes));link.replaceWith(span);}});
   });
  },[plainWork]);
- const portraitCover=!sample&&title.startsWith('Walter Macfarren');
- return <div ref={root} className="relative w-full h-full bg-white text-stone-900 flex flex-col items-center justify-center px-[8%] text-center overflow-hidden" style={{containerType:'inline-size',paddingBottom:sample?'8%':undefined,fontFamily:"'Cormorant Garamond', Georgia, serif",...(portraitCover?{backgroundColor:'#211c16',color:'#e5c16b'}:{})}}>
-  {portraitCover&&<><img src={import.meta.env.BASE_URL+'assets/aistudio/photo_200faca6.webp?v=4'} alt="" className="absolute inset-0 w-full h-full object-contain"/><div aria-hidden="true" className="absolute inset-0" style={{background:'linear-gradient(90deg,rgba(20,16,11,.25),rgba(20,16,11,.58) 50%,rgba(20,16,11,.25))'}}/></>}
-  <div className="relative w-full flex flex-col items-center justify-center" style={portraitCover?{textShadow:'0 2px 5px #000, 0 0 12px rgba(0,0,0,.8)'}:undefined}>
+ const composer=cover.composerName||title.split(/\s+[—–-]\s+/)[0];
+ const photo=cover.portraitSrc||catalog.find(entry=>entry.name===composer||title.startsWith(entry.name+' —'))?.image;
+ const [photoVisible,setPhotoVisible]=useState(false);
+ useEffect(()=>{if(!playing){setPhotoVisible(false);return;}const timer=window.setTimeout(()=>setPhotoVisible(true),30);return()=>window.clearTimeout(timer);},[playing,photo]);
+ const portraitCover=photoVisible&&Boolean(photo);
+ return <div ref={root} className="relative w-full h-full bg-white text-stone-900 flex flex-col items-center justify-center px-[8%] text-center overflow-hidden" style={{containerType:'inline-size',paddingBottom:sample?'8%':undefined,fontFamily:"'Cormorant Garamond', Georgia, serif",color:portraitCover?'#e5c16b':undefined,transition:'color 3s ease'}}>
+  {photo&&<div aria-hidden="true" className="absolute inset-0" style={{opacity:portraitCover?1:0,transition:'opacity 3s ease',background:'#211c16'}}><img src={photo} alt="" className="absolute inset-0 w-full h-full object-contain"/><div className="absolute inset-0 bg-black/50"/></div>}
+  <div className="relative w-full flex flex-col items-center justify-center" style={{textShadow:portraitCover?'0 2px 5px #000':undefined,transition:'text-shadow 3s ease'}}>
    <div style={{fontSize:plainWork.length>65?'7.25cqw':'10cqw',lineHeight:1.15}}>{plainWork}</div>
    {cover.workDate&&<div style={{fontSize:'5cqw',lineHeight:1.1,marginTop:'1cqw'}}>{cover.workDate}</div>}
    <div style={{fontSize:'6.75cqw',lineHeight:1.12,marginTop:'2cqw'}}>{cover.composerName}</div>
