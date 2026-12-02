@@ -82,31 +82,21 @@ useEffect(() => {
 
             <div className="flex-1 min-w-0 w-full flex flex-col gap-5">
               {/* Audio Realisations Work-Page Selector */}
-              <div
-                id="macfarren-audio-selector"
-                className="w-full sm:w-1/2 scroll-mt-24"
-              >
-                <div className="w-full bg-white border border-stone-300 rounded-lg px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-2xs text-left">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="font-serif text-base sm:text-lg font-bold tracking-wider text-amber-900 uppercase">
-                      Audio Realisation
-                    </span>
-                    <QuaversIcon ascending className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
-                  </div>
+              <div className="w-full text-left">
+              {/* Embedded YouTube Recording */}
+              <FramedYouTubePlayer
+                player={symphonyPlayer}
+                iframeId="macfarren-symphony-youtube-player"
+                title="Walter Macfarren - Symphony in B flat major"
+                caption={
+                  <>
+                    Walter Macfarren — <em>Symphony in B&#9837;</em> (1879)
+                  </>
+                }
+              />
 
-                  <button
-                    type="button"
-                    onClick={() => { symphonyPlayer.togglePlay(); }}
-                    aria-busy={symphonyPlayer.isLoading}
-                    id="macfarren-audio-start"
-                    className="audio-work-link relative overflow-hidden w-full flex items-center justify-between gap-2 px-3 py-2 bg-[#FAF8F5] hover:bg-amber-50/70 border border-stone-300 hover:border-amber-800/60 rounded-md text-left transition-colors cursor-pointer group"
-                  >
-                    <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">
-                      Symphony in B flat (1879)
-                    </div>
-                    
-<AudioLoadingLabel player={symphonyPlayer} speaker/></button>
-<div data-top-movement-controls="" className="top-movement-controls mt-4 flex flex-wrap items-center justify-center gap-2">
+              {/* Quick Movement Jump Buttons Bar under Audio */}
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
                 
                 {movementJumps.map((jump, idx) => (
                   <button
@@ -126,8 +116,17 @@ useEffect(() => {
                 ))}
               </div>
 
-                </div>
+              <div className="mt-5 flex justify-start">
+                <button
+                  type="button"
+                  onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/snippet_89ad4c83.jpg`)}
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-amber-50/80 text-amber-900 hover:text-amber-950 border border-stone-300 hover:border-amber-800/60 rounded-md font-serif text-sm sm:text-base font-semibold shadow-2xs transition-colors cursor-pointer no-underline"
+                >
+                  <Music className="w-4 h-4 text-amber-900 shrink-0" />
+                  <span>SCORE SNIPPET</span>
+                </button>
               </div>
+            </div>
 
               <p className="font-serif text-stone-800 text-lg sm:text-xl leading-relaxed text-left first-letter:text-5xl first-letter:font-bold first-letter:text-stone-900 first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:leading-none">
                 Born in London in 1826, Walter showed a gift for music early on; he was a choir-boy at Westminster Abbey, and sang at the coronation of Queen Victoria. When his voice broke, he had thoughts of becoming an artist, and took some lessons in painting, and then served as salesman in a piano shop in Brighton.
@@ -175,51 +174,7 @@ useEffect(() => {
               </p>
             </div>
 
-            <div className="max-w-2xl mx-auto mt-3">
-              {/* Embedded YouTube Recording */}
-              <FramedYouTubePlayer
-                player={symphonyPlayer}
-                iframeId="macfarren-symphony-youtube-player"
-                title="Walter Macfarren - Symphony in B flat major"
-                caption={
-                  <>
-                    Walter Macfarren — <em>Symphony in B&#9837;</em> (1879)
-                  </>
-                }
-              />
-
-              {/* Quick Movement Jump Buttons Bar under Audio */}
-              <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-                
-                {movementJumps.map((jump, idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => handleJumpToMovement(jump.time, jump.label)}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1 border border-stone-300 rounded font-serif text-xs sm:text-sm font-semibold transition-colors cursor-pointer shadow-2xs ${
-                      activeJumpLabel === jump.label
-                        ? 'bg-amber-100 ring-2 ring-amber-800 text-stone-900'
-                        : 'bg-white hover:bg-amber-50 text-stone-800'
-                    }`}
-                    title={`Jump to ${jump.title} (${jump.timeStr})`}
-                  >
-                    <Play className="w-3 h-3 text-amber-900" />
-                    <span>{jump.label}</span>
-                  </button>
-                ))}
-              </div>
-
-              <div className="mt-5 flex justify-start">
-                <button
-                  type="button"
-                  onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/snippet_89ad4c83.jpg`)}
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-amber-50/80 text-amber-900 hover:text-amber-950 border border-stone-300 hover:border-amber-800/60 rounded-md font-serif text-sm sm:text-base font-semibold shadow-2xs transition-colors cursor-pointer no-underline"
-                >
-                  <Music className="w-4 h-4 text-amber-900 shrink-0" />
-                  <span>SCORE SNIPPET</span>
-                </button>
-              </div>
-            </div>
+            
 
             <p className="font-serif text-stone-800 text-lg sm:text-xl leading-relaxed text-left mt-6">
               The symphony received a number of performances in some surprising places. These are noted, with dates, on the inside cover of the score. For a relatively &lsquo;minor&rsquo; composer this record of performance was impressive to say the least. However, it was not typical; many composers would achieve maybe one and if lucky a single repeat elsewhere. The work was even revived after a ten year gap just two years before Macfarren died.
