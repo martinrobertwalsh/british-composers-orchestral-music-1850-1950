@@ -10,7 +10,7 @@ import { useYouTubeWorkPlayer } from '../utils/youtubePlayer';
 
 const MACFARREN_YT_VIDEO_ID = 'bMRjgkb7tpM';
 
-export const FeaturedPost: React.FC = () => {
+export const FeaturedPost: React.FC<{hideScoreSnippet?:boolean}> = ({hideScoreSnippet=false}) => {
   const [activeImageModal, setActiveImageModal] = useState<string | null>(null);
   const [showDatesPopup, setShowDatesPopup] = useState<boolean>(false);
   const [showReviewsPopup, setShowReviewsPopup] = useState<boolean>(false);
@@ -209,7 +209,7 @@ useEffect(() => {
                 ))}
               </div>
 
-              <div className="mt-5 flex justify-start">
+              {!hideScoreSnippet&&              <div className="mt-5 flex justify-start">
                 <button
                   type="button"
                   onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/snippet_89ad4c83.jpg`)}
@@ -218,7 +218,7 @@ useEffect(() => {
                   <Music className="w-4 h-4 text-amber-900 shrink-0" />
                   <span>SCORE SNIPPET</span>
                 </button>
-              </div>
+              </div>}
             </div>
 
             <p className="font-serif text-stone-800 text-lg sm:text-xl leading-relaxed text-left mt-6">
