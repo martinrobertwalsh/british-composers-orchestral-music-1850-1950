@@ -46,33 +46,7 @@ export const NormanONeillPost: React.FC<NormanONeillPostProps> = ({ onBack }) =>
         <section id="oneill-bio">
           {/* Norman O'Neill Photo on Left & Compact Audio Realisations + Opening Paragraph on Right */}
           <div className="mt-8 mb-4 flex flex-col sm:flex-row gap-6 sm:gap-8 items-center sm:items-start">
-            <figure className="w-40 sm:w-44 md:w-48 shrink-0 mx-auto sm:mx-0 p-2.5 bg-white border-2 border-stone-300 rounded shadow-md text-center">
-              <div
-                className="overflow-hidden rounded border border-stone-300 bg-stone-100 aspect-3/4 cursor-pointer group relative"
-                onClick={() =>
-                  setActiveImageModal({
-                    src: `${import.meta.env.BASE_URL}assets/aistudio/norman_oneill_portrait.webp?v=4`,
-                    title: 'Norman O’Neill (1875–1934)',
-                  })
-                }
-                title="Click to enlarge Norman O'Neill portrait"
-              >
-                <img
-                  src={`${import.meta.env.BASE_URL}assets/aistudio/norman_oneill_portrait.webp?v=4`}
-                  alt="Norman O'Neill (1875–1934)"
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover object-top group-hover:scale-102 transition-transform duration-200"
-                />
-                <div className="absolute inset-0 bg-stone-950/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                  <span className="bg-stone-900/90 text-white text-xs px-2.5 py-1 rounded-full flex items-center gap-1 font-sans">
-                    <ZoomIn className="w-3.5 h-3.5" /> Enlarge
-                  </span>
-                </div>
-              </div>
-              <figcaption className="mt-2.5 font-serif font-bold text-stone-900 text-sm sm:text-base tracking-wide">
-                Norman O’Neill
-              </figcaption>
-            </figure>
+            
 
             <div className="flex-1 min-w-0 w-full flex flex-col gap-5">
               {/* Audio Realisations Work-Page Selector */}

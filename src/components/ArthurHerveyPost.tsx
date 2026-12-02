@@ -53,28 +53,7 @@ export const ArthurHerveyPost: React.FC<ArthurHerveyPostProps> = ({ onBack, isFe
         <section id="hervey-bio">
           {/* Arthur Hervey Photo on Left & Compact Audio Realisations + Opening Paragraph on Right */}
           <div className="mt-8 mb-4 flex flex-col sm:flex-row gap-6 sm:gap-8 items-center sm:items-start">
-            <figure className="w-40 sm:w-44 md:w-48 shrink-0 mx-auto sm:mx-0 p-2.5 bg-white border-2 border-stone-300 rounded shadow-md text-center">
-              <div
-                className="overflow-hidden rounded border border-stone-300 bg-stone-100 aspect-3/4 cursor-pointer group relative"
-                onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/arthur_hervey_portrait.webp?v=4`)}
-                title="Click to enlarge Arthur Hervey portrait"
-              >
-                <img
-                  src={`${import.meta.env.BASE_URL}assets/aistudio/arthur_hervey_portrait.webp?v=4`}
-                  alt="Arthur Hervey (1855–1922)"
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover object-top filter grayscale group-hover:scale-102 transition-transform duration-200"
-                />
-                <div className="absolute inset-0 bg-stone-950/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                  <span className="bg-stone-900/90 text-white text-xs px-2.5 py-1 rounded-full flex items-center gap-1 font-sans">
-                    <ZoomIn className="w-3.5 h-3.5" /> Enlarge
-                  </span>
-                </div>
-              </div>
-              <figcaption className="mt-2.5 font-serif font-bold text-stone-900 text-sm sm:text-base tracking-wide">
-                Arthur Hervey
-              </figcaption>
-            </figure>
+            
 
             <div className="flex-1 min-w-0 w-full flex flex-col gap-5">
               {/* Audio Realisations Work-Page Selector */}
@@ -304,27 +283,7 @@ export const ArthurHerveyPost: React.FC<ArthurHerveyPostProps> = ({ onBack, isFe
 
               <div className="overflow-y-auto p-5 sm:p-6">
                 <div className="flex flex-col sm:flex-row gap-6 items-start p-5 bg-white border border-stone-300 rounded-md shadow-xs">
-                  <figure className="w-32 shrink-0 mx-auto sm:mx-0 text-center">
-                    <div
-                      className="overflow-hidden rounded border border-stone-300 bg-stone-100 aspect-square cursor-pointer group relative"
-                      onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/hervey_plaque.webp`)}
-                      title="Click to enlarge Hervey Plaque"
-                    >
-                      <img
-                        src={`${import.meta.env.BASE_URL}assets/aistudio/hervey_plaque.webp`}
-                        alt="Arthur Hervey carved marble relief portrait at Royal Academy of Music"
-                        className="w-full h-full object-cover filter grayscale group-hover:scale-102 transition-transform duration-200"
-                      />
-                      <div className="absolute inset-0 bg-stone-950/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                        <span className="bg-stone-900/90 text-white text-[10px] px-2 py-0.5 rounded-full flex items-center gap-1 font-sans">
-                          <ZoomIn className="w-3 h-3" /> Enlarge
-                        </span>
-                      </div>
-                    </div>
-                    <figcaption className="mt-1.5 text-xs font-serif text-stone-600 italic">
-                      Hervey Plaque
-                    </figcaption>
-                  </figure>
+                  
 
                   <div className="flex-1 font-serif text-stone-800 text-base sm:text-lg leading-relaxed">
                     <p>
