@@ -1,3 +1,4 @@
+import {CardPopupContext} from '../utils/CardPopupContext';
 import {AudioLoadingLabel} from './AudioLoadingLabel';
 import {ComposerShareLink} from './ComposerShareLink';
 import {FullRecordingCover} from './FullRecordingCover';
@@ -76,6 +77,9 @@ export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
     : player.currentTime;
 
   const portraitFrameClasses = THUMBNAIL_PORTRAIT_CLASSES[player.videoId];
+
+  const cardPopup=React.useContext(CardPopupContext);
+  if(cardPopup)return null;
 
   return (
     <div id={`${iframeId}-container`} className={`scroll-mt-24 ${className} ${isSample ? 'sample-recording-player' : 'full-recording-player'}`}>

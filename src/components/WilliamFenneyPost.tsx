@@ -1,3 +1,4 @@
+import {CardPopupContext} from '../utils/CardPopupContext';
 import {AudioLoadingLabel} from './AudioLoadingLabel';
 import React, { useState } from 'react';
 import { ZoomIn, X, ArrowLeft, ArrowUp, BookOpen, PenLine, Volume2, Newspaper, Quote, Music } from 'lucide-react';
@@ -16,6 +17,7 @@ interface WilliamFenneyPostProps {
 }
 
 export const WilliamFenneyPost: React.FC<WilliamFenneyPostProps> = ({ onBack, isFeatured = false }) => {
+ const cardPopup=React.useContext(CardPopupContext);
   const [activeImageModal, setActiveImageModal] = useState<{ src: string; title: string } | null>(null);
   const [showHolbrookePopup, setShowHolbrookePopup] = useState<boolean>(false);
   const pastoralPlayer = useYouTubeWorkPlayer(FENNEY_YT_VIDEO_ID);
@@ -143,7 +145,7 @@ export const WilliamFenneyPost: React.FC<WilliamFenneyPostProps> = ({ onBack, is
             />
 
             <div className="mt-5 flex justify-center">
-              <button
+              {!cardPopup&&<button
                 type="button"
                 onClick={() =>
                   setActiveImageModal({
@@ -155,7 +157,7 @@ export const WilliamFenneyPost: React.FC<WilliamFenneyPostProps> = ({ onBack, is
               >
                 <Music className="w-4 h-4 text-amber-900 shrink-0" />
                 <span>SCORE SNIPPET</span>
-              </button>
+              </button>}
             </div>
           </div>
 

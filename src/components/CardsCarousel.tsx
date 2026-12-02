@@ -1,3 +1,4 @@
+import {BritishCompleteCard} from './BritishCompleteCard';
 import {FramedYouTubePlayer} from './FramedYouTubePlayer';
 import {useYouTubeWorkPlayer,type YouTubeWorkPlayerController} from '../utils/youtubePlayer';
 import {useSharedComposer} from '../utils/shareNavigation';
@@ -26,16 +27,6 @@ function MacfarrenPhotoPlayer(){
  const player=useYouTubeWorkPlayer('bMRjgkb7tpM');
  return <div onClick={event=>event.stopPropagation()} onMouseDown={event=>event.stopPropagation()} onTouchStart={event=>event.stopPropagation()}><FramedYouTubePlayer player={player} iframeId="macfarren-photo-card-player" title="Walter Macfarren — Symphony in B flat major" caption={null} className="w-full mt-0" showNavigation={false} cover={<div className="relative w-full h-full bg-[#211c16] overflow-hidden"><img src={import.meta.env.BASE_URL+'assets/aistudio/photo_200faca6.webp?v=4'} alt="Walter Macfarren" className="absolute inset-0 w-full h-full object-contain"/><div className="absolute inset-0 flex flex-col items-center justify-center px-4 text-center text-[#e5c16b] font-serif" style={{opacity:player.isPlaying?1:0,transition:'opacity 3s ease',background:'rgba(0,0,0,.35)',textShadow:'0 2px 4px #000'}}><div className="text-2xl leading-tight">Symphony in B flat major</div><div className="mt-2 text-lg">1879</div></div></div>}/><div className="px-3 py-3 flex flex-wrap gap-2">{[{label:'1st mov',time:0},{label:'2nd mov',time:571},{label:'3rd mov',time:1015.5},{label:'4th mov',time:1227}].map(movement=><button key={movement.label} type="button" onClick={()=>movement.time===0?player.playFromStart():player.seekWithFade(movement.time)} className="inline-flex items-center gap-1 border border-stone-300 rounded px-2 py-1 font-serif text-xs bg-white hover:bg-amber-50 cursor-pointer">{movement.label}</button>)}</div><div className="px-3 pb-4"><MacfarrenBiography player={player}/></div></div>;
 }
-function CardRecordingPlayer({cardId,name,videoId,work}:{cardId:string;name:string;videoId:string;work:string}){
- const player=useYouTubeWorkPlayer(videoId);
- return <FramedYouTubePlayer player={player} iframeId={cardId+'-card-'+videoId} title={name+' — '+work} caption={name+' — '+work} className="w-full mt-0" showNavigation={false}/>;
-}
-function CardRecordings({article}:{article:CarouselCard}){
- const holder=useRef<HTMLDivElement>(null);const [visible,setVisible]=useState(false);
- useEffect(()=>{const element=holder.current;if(!element)return;if(!('IntersectionObserver' in window)){setVisible(true);return;}const observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){setVisible(true);observer.disconnect();}},{rootMargin:'100px'});observer.observe(element);return()=>observer.disconnect();},[]);
- return <div ref={holder} className="space-y-4 min-h-[240px]">{visible&&cardRecordings[article.id].map(recording=><CardRecordingPlayer key={recording.videoId} cardId={article.id} name={article.name} {...recording}/>)}</div>;
-}
-
 const savedCarouselPositions = new Map<string, number>();
 
 export interface CarouselCard {
@@ -311,7 +302,7 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
                     : 'cursor-default'
                 }`}
               >
-                {article.id==='macfarren'?<><div className="px-5 pt-4 pb-3"><h3 className="font-serif text-xl sm:text-2xl font-bold text-black leading-snug">{article.name}</h3><p className="font-serif text-sm sm:text-base font-medium text-stone-600 tabular-nums mt-0.5">({article.dates})</p><p className="mt-2 font-serif text-base sm:text-lg text-stone-800 leading-snug">Symphony in B flat major (1879)</p></div><MacfarrenPhotoPlayer/></>:<>{/* Original portrait */}                {/* Portrait Container - cleanly proportioned photo, left-justified */}
+                {!isToFollow&&article.id!=='macfarren'&&cardRecordings[article.id]?<BritishCompleteCard id={article.id} name={article.name} dates={article.dates} image={article.image}/>:article.id==='macfarren'?<><div className="px-5 pt-4 pb-3"><h3 className="font-serif text-xl sm:text-2xl font-bold text-black leading-snug">{article.name}</h3><p className="font-serif text-sm sm:text-base font-medium text-stone-600 tabular-nums mt-0.5">({article.dates})</p><p className="mt-2 font-serif text-base sm:text-lg text-stone-800 leading-snug">Symphony in B flat major (1879)</p></div><MacfarrenPhotoPlayer/></>:<>{/* Original portrait */}                {/* Portrait Container - cleanly proportioned photo, left-justified */}
                 <div className="p-5 bg-stone-100/70 border-b border-stone-200/80 flex items-center justify-start">
                   {/* Photo */}
                   <div
@@ -350,7 +341,7 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
 
 </>}
                 {/* Content body */}
-                {article.id!=='macfarren'&&<div className="p-5 flex-1 flex flex-col justify-between">
+                {(isToFollow||!cardRecordings[article.id])&&<div className="p-5 flex-1 flex flex-col justify-between">
                   <div>
                     {/* Name title with dates below */}
                     <h3 className="font-serif text-xl sm:text-2xl font-bold text-stone-900 transition-colors group-hover:text-amber-900 leading-snug">
@@ -371,9 +362,7 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
                   {/* Actions / Status footer */}
 
                 </div>}
-                {article.id!=='macfarren'&&!isToFollow&&cardRecordings[article.id]&&<div className="mx-3 mb-4" onClick={event=>event.stopPropagation()} onMouseDown={event=>event.stopPropagation()} onTouchStart={event=>event.stopPropagation()}>
-                  <CardRecordings article={article}/>
-                </div>}
+                
               </article>
             );
           })}

@@ -1,3 +1,4 @@
+import {CardPopupContext} from './CardPopupContext';
 import {useDelayedPlayback} from './useDelayedPlayback';
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { pauseOtherAudios } from './audioFade';
@@ -781,7 +782,8 @@ export function useYouTubeWorkPlayer(
     return()=>window.clearTimeout(timeout);
   },[isBuffering,pause]);
 
-  return useDelayedPlayback({
+  const popup=React.useContext(CardPopupContext);
+  const delayed=useDelayedPlayback({
     playbackError,
     videoId,
     iframeSrc,
@@ -803,4 +805,5 @@ export function useYouTubeWorkPlayer(
     setUserVolume,
     toggleMute,
   });
+  return popup?.players[videoId] ?? delayed;
 }
