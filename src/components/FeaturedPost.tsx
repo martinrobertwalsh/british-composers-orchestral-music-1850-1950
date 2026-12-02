@@ -1,3 +1,4 @@
+import {createPortal} from 'react-dom';
 import {AudioLoadingLabel} from './AudioLoadingLabel';
 import React, { useState, useRef, useEffect } from 'react';
 import { ZoomIn, Calendar, X, ArrowUp, Volume2, BookOpen, PenLine, Play, Newspaper, Music } from 'lucide-react';
@@ -11,10 +12,24 @@ import { useYouTubeWorkPlayer } from '../utils/youtubePlayer';
 const MACFARREN_YT_VIDEO_ID = 'bMRjgkb7tpM';
 
 export const FeaturedPost: React.FC = () => {
+  const [readOnOpen,setReadOnOpen]=useState(false);
+  const readOnPanel=useRef<HTMLDivElement>(null);
+  const readOnTrigger=useRef<HTMLButtonElement>(null);
   const [activeImageModal, setActiveImageModal] = useState<string | null>(null);
   const [showDatesPopup, setShowDatesPopup] = useState<boolean>(false);
   const [showReviewsPopup, setShowReviewsPopup] = useState<boolean>(false);
   const [activeJumpLabel, setActiveJumpLabel] = useState<string | null>(null);
+  useEffect(()=>{
+    if(!readOnOpen)return;
+    const previous=document.body.style.overflow;document.body.style.overflow='hidden';
+    const focusTimer=window.setTimeout(()=>readOnPanel.current?.querySelector<HTMLButtonElement>('button')?.focus(),0);
+    const keydown=(event:KeyboardEvent)=>{
+      if(activeImageModal||showDatesPopup||showReviewsPopup)return;
+      if(event.key==='Escape'){event.preventDefault();setReadOnOpen(false);}
+      if(event.key==='Tab'){const elements=Array.from(readOnPanel.current?.querySelectorAll<HTMLElement>('button,a[href],input,[tabindex="0"]')??[]).filter(element=>element.getClientRects().length);const first=elements[0],last=elements.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus();}}
+    };
+    window.addEventListener('keydown',keydown);return()=>{window.clearTimeout(focusTimer);document.body.style.overflow=previous;window.removeEventListener('keydown',keydown);readOnTrigger.current?.focus();};
+  },[readOnOpen,activeImageModal,showDatesPopup,showReviewsPopup]);
   const jumpTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const symphonyPlayer = useYouTubeWorkPlayer(MACFARREN_YT_VIDEO_ID);
 useEffect(() => {
@@ -74,15 +89,7 @@ useEffect(() => {
           </h1>
         </header>
 
-        {/* Section 1: Biography */}
-        <section id="macfarren-bio">
-          {/* Walter Macfarren Photo on Left & Compact Audio Realisations + Opening Paragraph on Right */}
-          <div className="mt-8 mb-4 flex flex-col sm:flex-row gap-6 sm:gap-8 items-center sm:items-start">
-            
-
-            <div className="flex-1 min-w-0 w-full flex flex-col gap-5">
-              {/* Audio Realisations Work-Page Selector */}
-              <div className="w-full text-left">
+<div className="w-full text-left">
               {/* Embedded YouTube Recording */}
               <FramedYouTubePlayer
                 player={symphonyPlayer}
@@ -127,6 +134,16 @@ useEffect(() => {
                 </button>
               </div>
             </div>
+        <button ref={readOnTrigger} type="button" onClick={()=>setReadOnOpen(true)} className="mt-5 font-serif text-lg text-amber-900 underline underline-offset-4 hover:text-amber-950 cursor-pointer">Read on ....</button>
+        {readOnOpen&&createPortal(<div className="fixed inset-0 z-40 bg-stone-950/75 flex items-center justify-center p-4" onClick={()=>setReadOnOpen(false)}><div ref={readOnPanel} role="dialog" aria-modal="true" aria-labelledby="macfarren-read-on-title" className="w-full max-w-4xl max-h-[85dvh] overflow-y-auto overscroll-contain bg-[#FAF8F5] rounded-lg border border-[#bda77e] shadow-2xl" onClick={event=>event.stopPropagation()}><div className="sticky top-0 z-10 flex justify-between items-center gap-4 p-4 bg-[#FAF8F5] border-b border-stone-200"><h2 id="macfarren-read-on-title" className="font-serif text-2xl text-amber-900">Read on ....</h2><button type="button" aria-label="Close Read on popup" onClick={()=>setReadOnOpen(false)} className="cursor-pointer"><X className="w-7 h-7"/></button></div><div className="p-4 sm:p-6">        {/* Section 1: Biography */}
+        <section id="macfarren-bio">
+          {/* Walter Macfarren Photo on Left & Compact Audio Realisations + Opening Paragraph on Right */}
+          <div className="mt-8 mb-4 flex flex-col sm:flex-row gap-6 sm:gap-8 items-center sm:items-start">
+            
+
+            <div className="flex-1 min-w-0 w-full flex flex-col gap-5">
+              {/* Audio Realisations Work-Page Selector */}
+              
 
               <p className="font-serif text-stone-800 text-lg sm:text-xl leading-relaxed text-left first-letter:text-5xl first-letter:font-bold first-letter:text-stone-900 first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:leading-none">
                 Born in London in 1826, Walter showed a gift for music early on; he was a choir-boy at Westminster Abbey, and sang at the coronation of Queen Victoria. When his voice broke, he had thoughts of becoming an artist, and took some lessons in painting, and then served as salesman in a piano shop in Brighton.
@@ -393,13 +410,15 @@ useEffect(() => {
         <div className="mt-14 pt-8 border-t border-stone-300 text-center">
           <button
             type="button"
-            onClick={() => window.scrollTo({ top: 350, behavior: 'smooth' })}
+            onClick={() => readOnPanel.current?.scrollTo({top:0,behavior:'smooth'})}
             className="inline-flex items-center gap-2 px-5 py-2.5 bg-white hover:bg-stone-100 text-stone-800 border border-stone-300 rounded-lg font-serif text-sm font-semibold shadow-2xs hover:shadow-xs transition-all cursor-pointer"
           >
             <ArrowUp className="w-4 h-4 text-amber-900" />
             <span>Return to top of Walter Macfarren post</span>
           </button>
         </div>
+
+</div></div></div>,document.body)}
 
         {/* Image Modal for Enlarged Leaf / Theme */}
         {activeImageModal && (
