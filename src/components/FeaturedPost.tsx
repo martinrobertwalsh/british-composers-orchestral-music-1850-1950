@@ -1,3 +1,4 @@
+import {returnToPlayerArrow} from '../utils/returnToPlayerArrow';
 import {createPortal} from 'react-dom';
 import {AudioLoadingLabel} from './AudioLoadingLabel';
 import React, { useState, useRef, useEffect } from 'react';
@@ -15,6 +16,7 @@ export const FeaturedPost: React.FC = () => {
   const [readOnOpen,setReadOnOpen]=useState(false);
   const readOnPanel=useRef<HTMLDivElement>(null);
   const readOnTrigger=useRef<HTMLButtonElement>(null);
+  const closeReadOn=()=>{setReadOnOpen(false);returnToPlayerArrow(readOnTrigger.current);};
   const [activeImageModal, setActiveImageModal] = useState<string | null>(null);
   const [showDatesPopup, setShowDatesPopup] = useState<boolean>(false);
   const [showReviewsPopup, setShowReviewsPopup] = useState<boolean>(false);
@@ -25,10 +27,10 @@ export const FeaturedPost: React.FC = () => {
     const focusTimer=window.setTimeout(()=>readOnPanel.current?.querySelector<HTMLButtonElement>('button')?.focus(),0);
     const keydown=(event:KeyboardEvent)=>{
       if(activeImageModal||showDatesPopup||showReviewsPopup)return;
-      if(event.key==='Escape'){event.preventDefault();setReadOnOpen(false);}
+      if(event.key==='Escape'){event.preventDefault();closeReadOn();}
       if(event.key==='Tab'){const elements=Array.from(readOnPanel.current?.querySelectorAll<HTMLElement>('button,a[href],input,[tabindex="0"]')??[]).filter(element=>element.getClientRects().length);const first=elements[0],last=elements.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus();}}
     };
-    window.addEventListener('keydown',keydown);return()=>{window.clearTimeout(focusTimer);document.body.style.overflow=previous;window.removeEventListener('keydown',keydown);readOnTrigger.current?.focus();};
+    window.addEventListener('keydown',keydown);return()=>{window.clearTimeout(focusTimer);document.body.style.overflow=previous;window.removeEventListener('keydown',keydown);readOnTrigger.current?.focus({preventScroll:true});};
   },[readOnOpen,activeImageModal,showDatesPopup,showReviewsPopup]);
   const jumpTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const symphonyPlayer = useYouTubeWorkPlayer(MACFARREN_YT_VIDEO_ID);
@@ -126,7 +128,7 @@ useEffect(() => {
               
             </div>
         <button ref={readOnTrigger} type="button" onClick={()=>setReadOnOpen(true)} className="mt-5 inline-block font-serif text-3xl sm:text-4xl text-amber-900 underline underline-offset-8 hover:text-amber-950 cursor-pointer">Read on ....</button>
-        {readOnOpen&&createPortal(<div className="fixed inset-0 z-40 bg-stone-950/75 flex items-center justify-center p-4" onClick={()=>setReadOnOpen(false)}><div ref={readOnPanel} role="dialog" aria-modal="true" aria-labelledby="macfarren-read-on-title" className="w-full max-w-4xl max-h-[85dvh] overflow-y-auto overscroll-contain bg-[#FAF8F5] rounded-lg border border-[#bda77e] shadow-2xl" onClick={event=>event.stopPropagation()}><div className="sticky top-0 z-10 flex justify-between items-center gap-4 p-4 bg-[#FAF8F5] border-b border-stone-200"><h2 id="macfarren-read-on-title" className="font-serif text-2xl text-amber-900">Read on ....</h2><button type="button" aria-label="Close Read on popup" onClick={()=>setReadOnOpen(false)} className="cursor-pointer"><X className="w-7 h-7"/></button></div><div className="p-4 sm:p-6">
+        {readOnOpen&&createPortal(<div className="fixed inset-0 z-40 bg-stone-950/75 flex items-center justify-center p-4" onClick={closeReadOn}><div ref={readOnPanel} role="dialog" aria-modal="true" aria-labelledby="macfarren-read-on-title" className="w-full max-w-4xl max-h-[85dvh] overflow-y-auto overscroll-contain bg-[#FAF8F5] rounded-lg border border-[#bda77e] shadow-2xl" onClick={event=>event.stopPropagation()}><div className="sticky top-0 z-10 flex justify-between items-center gap-4 p-4 bg-[#FAF8F5] border-b border-stone-200"><h2 id="macfarren-read-on-title" className="font-serif text-2xl text-amber-900">Read on ....</h2><button type="button" aria-label="Close Read on popup" onClick={closeReadOn} className="cursor-pointer"><X className="w-7 h-7"/></button></div><div className="p-4 sm:p-6">
 <div className="mt-5 flex justify-start">
                 <button
                   type="button"
