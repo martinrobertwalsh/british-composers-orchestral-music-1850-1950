@@ -103,7 +103,7 @@ export const WilliamSpeerPost: React.FC<WilliamSpeerPostProps> = ({ onBack, isFe
                 <div className="grid grid-cols-1 gap-2 w-full">
                   <button
                     type="button"
-                    onClick={() => scrollToYouTubePlayer('speer-rhapsody-youtube-player')}
+                    onClick={() => { rhapsodyPlayer.play(); scrollToYouTubePlayer('speer-rhapsody-youtube-player'); }}
                     className="flex items-center justify-between gap-2 px-3 py-2 bg-[#FAF8F5] hover:bg-amber-50/70 border border-stone-300 hover:border-amber-800/60 rounded-md text-left transition-colors cursor-pointer group"
                   >
                     <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">
@@ -114,7 +114,7 @@ export const WilliamSpeerPost: React.FC<WilliamSpeerPostProps> = ({ onBack, isFe
 
                   <button
                     type="button"
-                    onClick={() => scrollToYouTubePlayer('speer-nocturne-youtube-player')}
+                    onClick={() => { nocturnePlayer.play(); scrollToYouTubePlayer('speer-nocturne-youtube-player'); }}
                     className="flex items-center justify-between gap-2 px-3 py-2 bg-[#FAF8F5] hover:bg-amber-50/70 border border-stone-300 hover:border-amber-800/60 rounded-md text-left transition-colors cursor-pointer group"
                   >
                     <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">
