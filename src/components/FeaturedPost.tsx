@@ -138,7 +138,7 @@ useEffect(() => {
                 className="text-[#B8860B] hover:text-[#D4AF37] font-bold transition-all cursor-pointer no-underline"
                 title="Jump down to Symphony in B flat work page"
               >
-                Symphony in Bb
+                Symphony
               </button>{' '}
               has been rediscovered.
             </p>

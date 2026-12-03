@@ -53,7 +53,7 @@ const ALL_TO_FOLLOW_ARTICLES: ToFollowArticle[] = [
     dates: '1886–1948',
     image: `${import.meta.env.BASE_URL}assets/aistudio/ro_morris_portrait.webp?v=2`,
     quote: '“The quiet composer behind the great teacher”',
-    notableWork: 'Sinfonia in C major (A Little Symphony) (1928)',
+    notableWork: 'Sinfonia (A Little Symphony) (1928)',
     tags: ['R. O. Morris', 'Reginald Owen Morris', 'Sinfonia in C major', 'A Little Symphony', 'Arthur Bliss', 'Adrian Boult', 'Howard Ferguson', 'Gerald Finzi', 'Counterpoint']
   },
   {
@@ -62,7 +62,7 @@ const ALL_TO_FOLLOW_ARTICLES: ToFollowArticle[] = [
     dates: '1866–1939',
     image: `${import.meta.env.BASE_URL}assets/aistudio/photo2_199f64f0.webp`,
     quote: '“A tale of two cities and three symphonies”',
-    notableWork: 'Symphony No. 2 in G major (1905)',
+    notableWork: 'Symphony No. 2 (1905)',
     tags: [
       'Percy Sherwood',
       '2nd Symphony',
@@ -210,7 +210,7 @@ const ALL_TO_FOLLOW_ARTICLES: ToFollowArticle[] = [
 ];
 
 
-export const TO_FOLLOW_ARTICLES = ALL_TO_FOLLOW_ARTICLES.filter(article=>['morris','godfrey'].includes(article.id)).map(article=>({...article,quote:'',notableWork:article.id==='morris'?'Sinfonia in C major — 2nd movement (1928)':article.notableWork}));
+export const TO_FOLLOW_ARTICLES = ALL_TO_FOLLOW_ARTICLES.filter(article=>['morris','godfrey'].includes(article.id)).map(article=>({...article,quote:'',notableWork:article.id==='morris'?'Sinfonia — 2nd movement (1928)':article.notableWork}));
 
 export interface ToFollowTabProps {initialArticleId?:string|null;}
 const SAMPLE_WORKS:Record<string,{work:string;workDate:string;videoId:string;aboutNote?:string;movements?:readonly string[]}>={

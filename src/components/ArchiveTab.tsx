@@ -31,7 +31,7 @@ export const ARCHIVE_ARTICLES: ArchiveArticle[] = [
     dates: '1826–1905',
     image: `${import.meta.env.BASE_URL}assets/aistudio/photo_200faca6.webp?v=4`,
     quote: '“A missing symphony finally turns up”',
-    notableWork: 'Symphony in B flat (1879)',
+    notableWork: 'Symphony (1879)',
     tags: ['Walter Macfarren', 'Symphony in Bb', 'Royal Academy of Music', 'Philharmonic']
   },
   {
