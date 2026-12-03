@@ -213,8 +213,8 @@ const ALL_TO_FOLLOW_ARTICLES: ToFollowArticle[] = [
 export const TO_FOLLOW_ARTICLES = ALL_TO_FOLLOW_ARTICLES.filter(article=>['morris','godfrey'].includes(article.id)).map(article=>({...article,quote:'',notableWork:article.id==='morris'?'Sinfonia in C major — 2nd movement (1928)':article.notableWork}));
 
 export interface ToFollowTabProps {initialArticleId?:string|null;}
-const SAMPLE_WORKS:Record<string,{work:string;workDate:string;videoId:string}>={
- morris:{work:'Sinfonia in C major — 2nd movement',workDate:'1928',videoId:'VW4pC2-k5tw'},
+const SAMPLE_WORKS:Record<string,{work:string;workDate:string;videoId:string;movements?:readonly string[]}>={
+ morris:{work:'Sinfonia in C major — 2nd movement',workDate:'1928',videoId:'VW4pC2-k5tw',movements:["Allegro","Andante mosso","Tempo di Gavotto, con anima","Ciacona: Maestoso assai"]},
  godfrey:{work:'Coronation Prize March',workDate:'1902',videoId:'m3VZtszG4z0'}
 };
 export const ToFollowTab:React.FC<ToFollowTabProps>=({initialArticleId=null})=>{

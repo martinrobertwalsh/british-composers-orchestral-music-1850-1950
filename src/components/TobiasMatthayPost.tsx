@@ -105,9 +105,6 @@ export const TobiasMatthayPost: React.FC = () => {
         {/* Section 2: Work Page — In May (Tone Poem / Symphonic Overture) */}
         <section data-work-about={0} id="matthay-in-may-workpage" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
           <div className="text-center mb-8 pb-6 border-b border-stone-200">
-            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-stone-900 mb-6">
-              In May - Symphonic Overture (1883)
-            </h2>
 <div className="mt-2 mb-5 flex justify-center">
               <button
                 type="button"

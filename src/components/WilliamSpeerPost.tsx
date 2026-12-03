@@ -99,9 +99,6 @@ export const WilliamSpeerPost: React.FC<WilliamSpeerPostProps> = ({ onBack, isFe
         {/* Section: Work Page — Rhapsody in Eb */}
         <section data-work-about={0} id="speer-rhapsody-workpage" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
           <div className="text-center mb-8 pb-6 border-b border-stone-200">
-            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-stone-900 mb-4">
-              Rhapsody in E&#9837;
-            </h2>
 
             {/* Embedded YouTube Recording */}
             
@@ -223,9 +220,6 @@ export const WilliamSpeerPost: React.FC<WilliamSpeerPostProps> = ({ onBack, isFe
         {/* Section: Work Page — Nocturne for strings */}
         <section data-work-about={1} id="speer-nocturne-workpage" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
           <div className="text-center mb-8 pb-6 border-b border-stone-200">
-            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-stone-900 mb-4">
-              Nocturne for strings
-            </h2>
 <div className="mt-2 mb-5 flex justify-center">
               <button
                 type="button"

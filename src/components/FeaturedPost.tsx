@@ -146,11 +146,8 @@ useEffect(() => {
         </section>
 
         {/* Section 3: Work Page */}
-        <section data-work-about={0} id="macfarren-score-samples" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
+        <section data-work-about={0} data-work-movements={["Andante lento: Allegro assai","Andante poco allegretto","Scherzo: Allegretto leggiero","Andante lento: Allegro con maestà"]} id="macfarren-score-samples" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
           <div className="text-center mb-8 pb-6 border-b border-stone-200">
-            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-stone-900 mb-5">
-              Symphony in B flat (1879)
-            </h2>
 <div className="mt-2 mb-5 flex justify-start">
 
               </div>
@@ -215,7 +212,6 @@ useEffect(() => {
                   >
                     I
                   </span>
-                  <span>Andante Lento : Allegro assai</span>{' '}
                   <span className="font-mono text-[0.78em] text-amber-900 font-semibold align-baseline ml-1.5">
                     (00:00)
                   </span>
@@ -233,7 +229,6 @@ useEffect(() => {
                   >
                     II
                   </span>
-                  <span>Andante poco Allegretto</span>{' '}
                   <span className="font-mono text-[0.78em] text-amber-900 font-semibold align-baseline ml-1.5">
                     (09:39)
                   </span>
@@ -251,7 +246,6 @@ useEffect(() => {
                   >
                     III
                   </span>
-                  <span>Scherzo &ndash; Allegretto Leggiero</span>{' '}
                   <span className="font-mono text-[0.78em] text-amber-900 font-semibold align-baseline ml-1.5">
                     (17:13)
                   </span>
@@ -269,7 +263,6 @@ useEffect(() => {
                   >
                     IV
                   </span>
-                  <span>Andante Lento: Allegro con Maesta</span>{' '}
                   <span className="font-mono text-[0.78em] text-amber-900 font-semibold align-baseline ml-1.5">
                     (20:52)
                   </span>

@@ -174,11 +174,8 @@ export const CunninghamWoodsPost: React.FC<CunninghamWoodsPostProps> = ({
         </section>
 
         {/* Section 3: Work Page — The Gressenhall Suite for strings */}
-        <section data-work-about={0} id="woods-gressenhall-workpage" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
+        <section data-work-about={0} data-work-movements={["Preamble","A Norfolk Folk Tune","Slow Air","Jig and Finale"]} id="woods-gressenhall-workpage" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
           <div className="text-center mb-8 pb-6 border-b border-stone-200">
-            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-stone-900 mb-5">
-              The Gressenhall Suite for strings (1915)
-            </h2>
 <div className="mt-2 mb-5 flex justify-center">
               <button
                 type="button"
@@ -246,7 +243,6 @@ export const CunninghamWoodsPost: React.FC<CunninghamWoodsPostProps> = ({
               <div>
                 <div className="font-bold text-stone-900 text-left font-serif text-lg sm:text-xl flex items-baseline flex-wrap gap-y-1">
                   <span className="mr-2.5 text-amber-950 font-serif font-bold select-none">I</span>
-                  <span>Preamble</span>{' '}
                   <span className="font-mono text-[0.78em] text-amber-900 font-semibold align-baseline ml-1.5">
                     (00:00)
                   </span>
@@ -259,7 +255,6 @@ export const CunninghamWoodsPost: React.FC<CunninghamWoodsPostProps> = ({
               <div>
                 <div className="font-bold text-stone-900 text-left font-serif text-lg sm:text-xl flex items-baseline flex-wrap gap-y-1">
                   <span className="mr-2.5 text-amber-950 font-serif font-bold select-none">II</span>
-                  <span>A Norfolk Folk Tune</span>{' '}
                   <span className="font-mono text-[0.78em] text-amber-900 font-semibold align-baseline ml-1.5">
                     (02:05)
                   </span>
@@ -281,7 +276,6 @@ export const CunninghamWoodsPost: React.FC<CunninghamWoodsPostProps> = ({
               <div>
                 <div className="font-bold text-stone-900 text-left font-serif text-lg sm:text-xl flex items-baseline flex-wrap gap-y-1">
                   <span className="mr-2.5 text-amber-950 font-serif font-bold select-none">III</span>
-                  <span>Slow Air</span>{' '}
                   <span className="font-mono text-[0.78em] text-amber-900 font-semibold align-baseline ml-1.5">
                     (05:06)
                   </span>
@@ -303,7 +297,6 @@ export const CunninghamWoodsPost: React.FC<CunninghamWoodsPostProps> = ({
               <div>
                 <div className="font-bold text-stone-900 text-left font-serif text-lg sm:text-xl flex items-baseline flex-wrap gap-y-1">
                   <span className="mr-2.5 text-amber-950 font-serif font-bold select-none">IV</span>
-                  <span>Jig and Finale</span>{' '}
                   <span className="font-mono text-[0.78em] text-amber-900 font-semibold align-baseline ml-1.5">
                     (08:54)
                   </span>

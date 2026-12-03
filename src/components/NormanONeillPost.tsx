@@ -82,9 +82,6 @@ export const NormanONeillPost: React.FC<NormanONeillPostProps> = ({ onBack }) =>
         {/* Section 3: Work Page — In Autumn (Tone Poem) */}
         <section data-work-about={0} id="oneill-autumn-workpage" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
           <div className="text-center mb-8 pb-6 border-b border-stone-200">
-            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-stone-900 mb-4">
-              In Autumn (Tone Poem)
-            </h2>
 
             <p className="font-serif text-stone-800 text-lg sm:text-xl leading-relaxed text-left mb-6 first-letter:text-5xl first-letter:font-bold first-letter:text-stone-900 first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:leading-none">
               Composed in 1901 and dedicated to Henry Wood, <em>In Autumn</em> was O’Neill’s first major orchestral breakthrough. Having recently returned from Frankfurt, O’Neill brought a distinctly continental refinement and delicate orchestral palette to British concert life. The work was premiered at Queen’s Hall on 26th October 1901 at a Henry Wood Promenade Concert, conducted by Wood himself.
