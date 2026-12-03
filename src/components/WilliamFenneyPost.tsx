@@ -1,15 +1,15 @@
 import {ReadOnPopup} from './ReadOnPopup';
-import {AudioLoadingLabel} from './AudioLoadingLabel';
+
 import React, { useState } from 'react';
 import { ZoomIn, X, ArrowLeft, ArrowUp, BookOpen, PenLine, Volume2, Newspaper, Quote, Music } from 'lucide-react';
 import { HolePunchMargin } from './HolePunchMargin';
 import { QuaversIcon } from './QuaversIcon';
 import { ListenToItAllLink } from './ListenToItAllLink';
-import { FramedYouTubePlayer, scrollToYouTubePlayer } from './FramedYouTubePlayer';
+import {ArchiveAudioPlayer} from './ArchiveAudioPlayer';
 import { ArchivalImageModal } from './ArchivalImageModal';
-import { useYouTubeWorkPlayer } from '../utils/youtubePlayer';
+import {useArchiveWorkPlayer} from '../utils/useArchiveWorkPlayer';
 
-const FENNEY_YT_VIDEO_ID = 'rEgbrM6bUms';
+
 
 interface WilliamFenneyPostProps {
   onBack?: () => void;
@@ -19,7 +19,7 @@ interface WilliamFenneyPostProps {
 export const WilliamFenneyPost: React.FC<WilliamFenneyPostProps> = ({ onBack, isFeatured = false }) => {
   const [activeImageModal, setActiveImageModal] = useState<{ src: string; title: string } | null>(null);
   const [showHolbrookePopup, setShowHolbrookePopup] = useState<boolean>(false);
-  const pastoralPlayer = useYouTubeWorkPlayer(FENNEY_YT_VIDEO_ID);
+  const pastoralPlayer = useArchiveWorkPlayer();
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
@@ -45,16 +45,7 @@ export const WilliamFenneyPost: React.FC<WilliamFenneyPostProps> = ({ onBack, is
             William Fenney (1891–1957)
           </h1>
         </header>
-<div className="w-full space-y-8 text-left"><FramedYouTubePlayer
-              player={pastoralPlayer}
-              iframeId="fenney-pastoral-youtube-player"
-              title="William Fenney - Pastoral for Small Orchestra"
-              caption={
-                <>
-                  William Fenney — <em>Pastoral for Small Orchestra</em>
-                </>
-              }
-            />
+<div className="w-full space-y-8 text-left"><ArchiveAudioPlayer title="Pastoral for small orchestra" src="https://archive.org/download/william-fenney-pastoral/William%20Fenney%20Pastoral.mp3" audioRef={pastoralPlayer.audioRef} id="fenney-pastoral-audio-player" showBack/>
 
             </div>
 <ReadOnPopup id="williamfenneypost">
