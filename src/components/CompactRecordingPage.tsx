@@ -13,7 +13,7 @@ function flattened(nodes:React.ReactNode):React.ReactNode[]{
  return React.Children.toArray(nodes).flatMap(node=>React.isValidElement<{children?:React.ReactNode}>(node)&&node.type===React.Fragment?flattened(node.props.children):[node]);
 }
 /** Compose the existing page content without duplicating its playback controller. */
-export function CompactRecordingPage({children}:{children:React.ReactElement}){
+export function CompactRecordingPage({children,biographyOverride}:{children:React.ReactElement;biographyOverride?:React.ReactNode}){
  const top:React.ReactNode[]=[];const players=new Map<number,number>();let heading:React.ReactNode=null;
  function walk(node:React.ReactNode):React.ReactNode{
   if(Array.isArray(node))return node.map(walk);
@@ -32,16 +32,17 @@ export function CompactRecordingPage({children}:{children:React.ReactElement}){
  }
  const article=children as React.ReactElement<Record<string,any>>;
  const {biography,works,overlays}=splitRecordingReading(React.Children.map(article.props.children,walk));
+ const biographyContent=biographyOverride??<>{heading}{biography}</>;
  const recordingTop:React.ReactNode[]=[];
  let recording:number|undefined;
  top.forEach((node,index)=>{
   if(players.has(index)){
-   if(recording!==undefined)recordingTop.push(<RecordingLinks key={'links-'+recording} work={works.get(recording)} biography={recording===0?<>{heading}{biography}</>:undefined}/>);
+   if(recording!==undefined)recordingTop.push(<RecordingLinks key={'links-'+recording} work={works.get(recording)} biography={recording===0?biographyContent:undefined}/>);
    recording=players.get(index);
   }
   const playerIndex=players.get(index);
   recordingTop.push(playerIndex===undefined?node:<ShowComposerHeading.Provider key={playerIndex} value={playerIndex===0}>{node}</ShowComposerHeading.Provider>);
  });
- if(recording!==undefined)recordingTop.push(<RecordingLinks key={'links-'+recording} work={works.get(recording)} biography={recording===0?<>{heading}{biography}</>:undefined}/>);
- return React.cloneElement(article,{},<div className="max-w-4xl mx-auto">{heading&&<header>{heading}</header>}<div className="w-full space-y-6 text-left">{recordingTop}</div>{recording===undefined&&<ReadingButton label="Biography">{heading}{biography}</ReadingButton>}{overlays}</div>);
+ if(recording!==undefined)recordingTop.push(<RecordingLinks key={'links-'+recording} work={works.get(recording)} biography={recording===0?biographyContent:undefined}/>);
+ return React.cloneElement(article,{},<div className="max-w-4xl mx-auto">{heading&&<header>{heading}</header>}<div className="w-full space-y-6 text-left">{recordingTop}</div>{recording===undefined&&<ReadingButton label="Biography">{biographyContent}</ReadingButton>}{overlays}</div>);
 }
