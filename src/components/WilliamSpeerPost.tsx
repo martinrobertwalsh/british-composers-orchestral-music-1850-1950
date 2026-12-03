@@ -1,16 +1,16 @@
 import {ReadOnPopup} from './ReadOnPopup';
-import {AudioLoadingLabel} from './AudioLoadingLabel';
+
 import React, { useState, useRef } from 'react';
 import { BookOpen, Volume2, ZoomIn, PenLine, ArrowLeft, ArrowUp, X, Quote, Newspaper, Music } from 'lucide-react';
 import { QuaversIcon } from './QuaversIcon';
 import { HolePunchMargin } from './HolePunchMargin';
 import { ListenToItAllLink } from './ListenToItAllLink';
-import { FramedYouTubePlayer, scrollToYouTubePlayer } from './FramedYouTubePlayer';
+import {ArchiveAudioPlayer} from './ArchiveAudioPlayer';
 import { ArchivalImageModal } from './ArchivalImageModal';
-import { useYouTubeWorkPlayer } from '../utils/youtubePlayer';
+import {useArchiveWorkPlayer} from '../utils/useArchiveWorkPlayer';
 
-const SPEER_RHAPSODY_YT_VIDEO_ID = 'YaoSnd5XOdY';
-const SPEER_NOCTURNE_YT_VIDEO_ID = 'oLGJG2fb7fw';
+
+
 
 interface WilliamSpeerPostProps {
   onBack?: () => void;
@@ -21,14 +21,8 @@ export const WilliamSpeerPost: React.FC<WilliamSpeerPostProps> = ({ onBack, isFe
   const [activeImageModal, setActiveImageModal] = useState<string | null>(null);
   const [showHartPopup, setShowHartPopup] = useState<boolean>(false);
   const [showObituaryPopup, setShowObituaryPopup] = useState<boolean>(false);
-  const pauseNocturneRef = useRef<() => void>(() => {});
-  const rhapsodyPlayer = useYouTubeWorkPlayer(SPEER_RHAPSODY_YT_VIDEO_ID, () => {
-    pauseNocturneRef.current();
-  });
-  const nocturnePlayer = useYouTubeWorkPlayer(SPEER_NOCTURNE_YT_VIDEO_ID, () => {
-    rhapsodyPlayer.pause();
-  });
-  pauseNocturneRef.current = nocturnePlayer.pause;
+  const rhapsodyPlayer = useArchiveWorkPlayer();
+  const nocturnePlayer = useArchiveWorkPlayer();
 
   const seekRhapsodyAudio = (seconds: number) => {
     rhapsodyPlayer.seekWithFade(seconds);
@@ -62,26 +56,8 @@ export const WilliamSpeerPost: React.FC<WilliamSpeerPostProps> = ({ onBack, isFe
             William Henry Speer (1863–1937)
           </h1>
         </header>
-<div className="w-full space-y-8 text-left"><FramedYouTubePlayer
-              player={rhapsodyPlayer}
-              iframeId="speer-rhapsody-youtube-player"
-              title="William Speer - Rhapsody in Eb"
-              caption={
-                <>
-                  William Henry Speer — <em>Rhapsody in E&#9837;</em>
-                </>
-              }
-            />
-<FramedYouTubePlayer
-              player={nocturnePlayer}
-              iframeId="speer-nocturne-youtube-player"
-              title="William Speer - Nocturne"
-              caption={
-                <>
-                  William Henry Speer — <em>Nocturne for strings</em>
-                </>
-              }
-            />
+<div className="w-full space-y-8 text-left"><ArchiveAudioPlayer title="Rhapsody in E-flat" src="https://archive.org/download/william-henry-speer-rhapsody-in-eb/William%20Henry%20Speer%20Rhapsody%20in%20Eb.mp3" audioRef={rhapsodyPlayer.audioRef} id="speer-rhapsody-audio-player" showBack/>
+<ArchiveAudioPlayer title="Nocturne for strings" src="https://archive.org/download/william-henry-speer-nocturne/William%20Henry%20Speer%20Nocturne.mp3" audioRef={nocturnePlayer.audioRef} id="speer-nocturne-audio-player"/>
 
             </div>
 <ReadOnPopup id="williamspeerpost">

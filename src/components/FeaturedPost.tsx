@@ -1,16 +1,16 @@
 import {returnToPlayerArrow} from '../utils/returnToPlayerArrow';
 import {createPortal} from 'react-dom';
-import {AudioLoadingLabel} from './AudioLoadingLabel';
+
 import React, { useState, useRef, useEffect } from 'react';
 import { ZoomIn, Calendar, X, ArrowUp, Volume2, BookOpen, PenLine, Play, Newspaper, Music } from 'lucide-react';
 import { QuaversIcon } from './QuaversIcon';
 import { HolePunchMargin } from './HolePunchMargin';
 import { ListenToItAllLink } from './ListenToItAllLink';
-import { FramedYouTubePlayer, scrollToYouTubePlayer } from './FramedYouTubePlayer';
+import {ArchiveAudioPlayer} from './ArchiveAudioPlayer';
 import { ArchivalImageModal } from './ArchivalImageModal';
-import { useYouTubeWorkPlayer } from '../utils/youtubePlayer';
+import {useArchiveWorkPlayer} from '../utils/useArchiveWorkPlayer';
 
-const MACFARREN_YT_VIDEO_ID = 'bMRjgkb7tpM';
+
 
 export const FeaturedPost: React.FC = () => {
   const [readOnOpen,setReadOnOpen]=useState(false);
@@ -33,7 +33,7 @@ export const FeaturedPost: React.FC = () => {
     window.addEventListener('keydown',keydown);return()=>{window.clearTimeout(focusTimer);document.body.style.overflow=previous;window.removeEventListener('keydown',keydown);readOnTrigger.current?.focus({preventScroll:true});};
   },[readOnOpen,activeImageModal,showDatesPopup,showReviewsPopup]);
   const jumpTimeoutRef = useRef<NodeJS.Timeout | null>(null);
-  const symphonyPlayer = useYouTubeWorkPlayer(MACFARREN_YT_VIDEO_ID);
+  const symphonyPlayer = useArchiveWorkPlayer();
 useEffect(() => {
     return () => {
       if (jumpTimeoutRef.current) {
@@ -51,9 +51,9 @@ useEffect(() => {
 
   const movementJumps = [
     { label: '1st mov', title: 'I. Allegro assai', timeStr: '00:00', time: 0 },
-    { label: '2nd mov', title: 'II. Andante poco Allegretto', timeStr: '09:31', time: 571.0 },
-    { label: '3rd mov', title: 'III. Scherzo', timeStr: '16:55', time: 1015.5 },
-    { label: '4th mov', title: 'IV. Allegro con Maesta', timeStr: '20:27', time: 1227.0 },
+    { label: '2nd mov', title: 'II. Andante poco Allegretto', timeStr: '09:39', time: 579.6420416666666 },
+    { label: '3rd mov', title: 'III. Scherzo', timeStr: '17:13', time: 1033.8963333333334 },
+    { label: '4th mov', title: 'IV. Allegro con Maesta', timeStr: '20:52', time: 1252.4216458333333 },
   ];
 
   const handleJumpToMovement = (time: number, label: string) => {
@@ -88,17 +88,8 @@ useEffect(() => {
         </header>
 
 <div className="w-full text-left">
-              {/* Embedded YouTube Recording */}
-              <FramedYouTubePlayer
-                player={symphonyPlayer}
-                iframeId="macfarren-symphony-youtube-player"
-                title="Walter Macfarren - Symphony in B flat major"
-                caption={
-                  <>
-                    Walter Macfarren — <em>Symphony in B&#9837;</em> (1879)
-                  </>
-                }
-              />
+              {/* Internet Archive recording */}
+              <ArchiveAudioPlayer title="Symphony in B-flat major (1879)" src="https://archive.org/download/macfarren-symphony/Macfarren%20Symphony.mp3" audioRef={symphonyPlayer.audioRef} id="macfarren-symphony-audio-player" showBack/>
 
               {/* Quick Movement Jump Buttons Bar under Audio */}
               <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
@@ -260,7 +251,7 @@ useEffect(() => {
               <div>
                 <button
                   type="button"
-                  onClick={() => handleJumpToMovement(571.0, '2nd mov')}
+                  onClick={() => handleJumpToMovement(579.6420416666666, '2nd mov')}
                   className="font-bold text-stone-900 hover:text-amber-900 transition-colors cursor-pointer text-left font-serif text-lg sm:text-xl flex items-baseline flex-wrap gap-y-1"
                   title="Jump to 2nd movement in audio player"
                 >
@@ -272,7 +263,7 @@ useEffect(() => {
                   </span>
                   <span>Andante poco Allegretto</span>{' '}
                   <span className="font-mono text-[0.78em] text-amber-900 font-semibold align-baseline ml-1.5">
-                    (09:31)
+                    (09:39)
                   </span>
                 </button>
                 <p className="mt-1 text-stone-900 font-normal leading-relaxed m-0">
@@ -283,7 +274,7 @@ useEffect(() => {
               <div>
                 <button
                   type="button"
-                  onClick={() => handleJumpToMovement(1015.5, '3rd mov')}
+                  onClick={() => handleJumpToMovement(1033.8963333333334, '3rd mov')}
                   className="font-bold text-stone-900 hover:text-amber-900 transition-colors cursor-pointer text-left font-serif text-lg sm:text-xl flex items-baseline flex-wrap gap-y-1"
                   title="Jump to 3rd movement in audio player"
                 >
@@ -295,7 +286,7 @@ useEffect(() => {
                   </span>
                   <span>Scherzo &ndash; Allegretto Leggiero</span>{' '}
                   <span className="font-mono text-[0.78em] text-amber-900 font-semibold align-baseline ml-1.5">
-                    (16:55)
+                    (17:13)
                   </span>
                 </button>
                 <p className="mt-1 text-stone-900 font-normal leading-relaxed m-0">
@@ -306,7 +297,7 @@ useEffect(() => {
               <div>
                 <button
                   type="button"
-                  onClick={() => handleJumpToMovement(1227.0, '4th mov')}
+                  onClick={() => handleJumpToMovement(1252.4216458333333, '4th mov')}
                   className="font-bold text-stone-900 hover:text-amber-900 transition-colors cursor-pointer text-left font-serif text-lg sm:text-xl flex items-baseline flex-wrap gap-y-1"
                   title="Jump to 4th movement in audio player"
                 >
@@ -318,7 +309,7 @@ useEffect(() => {
                   </span>
                   <span>Andante Lento: Allegro con Maesta</span>{' '}
                   <span className="font-mono text-[0.78em] text-amber-900 font-semibold align-baseline ml-1.5">
-                    (20:27)
+                    (20:52)
                   </span>
                 </button>
                 <p className="mt-1 text-stone-900 font-normal leading-relaxed m-0">

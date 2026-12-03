@@ -1,15 +1,15 @@
 import {ReadOnPopup} from './ReadOnPopup';
-import {AudioLoadingLabel} from './AudioLoadingLabel';
+
 import React, { useState } from 'react';
 import { ArchivalImageModal } from './ArchivalImageModal';
 import { ArrowUp, ZoomIn, X, ArrowLeft, Volume2, BookOpen, PenLine, Play, Quote, Music } from 'lucide-react';
 import { QuaversIcon } from './QuaversIcon';
 import { HolePunchMargin } from './HolePunchMargin';
 import { ListenToItAllLink } from './ListenToItAllLink';
-import { FramedYouTubePlayer, scrollToYouTubePlayer } from './FramedYouTubePlayer';
-import { useYouTubeWorkPlayer } from '../utils/youtubePlayer';
+import {ArchiveAudioPlayer} from './ArchiveAudioPlayer';
+import {useArchiveWorkPlayer} from '../utils/useArchiveWorkPlayer';
 
-const WOODS_YT_VIDEO_ID = 'ycqz2UDNdq0';
+
 
 interface GressenhallMovement {
   num: string;
@@ -21,9 +21,9 @@ interface GressenhallMovement {
 
 const GRESSENHALL_MOVEMENTS: GressenhallMovement[] = [
   { num: '1', title: 'Preamble', label: '1. Preamble', time: 0, timeStr: '00:00' },
-  { num: '2', title: 'A Norfolk Folk Tune', label: '2. A Norfolk Folk Tune', time: 124, timeStr: '02:04' },
-  { num: '3', title: 'Slow Air', label: '3. Slow Air', time: 305, timeStr: '05:05' },
-  { num: '4', title: 'Jig and Finale', label: '4. Jig and Finale', time: 533, timeStr: '08:53' }
+  { num: '2', title: 'A Norfolk Folk Tune', label: '2. A Norfolk Folk Tune', time: 125.25714583333334, timeStr: '02:05' },
+  { num: '3', title: 'Slow Air', label: '3. Slow Air', time: 306.4424583333333, timeStr: '05:06' },
+  { num: '4', title: 'Jig and Finale', label: '4. Jig and Finale', time: 534.0734791666666, timeStr: '08:54' }
 ];
 
 interface CunninghamWoodsPostProps {
@@ -39,7 +39,7 @@ export const CunninghamWoodsPost: React.FC<CunninghamWoodsPostProps> = ({
   const [showVillageOrganistPopup, setShowVillageOrganistPopup] = useState<boolean>(false);
   const [showBackgroundPopup, setShowBackgroundPopup] = useState<boolean>(false);
   const [activeMovement, setActiveMovement] = useState<string | null>(null);
-  const gressenhallPlayer = useYouTubeWorkPlayer(WOODS_YT_VIDEO_ID);
+  const gressenhallPlayer = useArchiveWorkPlayer();
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
@@ -78,16 +78,7 @@ export const CunninghamWoodsPost: React.FC<CunninghamWoodsPostProps> = ({
             Francis Cunningham Woods (1862–1929)
           </h1>
         </header>
-<div className="w-full space-y-8 text-left"><FramedYouTubePlayer
-              player={gressenhallPlayer}
-              iframeId="woods-gressenhall-youtube-player"
-              title="Francis Cunningham Woods - The Gressenhall Suite for strings (1915)"
-              caption={
-                <>
-                  Francis Cunningham Woods — <em>The Gressenhall Suite for strings</em> (1915)
-                </>
-              }
-            />
+<div className="w-full space-y-8 text-left"><ArchiveAudioPlayer title="Gressenhall Suite (1915)" src="https://archive.org/download/francis-cunningham-woods-gressenhall-suite/Francis%20Cunningham%20Woods%20Gressenhall%20Suite.mp3" audioRef={gressenhallPlayer.audioRef} id="woods-gressenhall-audio-player" showBack/>
 
             {/* Quick Movement Jump Buttons Bar under Audio */}
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
@@ -265,25 +256,25 @@ export const CunninghamWoodsPost: React.FC<CunninghamWoodsPostProps> = ({
               <div>
                 <button
                   type="button"
-                  onClick={() => handleJumpToMovement(124, 'A Norfolk Folk Tune')}
+                  onClick={() => handleJumpToMovement(125.25714583333334, 'A Norfolk Folk Tune')}
                   className="font-bold text-stone-900 hover:text-amber-900 transition-colors cursor-pointer text-left font-serif text-lg sm:text-xl flex items-baseline flex-wrap gap-y-1"
                   title="Jump to 2nd movement in audio player"
                 >
                   <span className="mr-2.5 text-amber-950 font-serif font-bold select-none">II</span>
                   <span>A Norfolk Folk Tune</span>{' '}
                   <span className="font-mono text-[0.78em] text-amber-900 font-semibold align-baseline ml-1.5">
-                    (02:04)
+                    (02:05)
                   </span>
                 </button>
                 <p className="mt-1 text-stone-900 font-normal leading-relaxed m-0">
                   A lively miniature scherzo and trio in 6/8 time. This opening tune is the &ldquo;Gressingham&rdquo; connection. The trio is in the relative minor key{' '}
                   <button
                     type="button"
-                    onClick={() => seekAudio(202)}
+                    onClick={() => seekAudio(203.2571458333333)}
                     className="font-mono text-[0.78em] text-amber-900 hover:text-amber-950 font-semibold transition-colors cursor-pointer align-baseline"
-                    title="Jump to 03:22 in audio player"
+                    title="Jump to 03:23 in audio player"
                   >
-                    (03:22)
+                    (03:23)
                   </button>{' '}
                   and makes for a stark contrast to the outer dancelike music.
                 </p>
@@ -292,25 +283,25 @@ export const CunninghamWoodsPost: React.FC<CunninghamWoodsPostProps> = ({
               <div>
                 <button
                   type="button"
-                  onClick={() => handleJumpToMovement(305, 'Slow Air')}
+                  onClick={() => handleJumpToMovement(306.4424583333333, 'Slow Air')}
                   className="font-bold text-stone-900 hover:text-amber-900 transition-colors cursor-pointer text-left font-serif text-lg sm:text-xl flex items-baseline flex-wrap gap-y-1"
                   title="Jump to 3rd movement in audio player"
                 >
                   <span className="mr-2.5 text-amber-950 font-serif font-bold select-none">III</span>
                   <span>Slow Air</span>{' '}
                   <span className="font-mono text-[0.78em] text-amber-900 font-semibold align-baseline ml-1.5">
-                    (05:05)
+                    (05:06)
                   </span>
                 </button>
                 <p className="mt-1 text-stone-900 font-normal leading-relaxed m-0">
                   The Slow Air marked <em>Andante Doloroso</em> is at the core of the suite. Moments of melancholy and yearning especially in the central part where the 2nd violins have a sighing duplet figure{' '}
                   <button
                     type="button"
-                    onClick={() => seekAudio(386)}
+                    onClick={() => seekAudio(387.4424583333333)}
                     className="font-mono text-[0.78em] text-amber-900 hover:text-amber-950 font-semibold transition-colors cursor-pointer align-baseline"
-                    title="Jump to 06:26 in audio player"
+                    title="Jump to 06:27 in audio player"
                   >
-                    (06:26)
+                    (06:27)
                   </button>{' '}
                   surely showing the more serious, profound side of the composer.
                 </p>
@@ -319,25 +310,25 @@ export const CunninghamWoodsPost: React.FC<CunninghamWoodsPostProps> = ({
               <div>
                 <button
                   type="button"
-                  onClick={() => handleJumpToMovement(533, 'Jig and Finale')}
+                  onClick={() => handleJumpToMovement(534.0734791666666, 'Jig and Finale')}
                   className="font-bold text-stone-900 hover:text-amber-900 transition-colors cursor-pointer text-left font-serif text-lg sm:text-xl flex items-baseline flex-wrap gap-y-1"
                   title="Jump to 4th movement in audio player"
                 >
                   <span className="mr-2.5 text-amber-950 font-serif font-bold select-none">IV</span>
                   <span>Jig and Finale</span>{' '}
                   <span className="font-mono text-[0.78em] text-amber-900 font-semibold align-baseline ml-1.5">
-                    (08:53)
+                    (08:54)
                   </span>
                 </button>
                 <p className="mt-1 text-stone-900 font-normal leading-relaxed m-0">
                   Another 6/8 dance but note section marked as &ldquo;Ward the Pirate&rdquo;{' '}
                   <button
                     type="button"
-                    onClick={() => seekAudio(571)}
+                    onClick={() => seekAudio(572.0734791666666)}
                     className="font-mono text-[0.78em] text-amber-900 hover:text-amber-950 font-semibold transition-colors cursor-pointer align-baseline"
-                    title="Jump to 09:31 in audio player"
+                    title="Jump to 09:32 in audio player"
                   >
-                    (09:31)
+                    (09:32)
                   </button>
                   . This is a traditional Norfolk folk song, also known as &ldquo;Captain Ward and the Rainbow&rdquo;. One documented tune was sung by James Carter in King&rsquo;s Lynn on 9th January 1905, collected by Ralph Vaughan Williams.
                 </p>

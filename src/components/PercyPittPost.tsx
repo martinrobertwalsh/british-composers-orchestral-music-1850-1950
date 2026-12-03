@@ -1,15 +1,15 @@
 import {ReadOnPopup} from './ReadOnPopup';
-import {AudioLoadingLabel} from './AudioLoadingLabel';
+
 import React, { useState } from 'react';
 import { X, BookOpen, Mail, Newspaper, ArrowUp, ArrowLeft, Volume2, ZoomIn, PenLine, Music } from 'lucide-react';
 import { QuaversIcon } from './QuaversIcon';
 import { HolePunchMargin } from './HolePunchMargin';
 import { ListenToItAllLink } from './ListenToItAllLink';
-import { FramedYouTubePlayer, scrollToYouTubePlayer } from './FramedYouTubePlayer';
+import {ArchiveAudioPlayer} from './ArchiveAudioPlayer';
 import { ArchivalImageModal } from './ArchivalImageModal';
-import { useYouTubeWorkPlayer } from '../utils/youtubePlayer';
+import {useArchiveWorkPlayer} from '../utils/useArchiveWorkPlayer';
 
-const PITT_YT_VIDEO_ID = '-6HZxgXJLDI';
+
 
 interface PercyPittPostProps {
   onBack?: () => void;
@@ -22,7 +22,7 @@ export const PercyPittPost: React.FC<PercyPittPostProps> = ({
 }) => {
   const [activeContentModal, setActiveContentModal] = useState<'letters' | 'reviews' | null>(null);
   const [activeImageModal, setActiveImageModal] = useState<string | null>(null);
-  const coronationPlayer = useYouTubeWorkPlayer(PITT_YT_VIDEO_ID);
+  const coronationPlayer = useArchiveWorkPlayer();
 
   const seekAudio = (seconds: number) => {
     coronationPlayer.seekWithFade(seconds);
@@ -52,16 +52,7 @@ export const PercyPittPost: React.FC<PercyPittPostProps> = ({
             Percy Pitt (1869-1932)
           </h1>
         </header>
-<div className="w-full space-y-8 text-left"><FramedYouTubePlayer
-              player={coronationPlayer}
-              iframeId="pitt-coronation-march-youtube-player"
-              title="Percy Pitt - Coronation March"
-              caption={
-                <>
-                  Percy Pitt — <em>Coronation March</em> (1896)
-                </>
-              }
-            />
+<div className="w-full space-y-8 text-left"><ArchiveAudioPlayer title="Coronation March (1896)" src="https://archive.org/download/pitt-coronation-march/Pitt%20Coronation%20March.mp3" audioRef={coronationPlayer.audioRef} id="pitt-coronation-march-audio-player" showBack/>
 
             </div>
 <ReadOnPopup id="percypittpost">
@@ -143,7 +134,7 @@ export const PercyPittPost: React.FC<PercyPittPostProps> = ({
               Despite being given the title &ldquo;Coronation March&rdquo; this work was written specifically for Queen Victoria’s Diamond Jubilee in 1897. Bizarrely it was first performed in the previous year, 1896, in a Prom concert at the Queens Hall under Henry Wood. It was Pitt&apos;s first work for a full orchestra written at the age of twenty-six.
             </p>
 
-            {/* Embedded YouTube Recording */}
+            {/* Internet Archive recording */}
             
           </div>
 
