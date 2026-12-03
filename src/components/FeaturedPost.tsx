@@ -131,15 +131,7 @@ useEffect(() => {
 
             <p>
               Walter’s distinction lay particularly in piano teaching, performing and editing. He taught at the Academy from 1846 to 1903, and his pupils included Tobias Matthay and Henry Wood. Rather than simply being an overlooked younger brother, Walter was a respected musician and a fairly prolific composer. Sadly the majority of his orchestral music is lost to us; fortunately his{' '}
-              <button
-                type="button"
-                onClick={() => scrollToSection('macfarren-score-samples')}
-                className="text-[#B8860B] hover:text-[#D4AF37] font-bold transition-all cursor-pointer no-underline"
-                title="Jump down to Symphony in B flat work page"
-              >
-                Symphony in Bb
-              </button>{' '}
-              has been rediscovered.
+              Symphony in Bb has been rediscovered.
             </p>
           </div>
         </section>
