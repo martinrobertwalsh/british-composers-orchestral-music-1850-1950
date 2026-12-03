@@ -28,8 +28,7 @@ export function ArchiveAudioPlayer({className='',title,src,movements=[],showBack
   {showBack&&<><button type="button" aria-label="Composer index" className="player-composer-return inline-flex items-center gap-3 font-serif text-black cursor-pointer" onClick={()=>window.dispatchEvent(new CustomEvent('fc-composer-index'))}><span aria-hidden="true" className="composer-index-symbol">𝄞 ←</span><span>Composer index</span></button><ComposerShareLink/></>}
   <PlayerHeading title={title} source={src}/>
   <div className="rounded-lg border border-[#b08a36] bg-white p-3">
-   <div className="font-serif text-base leading-5 tracking-wider text-amber-900 mb-1">AUDIO REALISATION ♫</div>
-   <audio ref={audio} src={src} preload="metadata" controls aria-label={title} className="block w-full h-[42px] mt-1.5" onPlay={()=>pauseOtherAudios(audio.current)} onPlaying={()=>setLoading(false)} onWaiting={()=>setLoading(true)} onPause={()=>setLoading(false)} onEnded={()=>setLoading(false)} onError={()=>{setLoading(false);setError('Recording unavailable. Please try again shortly.');}}/>
+   <audio ref={audio} src={src} preload="metadata" controls aria-label={title} className="block w-full h-[42px]" onPlay={()=>pauseOtherAudios(audio.current)} onPlaying={()=>setLoading(false)} onWaiting={()=>setLoading(true)} onPause={()=>setLoading(false)} onEnded={()=>setLoading(false)} onError={()=>{setLoading(false);setError('Recording unavailable. Please try again shortly.');}}/>
    {loading&&<p role="status" className="mt-2 text-xs text-amber-900">Loading audio…</p>}
    {sample&&<p className="mt-2 font-serif text-sm tracking-wider text-amber-900">SAMPLE ONLY</p>}
    {error&&<p role="alert" className="mt-2 text-sm text-amber-900">{error} <button type="button" onClick={start} className="underline cursor-pointer">Retry</button></p>}
