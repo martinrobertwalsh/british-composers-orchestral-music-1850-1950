@@ -1,9 +1,8 @@
 import {AudioLoadingLabel} from './AudioLoadingLabel';
 import React, { useState } from 'react';
 import { ArchivalImageModal } from './ArchivalImageModal';
-import { Volume2, ArrowUp, ZoomIn, X, ArrowLeft, BookOpen, PenLine } from 'lucide-react';
+import { Volume2, ArrowUp, ZoomIn, X, ArrowLeft } from 'lucide-react';
 import { QuaversIcon } from './QuaversIcon';
-import { HolePunchMargin } from './HolePunchMargin';
 import { ListenToItAllLink } from './ListenToItAllLink';
 import { FramedYouTubePlayer, scrollToYouTubePlayer } from './FramedYouTubePlayer';
 import { useYouTubeWorkPlayer } from '../utils/youtubePlayer';
@@ -145,28 +144,14 @@ export const WilliamGeorgeCusinsPost: React.FC<WilliamGeorgeCusinsPostProps> = (
               It tells the story of Gilliatt, a solitary fisherman on the Isle of Guernsey, who falls in love with Deruchette, the niece of wealthy shipowner Lethierry. When Lethierry&rsquo;s steamship, the <em>Durande</em>, is wrecked, Deruchette promises to marry whoever can salvage the ship&rsquo;s engine. Gilliatt, driven by his love for her, undertakes the dangerous task, battling the sea and his own inner demons, only to discover that Deruchette&rsquo;s affections have unknowingly shifted to the new rector, Caudray. Despite this, Gilliatt selflessly ensures their happiness, ultimately sacrificing himself to the sea.
             </p>
 
-            {/* Section Heading: Some notes in passing ... */}
+            {/* Section Heading: Work overview */}
             <div className="flex items-center gap-2.5 pt-2">
-              <h3 className="font-serif italic text-xl sm:text-2xl font-bold text-amber-950 tracking-tight">
-                Some notes in passing ...
+              <h3 className="font-serif text-xl sm:text-2xl font-bold text-amber-950 tracking-tight">
+                Work overview
               </h3>
-              <span className="inline-flex items-center text-amber-900" aria-label="Book with pen">
-                <BookOpen className="w-5 h-5 text-amber-900" />
-                <PenLine className="w-4 h-4 text-amber-800 -ml-1" />
-              </span>
             </div>
 
-            {/* Notes on White Paper with Hole-Punched Left Margin */}
-            <div className="my-5 relative bg-white border border-stone-300 rounded-md shadow-sm font-serif font-normal text-stone-900 text-lg sm:text-xl leading-relaxed pl-12 sm:pl-16 pr-5 sm:pr-7 py-5 sm:py-6 space-y-4 text-left overflow-hidden">
-              {/* Hole Punches in Left Margin */}
-              <HolePunchMargin />
-
-              {/* Vertical Brown Margin Line */}
-              <div
-                className="absolute left-8 sm:left-10 -top-1 -bottom-1 w-[1.5px] bg-amber-800/40 pointer-events-none"
-                aria-hidden="true"
-              />
-
+            <div className="my-5 font-serif font-normal text-stone-900 text-lg sm:text-xl leading-relaxed space-y-4 text-left">
               <p className="text-left m-0">
                 A barren, lifeless landscape is revealed{' '}
                 <button

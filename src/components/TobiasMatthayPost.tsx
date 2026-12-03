@@ -1,9 +1,8 @@
 import {ReadOnPopup} from './ReadOnPopup';
 
 import React, { useState } from 'react';
-import { Volume2, ArrowUp, ZoomIn, X, BookOpen, PenLine, Newspaper, Music } from 'lucide-react';
+import { Volume2, ArrowUp, ZoomIn, X, Newspaper, Music } from 'lucide-react';
 import { QuaversIcon } from './QuaversIcon';
-import { HolePunchMargin } from './HolePunchMargin';
 import { ListenToItAllLink } from './ListenToItAllLink';
 import {ArchiveAudioPlayer} from './ArchiveAudioPlayer';
 import { ArchivalImageModal } from './ArchivalImageModal';
@@ -130,31 +129,16 @@ export const TobiasMatthayPost: React.FC = () => {
               Matthay provided his own highly detailed program notes for <em>In May</em> as follows:
             </p>
 
-            {/* Section Heading above Brown Accent Line */}
             <div className="flex flex-wrap items-center gap-2.5 pt-2">
-              <h3 className="font-serif italic text-xl sm:text-2xl font-bold text-amber-950 tracking-tight">
-                Some notes in passing ...
+              <h3 className="font-serif text-xl sm:text-2xl font-bold text-amber-950 tracking-tight">
+                Work overview
               </h3>
-              <span className="inline-flex items-center text-amber-900" aria-label="Book with pen">
-                <BookOpen className="w-5 h-5 text-amber-900" />
-                <PenLine className="w-4 h-4 text-amber-800 -ml-1" />
-              </span>
               <span className="font-serif italic text-base sm:text-lg text-amber-900 font-medium">
                 As penned by Matthay himself
               </span>
             </div>
 
-            {/* Notes on White Paper with Hole-Punched Left Margin */}
-            <div className="my-5 relative bg-white border border-stone-300 rounded-md shadow-sm font-serif font-normal text-stone-900 text-lg sm:text-xl leading-relaxed pl-12 sm:pl-16 pr-5 sm:pr-7 py-5 sm:py-6 space-y-5 text-left overflow-hidden">
-              {/* Hole Punches in Left Margin */}
-              <HolePunchMargin />
-
-              {/* Vertical Brown Margin Line - feinter and reaching all the way to top & bottom */}
-              <div
-                className="absolute left-8 sm:left-10 -top-1 -bottom-1 w-[1.5px] bg-amber-800/40 pointer-events-none"
-                aria-hidden="true"
-              />
-
+            <div className="my-5 font-serif font-normal text-stone-900 text-lg sm:text-xl leading-relaxed space-y-5 text-left">
               <p className="text-left m-0">
                 The work opens with a slow Introduction: a mysterious short phrase in the wood wind leads to a &ldquo;Motto&rdquo; (or call), enunciated by the horns. This &ldquo;Motto&rdquo; gradually increases in vehemence, while a long drawn-out phrase appears against it in the wood wind; this should be noted, as it forms a slow presentiment of the quick first subject of the movement which follows. The slight climax reached herewith then gradually subsides, and a recitativo-like horn passage then leads into the first subject of the Allegro{' '}
                 <button
