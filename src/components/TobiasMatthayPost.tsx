@@ -1,20 +1,20 @@
 import {ReadOnPopup} from './ReadOnPopup';
-
+import {AudioLoadingLabel} from './AudioLoadingLabel';
 import React, { useState } from 'react';
 import { Volume2, ArrowUp, ZoomIn, X, BookOpen, PenLine, Newspaper, Music } from 'lucide-react';
 import { QuaversIcon } from './QuaversIcon';
 import { HolePunchMargin } from './HolePunchMargin';
 import { ListenToItAllLink } from './ListenToItAllLink';
-import {ArchiveAudioPlayer} from './ArchiveAudioPlayer';
+import { FramedYouTubePlayer, scrollToYouTubePlayer } from './FramedYouTubePlayer';
 import { ArchivalImageModal } from './ArchivalImageModal';
-import {useArchiveWorkPlayer} from '../utils/useArchiveWorkPlayer';
+import { useYouTubeWorkPlayer } from '../utils/youtubePlayer';
 
-
+const MATTHAY_YT_VIDEO_ID = '40F3rR1Oa3g';
 
 export const TobiasMatthayPost: React.FC = () => {
   const [activeImageModal, setActiveImageModal] = useState<string | null>(null);
   const [showReviewsModal, setShowReviewsModal] = useState(false);
-  const inMayPlayer = useArchiveWorkPlayer();
+  const inMayPlayer = useYouTubeWorkPlayer(MATTHAY_YT_VIDEO_ID);
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
@@ -37,7 +37,16 @@ export const TobiasMatthayPost: React.FC = () => {
             Tobias Matthay (1858–1945)
           </h1>
         </header>
-<div className="w-full space-y-8 text-left"><ArchiveAudioPlayer title="In May — Symphonic Overture (1883)" src="https://archive.org/download/matthay-in-may/Matthay%20In%20May.mp3" audioRef={inMayPlayer.audioRef} id="matthay-in-may-audio-player" showBack/>
+<div className="w-full space-y-8 text-left"><FramedYouTubePlayer
+              player={inMayPlayer}
+              iframeId="matthay-in-may-youtube-player"
+              title="Tobias Matthay - In May, Symphonic Overture (1883)"
+              caption={
+                <>
+                  Tobias Matthay — <em>In May</em>, Symphonic Overture (1883)
+                </>
+              }
+            />
 
             </div>
 <ReadOnPopup id="tobiasmatthaypost">
@@ -124,7 +133,7 @@ export const TobiasMatthayPost: React.FC = () => {
               Among these early orchestral works, his symphonic overture <em>In May</em> (1883) was a significant achievement. Awarded second prize in a Philharmonic Society competition, the work had to wait nearly two decades for its public unveiling, when Dan Godfrey championed it at the Bournemouth Winter Gardens in November 1902 with the Bournemouth Symphony Orchestra.
             </p>
 
-            {/* Internet Archive recording */}
+            {/* Embedded YouTube Recording */}
             
           </div>
 
