@@ -71,18 +71,6 @@ export const NormanONeillPost: React.FC<NormanONeillPostProps> = ({ onBack }) =>
             <p>
               Delius was usually a visitor to O&apos;Neill&apos;s home, Pembroke Villas, on his occasional trips to England, and in December 1907 Norman made the first of his visits to Delius&rsquo;s home at Grez-sur-Loing. When Delius came again in June 1909 for the first complete performance of <em>A Mass of Life</em> he stayed with the O&rsquo;Neills, and in July Norman went on a walking holiday with Delius in the Black Forest. Much later it was O&rsquo;Neill who persuaded Delius to allow James Gunn to paint him, resulting in the familiar portrait of the blind and paralysed composer in his last years.
             </p>
-            <p className="pt-1 text-base sm:text-lg">
-              <a
-                href="https://www.normanoneill.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-amber-900 hover:text-amber-950 no-underline font-medium transition-colors"
-              >
-                <span>See very comprehensive website on O&rsquo;Neill</span>
-                <ExternalLink className="w-4 h-4 shrink-0" />
-              </a>
-            </p>
-
             <div className="my-6 flex justify-center">
               <button
                 type="button"
@@ -93,6 +81,18 @@ export const NormanONeillPost: React.FC<NormanONeillPostProps> = ({ onBack }) =>
                 <span>Letter to O&rsquo;Neill from Delius</span>
               </button>
             </div>
+
+            <p className="text-left text-base sm:text-lg">
+              <a
+                href="https://www.normanoneill.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-amber-900 hover:text-amber-950 no-underline font-medium transition-colors"
+              >
+                <span>See very comprehensive website on O&rsquo;Neill</span>
+                <ExternalLink className="w-4 h-4 shrink-0" />
+              </a>
+            </p>
           </div>
         </section>
 
