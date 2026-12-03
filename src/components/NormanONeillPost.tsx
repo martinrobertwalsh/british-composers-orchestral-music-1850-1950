@@ -380,6 +380,7 @@ export const NormanONeillPost: React.FC<NormanONeillPostProps> = ({ onBack }) =>
         {/* Contemporary Reviews Popup Dialog */}
 
 </ReadOnPopup>
+        <p className="mt-4 max-w-md text-left font-serif text-base italic text-stone-800">I am grateful to <strong>Katherine Jessel</strong>, Norman O&rsquo;Neill&rsquo;s granddaughter, for permission to create and share realisations of his music.</p>
       </div>
     </article>
   );
