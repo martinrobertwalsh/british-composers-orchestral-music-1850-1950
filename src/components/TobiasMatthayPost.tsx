@@ -13,7 +13,6 @@ import {useArchiveWorkPlayer} from '../utils/useArchiveWorkPlayer';
 
 export const TobiasMatthayPost: React.FC = () => {
   const [activeImageModal, setActiveImageModal] = useState<string | null>(null);
-  const [showReviewsModal, setShowReviewsModal] = useState(false);
   const inMayPlayer = useArchiveWorkPlayer();
 
   const scrollToSection = (id: string) => {
@@ -104,7 +103,7 @@ export const TobiasMatthayPost: React.FC = () => {
         </section>
 
         {/* Section 2: Work Page — In May (Tone Poem / Symphonic Overture) */}
-        <section id="matthay-in-may-workpage" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
+        <section data-work-about={0} id="matthay-in-may-workpage" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
           <div className="text-center mb-8 pb-6 border-b border-stone-200">
             <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-stone-900 mb-6">
               In May - Symphonic Overture (1883)
@@ -220,83 +219,7 @@ export const TobiasMatthayPost: React.FC = () => {
 
             {/* Contemporary Reviews Pop-up Button */}
             <div className="pt-2 flex justify-center">
-              <button
-                type="button"
-                onClick={() => setShowReviewsModal(true)}
-                className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-amber-50/80 text-amber-900 hover:text-amber-950 border border-stone-300 hover:border-amber-800/60 rounded-md font-serif text-sm sm:text-base font-semibold shadow-2xs transition-colors cursor-pointer no-underline"
-              >
-                <Newspaper className="w-4 h-4 text-amber-900 shrink-0" />
-                <span>Contemporary reviews</span>
-              </button>
-            </div>
-          </div>
-        </section>
-
-        {/* Bottom Navigation Buttons */}
-        <div className="mt-14 pt-8 border-t border-stone-300 flex flex-wrap items-center justify-center gap-3 text-center">
-          <button
-            type="button"
-            onClick={() => window.scrollTo({ top: 350, behavior: 'smooth' })}
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-white hover:bg-stone-100 text-stone-800 border border-stone-300 rounded-lg font-serif text-sm font-semibold shadow-2xs hover:shadow-xs transition-all cursor-pointer"
-          >
-            <ArrowUp className="w-4 h-4 text-amber-900" />
-            <span>Return to top</span>
-          </button>
-
-        </div>
-
-        </ReadOnPopup>
-{/* Image Modal */}
-        {activeImageModal && (
-          <ArchivalImageModal
-            src={activeImageModal}
-            title={
-              activeImageModal.includes('high_marley')
-                ? "Tobias Matthay's Country Residence: 'High Marley', Haslemere"
-                : activeImageModal.includes('matthay_piano_school')
-                ? 'The Tobias Matthay Piano School, Wimpole Street, London'
-                : activeImageModal.includes('image_39994c25')
-                ? 'Score Snippet — In May (Symphonic Overture)'
-                : 'Tobias Matthay (1858–1945)'
-            }
-            alt={
-              activeImageModal.includes('high_marley')
-                ? 'High Marley, Haslemere'
-                : activeImageModal.includes('matthay_piano_school')
-                ? 'Tobias Matthay Piano School'
-                : activeImageModal.includes('image_39994c25')
-                ? 'Score snippet from In May by Tobias Matthay'
-                : 'Tobias Matthay'
-            }
-            onClose={() => setActiveImageModal(null)}
-          />
-        )}
-
-        {/* Contemporary Reviews Modal */}
-        {showReviewsModal && (
-          <div
-            className="fixed inset-0 z-50 bg-stone-950/80 backdrop-blur-xs flex items-center justify-center p-4 cursor-pointer"
-            onClick={() => setShowReviewsModal(false)}
-          >
-            <div
-              className="bg-[#FAF8F5] border-2 border-[#765B37] rounded-lg max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl relative cursor-default overflow-hidden"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="flex items-center justify-between px-5 py-3.5 bg-white border-b border-stone-200 shrink-0">
-                <h3 className="font-serif text-xl sm:text-2xl font-bold text-stone-900">
-                  Contemporary reviews
-                </h3>
-                <button
-                  type="button"
-                  onClick={() => setShowReviewsModal(false)}
-                  className="p-1 rounded hover:bg-stone-100 text-stone-500 hover:text-stone-900 transition-colors cursor-pointer shrink-0"
-                  aria-label="Close"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-
-              <div className="overflow-y-auto p-5 sm:p-6 text-left">
+              <section className="my-6 w-full text-left space-y-3"><h3 className="font-serif text-2xl font-bold">Contemporary reviews</h3><div className="text-left">
                 <div className="space-y-5 font-serif text-stone-800 text-base sm:text-lg leading-relaxed">
                   <p>
                     When Dan Godfrey finally brought the overture before the public at the Bournemouth Winter Gardens in November 1902, the performance drew enthusiastic praise from regional and national critics:
@@ -342,10 +265,53 @@ export const TobiasMatthayPost: React.FC = () => {
                     </footer>
                   </blockquote>
                 </div>
-              </div>
+              </div></section>
             </div>
           </div>
+        </section>
+
+        {/* Bottom Navigation Buttons */}
+        <div className="mt-14 pt-8 border-t border-stone-300 flex flex-wrap items-center justify-center gap-3 text-center">
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 350, behavior: 'smooth' })}
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-white hover:bg-stone-100 text-stone-800 border border-stone-300 rounded-lg font-serif text-sm font-semibold shadow-2xs hover:shadow-xs transition-all cursor-pointer"
+          >
+            <ArrowUp className="w-4 h-4 text-amber-900" />
+            <span>Return to top</span>
+          </button>
+
+        </div>
+
+        </ReadOnPopup>
+{/* Image Modal */}
+        {activeImageModal && (
+          <ArchivalImageModal
+            src={activeImageModal}
+            title={
+              activeImageModal.includes('high_marley')
+                ? "Tobias Matthay's Country Residence: 'High Marley', Haslemere"
+                : activeImageModal.includes('matthay_piano_school')
+                ? 'The Tobias Matthay Piano School, Wimpole Street, London'
+                : activeImageModal.includes('image_39994c25')
+                ? 'Score Snippet — In May (Symphonic Overture)'
+                : 'Tobias Matthay (1858–1945)'
+            }
+            alt={
+              activeImageModal.includes('high_marley')
+                ? 'High Marley, Haslemere'
+                : activeImageModal.includes('matthay_piano_school')
+                ? 'Tobias Matthay Piano School'
+                : activeImageModal.includes('image_39994c25')
+                ? 'Score snippet from In May by Tobias Matthay'
+                : 'Tobias Matthay'
+            }
+            onClose={() => setActiveImageModal(null)}
+          />
         )}
+
+        {/* Contemporary Reviews Modal */}
+
       </div>
     </article>
   );

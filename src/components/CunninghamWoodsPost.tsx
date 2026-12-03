@@ -37,7 +37,6 @@ export const CunninghamWoodsPost: React.FC<CunninghamWoodsPostProps> = ({
 }) => {
   const [activeImageModal, setActiveImageModal] = useState<string | null>(null);
   const [showVillageOrganistPopup, setShowVillageOrganistPopup] = useState<boolean>(false);
-  const [showBackgroundPopup, setShowBackgroundPopup] = useState<boolean>(false);
   const [activeMovement, setActiveMovement] = useState<string | null>(null);
   const gressenhallPlayer = useArchiveWorkPlayer();
 
@@ -175,7 +174,7 @@ export const CunninghamWoodsPost: React.FC<CunninghamWoodsPostProps> = ({
         </section>
 
         {/* Section 3: Work Page — The Gressenhall Suite for strings */}
-        <section id="woods-gressenhall-workpage" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
+        <section data-work-about={0} id="woods-gressenhall-workpage" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
           <div className="text-center mb-8 pb-6 border-b border-stone-200">
             <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-stone-900 mb-5">
               The Gressenhall Suite for strings (1915)
@@ -197,14 +196,23 @@ export const CunninghamWoodsPost: React.FC<CunninghamWoodsPostProps> = ({
 
             {/* Composer's Background Pop-up Button above Player */}
             <div className="mb-6 flex justify-center">
-              <button
-                type="button"
-                onClick={() => setShowBackgroundPopup(true)}
-                className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-amber-50/80 text-amber-900 hover:text-amber-950 border border-stone-300 hover:border-amber-800/60 rounded-md font-serif text-sm sm:text-base font-semibold shadow-2xs transition-colors cursor-pointer no-underline"
-              >
-                <Quote className="w-4 h-4 text-amber-900 shrink-0" />
-                <span>The composer&apos;s background to the suite</span>
-              </button>
+              <section className="my-6 w-full text-left space-y-3"><h3 className="font-serif text-2xl font-bold">Background to the suite</h3><div className="space-y-4 text-left font-serif text-stone-800 text-base sm:text-lg leading-relaxed">
+                <p>
+                  The composer gave some background to the suite:
+                </p>
+
+                <blockquote className="p-5 sm:p-6 bg-white border-l-4 border-amber-800 border-y border-r border-stone-200 rounded-r shadow-xs space-y-4">
+                  <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
+                    &ldquo;Some years ago I was staying at Gressenhall near East Dereham, Norfolk. During my visit I was present at a jolly little dance in the parish room. All accompaniments were played on an accordion by a young fellow who was employed in a flour mill. He played a large number of folk dances &ndash; mainly traditional &ndash; the names of which he did not know. &lsquo;I learnt them from my father,&rsquo; he said.
+                  </p>
+                  <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
+                    One struck me as being a very jolly one and I named it after the village (Gressenhall). A brother of the Squire told me that the words at the commencement of the song, were &ndash; &lsquo;Throw away sorrow, Cast away care! The parish is bound to maintain us.&rsquo;&rdquo;
+                  </p>
+                  <footer className="pt-3 border-t border-stone-200 text-xs font-mono uppercase tracking-widest text-amber-900 font-semibold">
+                    — Francis Cunningham Woods
+                  </footer>
+                </blockquote>
+              </div></section>
             </div>
 
             {/* Embedded YouTube Recording */}
@@ -236,36 +244,26 @@ export const CunninghamWoodsPost: React.FC<CunninghamWoodsPostProps> = ({
               />
 
               <div>
-                <button
-                  type="button"
-                  onClick={() => handleJumpToMovement(0, 'Preamble')}
-                  className="font-bold text-stone-900 hover:text-amber-900 transition-colors cursor-pointer text-left font-serif text-lg sm:text-xl flex items-baseline flex-wrap gap-y-1"
-                  title="Jump to 1st movement in audio player"
-                >
+                <div className="font-bold text-stone-900 text-left font-serif text-lg sm:text-xl flex items-baseline flex-wrap gap-y-1">
                   <span className="mr-2.5 text-amber-950 font-serif font-bold select-none">I</span>
                   <span>Preamble</span>{' '}
                   <span className="font-mono text-[0.78em] text-amber-900 font-semibold align-baseline ml-1.5">
                     (00:00)
                   </span>
-                </button>
+                </div>
                 <p className="mt-1 text-stone-900 font-normal leading-relaxed m-0">
                   A stately opening in a neo-classical Baroque mould &ndash; cellos carry a new melody in the middle part.
                 </p>
               </div>
 
               <div>
-                <button
-                  type="button"
-                  onClick={() => handleJumpToMovement(125.25714583333334, 'A Norfolk Folk Tune')}
-                  className="font-bold text-stone-900 hover:text-amber-900 transition-colors cursor-pointer text-left font-serif text-lg sm:text-xl flex items-baseline flex-wrap gap-y-1"
-                  title="Jump to 2nd movement in audio player"
-                >
+                <div className="font-bold text-stone-900 text-left font-serif text-lg sm:text-xl flex items-baseline flex-wrap gap-y-1">
                   <span className="mr-2.5 text-amber-950 font-serif font-bold select-none">II</span>
                   <span>A Norfolk Folk Tune</span>{' '}
                   <span className="font-mono text-[0.78em] text-amber-900 font-semibold align-baseline ml-1.5">
                     (02:05)
                   </span>
-                </button>
+                </div>
                 <p className="mt-1 text-stone-900 font-normal leading-relaxed m-0">
                   A lively miniature scherzo and trio in 6/8 time. This opening tune is the &ldquo;Gressingham&rdquo; connection. The trio is in the relative minor key{' '}
                   <button
@@ -281,18 +279,13 @@ export const CunninghamWoodsPost: React.FC<CunninghamWoodsPostProps> = ({
               </div>
 
               <div>
-                <button
-                  type="button"
-                  onClick={() => handleJumpToMovement(306.4424583333333, 'Slow Air')}
-                  className="font-bold text-stone-900 hover:text-amber-900 transition-colors cursor-pointer text-left font-serif text-lg sm:text-xl flex items-baseline flex-wrap gap-y-1"
-                  title="Jump to 3rd movement in audio player"
-                >
+                <div className="font-bold text-stone-900 text-left font-serif text-lg sm:text-xl flex items-baseline flex-wrap gap-y-1">
                   <span className="mr-2.5 text-amber-950 font-serif font-bold select-none">III</span>
                   <span>Slow Air</span>{' '}
                   <span className="font-mono text-[0.78em] text-amber-900 font-semibold align-baseline ml-1.5">
                     (05:06)
                   </span>
-                </button>
+                </div>
                 <p className="mt-1 text-stone-900 font-normal leading-relaxed m-0">
                   The Slow Air marked <em>Andante Doloroso</em> is at the core of the suite. Moments of melancholy and yearning especially in the central part where the 2nd violins have a sighing duplet figure{' '}
                   <button
@@ -308,18 +301,13 @@ export const CunninghamWoodsPost: React.FC<CunninghamWoodsPostProps> = ({
               </div>
 
               <div>
-                <button
-                  type="button"
-                  onClick={() => handleJumpToMovement(534.0734791666666, 'Jig and Finale')}
-                  className="font-bold text-stone-900 hover:text-amber-900 transition-colors cursor-pointer text-left font-serif text-lg sm:text-xl flex items-baseline flex-wrap gap-y-1"
-                  title="Jump to 4th movement in audio player"
-                >
+                <div className="font-bold text-stone-900 text-left font-serif text-lg sm:text-xl flex items-baseline flex-wrap gap-y-1">
                   <span className="mr-2.5 text-amber-950 font-serif font-bold select-none">IV</span>
                   <span>Jig and Finale</span>{' '}
                   <span className="font-mono text-[0.78em] text-amber-900 font-semibold align-baseline ml-1.5">
                     (08:54)
                   </span>
-                </button>
+                </div>
                 <p className="mt-1 text-stone-900 font-normal leading-relaxed m-0">
                   Another 6/8 dance but note section marked as &ldquo;Ward the Pirate&rdquo;{' '}
                   <button
@@ -484,49 +472,7 @@ export const CunninghamWoodsPost: React.FC<CunninghamWoodsPostProps> = ({
         )}
 
         {/* Composer's Background Pop-up Modal */}
-        {showBackgroundPopup && (
-          <div
-            className="fixed inset-0 z-50 bg-stone-950/80 backdrop-blur-xs flex items-center justify-center p-4 cursor-pointer"
-            onClick={() => setShowBackgroundPopup(false)}
-          >
-            <div
-              className="bg-[#FAF8F5] border-2 border-[#765B37] rounded-lg max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl relative cursor-default overflow-hidden"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="flex items-center justify-between px-5 py-3.5 bg-white border-b border-stone-200 shrink-0">
-                <h3 className="font-serif text-xl sm:text-2xl font-bold text-stone-900">
-                  Background to the suite
-                </h3>
-                <button
-                  type="button"
-                  onClick={() => setShowBackgroundPopup(false)}
-                  className="p-1 rounded hover:bg-stone-100 text-stone-500 hover:text-stone-900 transition-colors cursor-pointer shrink-0"
-                  aria-label="Close"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
 
-              <div className="overflow-y-auto p-5 sm:p-6 space-y-4 text-left font-serif text-stone-800 text-base sm:text-lg leading-relaxed">
-                <p>
-                  The composer gave some background to the suite:
-                </p>
-
-                <blockquote className="p-5 sm:p-6 bg-white border-l-4 border-amber-800 border-y border-r border-stone-200 rounded-r shadow-xs space-y-4">
-                  <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
-                    &ldquo;Some years ago I was staying at Gressenhall near East Dereham, Norfolk. During my visit I was present at a jolly little dance in the parish room. All accompaniments were played on an accordion by a young fellow who was employed in a flour mill. He played a large number of folk dances &ndash; mainly traditional &ndash; the names of which he did not know. &lsquo;I learnt them from my father,&rsquo; he said.
-                  </p>
-                  <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
-                    One struck me as being a very jolly one and I named it after the village (Gressenhall). A brother of the Squire told me that the words at the commencement of the song, were &ndash; &lsquo;Throw away sorrow, Cast away care! The parish is bound to maintain us.&rsquo;&rdquo;
-                  </p>
-                  <footer className="pt-3 border-t border-stone-200 text-xs font-mono uppercase tracking-widest text-amber-900 font-semibold">
-                    — Francis Cunningham Woods
-                  </footer>
-                </blockquote>
-              </div>
-            </div>
-          </div>
-        )}
 
         {/* Image Modal Lightbox */}
         {activeImageModal && (

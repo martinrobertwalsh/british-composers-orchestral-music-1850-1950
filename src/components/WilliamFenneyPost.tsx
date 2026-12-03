@@ -103,7 +103,7 @@ export const WilliamFenneyPost: React.FC<WilliamFenneyPostProps> = ({ onBack, is
         </section>
 
         {/* Section 3: Feature on Pastoral for Small Orchestra */}
-        <section id="fenney-pastoral-section" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
+        <section data-work-about={0} id="fenney-pastoral-section" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
           <div className="text-center mb-8 pb-6 border-b border-stone-200">
             <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-stone-900 mb-5">
               Pastoral for Small Orchestra (1916)

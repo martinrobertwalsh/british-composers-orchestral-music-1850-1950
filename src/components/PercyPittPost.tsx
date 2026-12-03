@@ -20,7 +20,7 @@ export const PercyPittPost: React.FC<PercyPittPostProps> = ({
   onBack,
   isFeatured = false,
 }) => {
-  const [activeContentModal, setActiveContentModal] = useState<'letters' | 'reviews' | null>(null);
+  const [activeContentModal, setActiveContentModal] = useState<'letters' | null>(null);
   const [activeImageModal, setActiveImageModal] = useState<string | null>(null);
   const coronationPlayer = useArchiveWorkPlayer();
 
@@ -114,7 +114,7 @@ export const PercyPittPost: React.FC<PercyPittPostProps> = ({
         </div>
 
         {/* Section 3: Work Page — Coronation March */}
-        <section id="pitt-coronation-march" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
+        <section data-work-about={0} id="pitt-coronation-march" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
           <div className="text-center mb-8 pb-6 border-b border-stone-200">
             <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-stone-900 mb-6">
               Coronation March
@@ -275,16 +275,79 @@ export const PercyPittPost: React.FC<PercyPittPostProps> = ({
             </div>
 
             {/* Contemporary Reviews Pop-up Button */}
-            <div className="pt-2 flex justify-center">
-              <button
-                type="button"
-                onClick={() => setActiveContentModal('reviews')}
-                className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-amber-50/80 text-amber-900 hover:text-amber-950 border border-stone-300 hover:border-amber-800/60 rounded-md font-serif text-sm sm:text-base font-semibold shadow-2xs transition-colors cursor-pointer no-underline"
-              >
-                <Newspaper className="w-4 h-4 text-amber-900 shrink-0" />
-                <span>Contemporary reviews</span>
-              </button>
-            </div>
+            <section className="my-6 text-left space-y-3"><h3 className="font-serif text-2xl font-bold">Contemporary reviews</h3>(
+                  <div className="space-y-5 font-serif text-stone-800 text-base sm:text-lg leading-relaxed">
+                    <p>
+                      The premiere took place on the night of 23rd September. The concert clearly began with a rousing outpouring of patriotic fervour:
+                    </p>
+
+                    {/* Queen's Hall Advert on Left & The Times Quote on Right */}
+                    <div className="flex flex-col md:flex-row gap-5 items-start">
+                      <figure className="w-full max-w-xs md:w-64 shrink-0 mx-auto md:mx-0 p-2 bg-white border border-stone-300 rounded shadow-xs text-center">
+                        <div
+                          className="overflow-hidden rounded-xs border border-stone-200 bg-stone-50 cursor-pointer group relative"
+                          onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/advert_79d54eef.webp`)}
+                          title="Click to enlarge Queen's Hall Promenade Concerts advertisement"
+                        >
+                          <img
+                            src={`${import.meta.env.BASE_URL}assets/aistudio/advert_79d54eef.webp`}
+                            alt="Queen's Hall Promenade Concerts advertisement listing Percy Pitt's Coronation March"
+                            className="w-full h-auto object-contain block group-hover:scale-101 transition-transform duration-200"
+                          />
+                          <div className="absolute inset-0 bg-stone-950/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span className="bg-stone-900/90 text-white text-xs px-2.5 py-1 rounded flex items-center gap-1 font-sans">
+                              <ZoomIn className="w-3.5 h-3.5" /> Enlarge
+                            </span>
+                          </div>
+                        </div>
+                        <figcaption className="mt-2 font-serif text-xs text-stone-600 italic leading-snug">
+                          <span className="block">St James&apos;s Gazette</span>
+                          <span className="block">Monday, 21 September 1896</span>
+                        </figcaption>
+                      </figure>
+
+                      <blockquote className="flex-1 min-w-0 p-5 sm:p-6 bg-white border-l-4 border-amber-800 border-y border-r border-stone-200 rounded-r shadow-xs space-y-3">
+                        <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
+                          &ldquo;Never since it was opened has Queen&apos;s Hall been so thronged as it was last night on the occasion of the special programme given at the Promenade Concerts in celebration of the longest reign in the history of England. Not only was every seat occupied, but even standing room was at a discount, and hundreds had to be turned away who could not obtain admission.&rdquo;
+                        </p>
+                      </blockquote>
+                    </div>
+
+                    <p>
+                      Pitt&apos;s Coronation March however, received a less rapturous reception in the eyes of the reviewer:
+                    </p>
+
+                    {/* Review 2: The Times - Pitt's Coronation March */}
+                    <blockquote className="p-5 sm:p-6 bg-white border-l-4 border-amber-800 border-y border-r border-stone-200 rounded-r shadow-xs space-y-3">
+                      <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
+                        &ldquo;Music written for celebrations of this description is very rarely of permanent value, and it is to be hoped that Mr. Pitt may have an opportunity before long of producing a work in which his talent may find better means of displaying itself. His march is laid out on elaborate lines, and scored with some pretension, but throughout the whole work the influence of Wagner is so strong that it is difficult to detect either in the themes or their treatment any individuality, or even a gleam of the national spirit which the subject might have been expected to have inspired.&rdquo;
+                      </p>
+                      <footer className="pt-3 border-t border-stone-200 text-xs font-mono uppercase tracking-widest text-amber-900 font-semibold">
+                        — The Times (24th September 1896)
+                      </footer>
+                    </blockquote>
+
+                    {/* Review: Globe */}
+                    <blockquote className="p-5 sm:p-6 bg-white border-l-4 border-amber-800 border-y border-r border-stone-200 rounded-r shadow-xs space-y-3">
+                      <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
+                        &ldquo;This is obviously the work of a young musician, whose individuality has not yet fully asserted itself. It is ambitious in design, but both the scoring and the treatment of the themes show that Mr. Pitt is at present strongly under the influence of modern Germany, and (though to a less degree) of modern France. It had a rather solemn and religious character : almost too solemn, and insufficiently festive.&rdquo;
+                      </p>
+                      <footer className="pt-3 border-t border-stone-200 text-xs font-mono uppercase tracking-widest text-amber-900 font-semibold">
+                        — Globe (24th September 1896)
+                      </footer>
+                    </blockquote>
+
+                    {/* Review: The Referee */}
+                    <blockquote className="p-5 sm:p-6 bg-white border-l-4 border-amber-800 border-y border-r border-stone-200 rounded-r shadow-xs space-y-3">
+                      <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
+                        &ldquo;The &lsquo;Coronation March&rsquo; by Mr. Percy Pitt, a young composer from whom, as he is only twenty-six years old, much may be expected. Judging from his present piece he knows Wagner&rsquo;s marches intimately, but small blame to him for that. He has penned a well-rounded march, melodious, not too noisily scored, and brilliant, with just a suggestion of gravity. Its melodic flow is undeniably agreeable, while the scoring is well studied and brilliant from beginning to end.&rdquo;
+                      </p>
+                      <footer className="pt-3 border-t border-stone-200 text-xs font-mono uppercase tracking-widest text-amber-900 font-semibold">
+                        — The Referee (27th September 1896)
+                      </footer>
+                    </blockquote>
+                  </div>
+                )</section>
 
             <p className="first-letter:text-5xl first-letter:font-bold first-letter:text-stone-900 first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:leading-none">
               Maybe Pitt was trying to be too innovative for the time and the occasion? Despite the criticism the Coronation March received, it would seem that Henry Wood, for one, certainly appreciated the piece and Pitt&apos;s mastery of the orchestra as he repeated the work the following year. And there followed two further performances in 1900 and 1919, all at Queens Hall prom concerts.
@@ -427,79 +490,7 @@ export const PercyPittPost: React.FC<PercyPittPostProps> = ({
                   </div>
                 )}
 
-                {activeContentModal === 'reviews' && (
-                  <div className="space-y-5 font-serif text-stone-800 text-base sm:text-lg leading-relaxed">
-                    <p>
-                      The premiere took place on the night of 23rd September. The concert clearly began with a rousing outpouring of patriotic fervour:
-                    </p>
 
-                    {/* Queen's Hall Advert on Left & The Times Quote on Right */}
-                    <div className="flex flex-col md:flex-row gap-5 items-start">
-                      <figure className="w-full max-w-xs md:w-64 shrink-0 mx-auto md:mx-0 p-2 bg-white border border-stone-300 rounded shadow-xs text-center">
-                        <div
-                          className="overflow-hidden rounded-xs border border-stone-200 bg-stone-50 cursor-pointer group relative"
-                          onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/advert_79d54eef.webp`)}
-                          title="Click to enlarge Queen's Hall Promenade Concerts advertisement"
-                        >
-                          <img
-                            src={`${import.meta.env.BASE_URL}assets/aistudio/advert_79d54eef.webp`}
-                            alt="Queen's Hall Promenade Concerts advertisement listing Percy Pitt's Coronation March"
-                            className="w-full h-auto object-contain block group-hover:scale-101 transition-transform duration-200"
-                          />
-                          <div className="absolute inset-0 bg-stone-950/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                            <span className="bg-stone-900/90 text-white text-xs px-2.5 py-1 rounded flex items-center gap-1 font-sans">
-                              <ZoomIn className="w-3.5 h-3.5" /> Enlarge
-                            </span>
-                          </div>
-                        </div>
-                        <figcaption className="mt-2 font-serif text-xs text-stone-600 italic leading-snug">
-                          <span className="block">St James&apos;s Gazette</span>
-                          <span className="block">Monday, 21 September 1896</span>
-                        </figcaption>
-                      </figure>
-
-                      <blockquote className="flex-1 min-w-0 p-5 sm:p-6 bg-white border-l-4 border-amber-800 border-y border-r border-stone-200 rounded-r shadow-xs space-y-3">
-                        <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
-                          &ldquo;Never since it was opened has Queen&apos;s Hall been so thronged as it was last night on the occasion of the special programme given at the Promenade Concerts in celebration of the longest reign in the history of England. Not only was every seat occupied, but even standing room was at a discount, and hundreds had to be turned away who could not obtain admission.&rdquo;
-                        </p>
-                      </blockquote>
-                    </div>
-
-                    <p>
-                      Pitt&apos;s Coronation March however, received a less rapturous reception in the eyes of the reviewer:
-                    </p>
-
-                    {/* Review 2: The Times - Pitt's Coronation March */}
-                    <blockquote className="p-5 sm:p-6 bg-white border-l-4 border-amber-800 border-y border-r border-stone-200 rounded-r shadow-xs space-y-3">
-                      <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
-                        &ldquo;Music written for celebrations of this description is very rarely of permanent value, and it is to be hoped that Mr. Pitt may have an opportunity before long of producing a work in which his talent may find better means of displaying itself. His march is laid out on elaborate lines, and scored with some pretension, but throughout the whole work the influence of Wagner is so strong that it is difficult to detect either in the themes or their treatment any individuality, or even a gleam of the national spirit which the subject might have been expected to have inspired.&rdquo;
-                      </p>
-                      <footer className="pt-3 border-t border-stone-200 text-xs font-mono uppercase tracking-widest text-amber-900 font-semibold">
-                        — The Times (24th September 1896)
-                      </footer>
-                    </blockquote>
-
-                    {/* Review: Globe */}
-                    <blockquote className="p-5 sm:p-6 bg-white border-l-4 border-amber-800 border-y border-r border-stone-200 rounded-r shadow-xs space-y-3">
-                      <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
-                        &ldquo;This is obviously the work of a young musician, whose individuality has not yet fully asserted itself. It is ambitious in design, but both the scoring and the treatment of the themes show that Mr. Pitt is at present strongly under the influence of modern Germany, and (though to a less degree) of modern France. It had a rather solemn and religious character : almost too solemn, and insufficiently festive.&rdquo;
-                      </p>
-                      <footer className="pt-3 border-t border-stone-200 text-xs font-mono uppercase tracking-widest text-amber-900 font-semibold">
-                        — Globe (24th September 1896)
-                      </footer>
-                    </blockquote>
-
-                    {/* Review: The Referee */}
-                    <blockquote className="p-5 sm:p-6 bg-white border-l-4 border-amber-800 border-y border-r border-stone-200 rounded-r shadow-xs space-y-3">
-                      <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
-                        &ldquo;The &lsquo;Coronation March&rsquo; by Mr. Percy Pitt, a young composer from whom, as he is only twenty-six years old, much may be expected. Judging from his present piece he knows Wagner&rsquo;s marches intimately, but small blame to him for that. He has penned a well-rounded march, melodious, not too noisily scored, and brilliant, with just a suggestion of gravity. Its melodic flow is undeniably agreeable, while the scoring is well studied and brilliant from beginning to end.&rdquo;
-                      </p>
-                      <footer className="pt-3 border-t border-stone-200 text-xs font-mono uppercase tracking-widest text-amber-900 font-semibold">
-                        — The Referee (27th September 1896)
-                      </footer>
-                    </blockquote>
-                  </div>
-                )}
               </div>
             </div>
           </div>

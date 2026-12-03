@@ -1,5 +1,4 @@
-import {returnToPlayerArrow} from '../utils/returnToPlayerArrow';
-import {createPortal} from 'react-dom';
+import {ReadOnPopup} from './ReadOnPopup';
 
 import React, { useState, useRef, useEffect } from 'react';
 import { ZoomIn, Calendar, X, ArrowUp, Volume2, BookOpen, PenLine, Play, Newspaper, Music } from 'lucide-react';
@@ -13,25 +12,9 @@ import {useArchiveWorkPlayer} from '../utils/useArchiveWorkPlayer';
 
 
 export const FeaturedPost: React.FC = () => {
-  const [readOnOpen,setReadOnOpen]=useState(false);
-  const readOnPanel=useRef<HTMLDivElement>(null);
-  const readOnTrigger=useRef<HTMLButtonElement>(null);
-  const closeReadOn=()=>{setReadOnOpen(false);returnToPlayerArrow(readOnTrigger.current);};
   const [activeImageModal, setActiveImageModal] = useState<string | null>(null);
   const [showDatesPopup, setShowDatesPopup] = useState<boolean>(false);
-  const [showReviewsPopup, setShowReviewsPopup] = useState<boolean>(false);
   const [activeJumpLabel, setActiveJumpLabel] = useState<string | null>(null);
-  useEffect(()=>{
-    if(!readOnOpen)return;
-    const previous=document.body.style.overflow;document.body.style.overflow='hidden';
-    const focusTimer=window.setTimeout(()=>readOnPanel.current?.querySelector<HTMLButtonElement>('button')?.focus(),0);
-    const keydown=(event:KeyboardEvent)=>{
-      if(activeImageModal||showDatesPopup||showReviewsPopup)return;
-      if(event.key==='Escape'){event.preventDefault();closeReadOn();}
-      if(event.key==='Tab'){const elements=Array.from(readOnPanel.current?.querySelectorAll<HTMLElement>('button,a[href],input,[tabindex="0"]')??[]).filter(element=>element.getClientRects().length);const first=elements[0],last=elements.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus();}}
-    };
-    window.addEventListener('keydown',keydown);return()=>{window.clearTimeout(focusTimer);document.body.style.overflow=previous;window.removeEventListener('keydown',keydown);readOnTrigger.current?.focus({preventScroll:true});};
-  },[readOnOpen,activeImageModal,showDatesPopup,showReviewsPopup]);
   const jumpTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const symphonyPlayer = useArchiveWorkPlayer();
 useEffect(() => {
@@ -114,16 +97,14 @@ useEffect(() => {
 
 
             </div>
-        <div className="recording-score-snippets mt-4 mb-2 flex flex-wrap gap-3"><button
+        <ReadOnPopup id="macfarren"><button
                   type="button"
                   onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/snippet_89ad4c83.jpg`)}
                   className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-amber-50/80 text-amber-900 hover:text-amber-950 border border-stone-300 hover:border-amber-800/60 rounded-md font-serif text-sm sm:text-base font-semibold shadow-2xs transition-colors cursor-pointer no-underline"
                 >
                   <Music className="w-4 h-4 text-amber-900 shrink-0" />
                   <span>SCORE SNIPPET</span>
-                </button></div>
-        <button ref={readOnTrigger} type="button" onClick={()=>setReadOnOpen(true)} className="mt-5 inline-block font-serif text-3xl sm:text-4xl text-black underline underline-offset-8 hover:text-black cursor-pointer">Read on ....</button>
-        {readOnOpen&&createPortal(<div className="fixed inset-0 z-40 bg-stone-950/75 flex items-center justify-center p-4" onClick={closeReadOn}><div ref={readOnPanel} role="dialog" aria-modal="true" aria-labelledby="macfarren-read-on-title" className="w-full max-w-4xl max-h-[85dvh] overflow-y-auto overscroll-contain bg-[#FAF8F5] rounded-lg border border-[#bda77e] shadow-2xl" onClick={event=>event.stopPropagation()}><div className="sticky top-0 z-10 flex justify-between items-center gap-4 p-4 bg-[#FAF8F5] border-b border-stone-200"><h2 id="macfarren-read-on-title" className="font-serif text-2xl text-amber-900">Read on ....</h2><button type="button" aria-label="Close Read on popup" onClick={closeReadOn} className="cursor-pointer"><X className="w-7 h-7"/></button></div><div className="p-4 sm:p-6">
+                </button>
         {/* Section 1: Biography */}
         <section id="macfarren-bio">
           {/* Walter Macfarren Photo on Left & Compact Audio Realisations + Opening Paragraph on Right */}
@@ -165,7 +146,7 @@ useEffect(() => {
         </section>
 
         {/* Section 3: Work Page */}
-        <section id="macfarren-score-samples" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
+        <section data-work-about={0} id="macfarren-score-samples" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
           <div className="text-center mb-8 pb-6 border-b border-stone-200">
             <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-stone-900 mb-5">
               Symphony in B flat (1879)
@@ -227,12 +208,7 @@ useEffect(() => {
               />
 
               <div>
-                <button
-                  type="button"
-                  onClick={() => handleJumpToMovement(0, '1st mov')}
-                  className="font-bold text-stone-900 hover:text-amber-900 transition-colors cursor-pointer text-left font-serif text-lg sm:text-xl flex items-baseline flex-wrap gap-y-1"
-                  title="Jump to 1st movement in audio player"
-                >
+                <div className="font-bold text-stone-900 text-left font-serif text-lg sm:text-xl flex items-baseline flex-wrap gap-y-1">
                   <span
                     className="mr-2.5 text-amber-950 font-serif font-bold select-none"
                     aria-label="Movement I"
@@ -243,19 +219,14 @@ useEffect(() => {
                   <span className="font-mono text-[0.78em] text-amber-900 font-semibold align-baseline ml-1.5">
                     (00:00)
                   </span>
-                </button>
+                </div>
                 <p className="mt-1 text-stone-900 font-normal leading-relaxed m-0">
                   String pizzicato in the slow introduction followed by a standard allegro with some erratic key changes in the development.
                 </p>
               </div>
 
               <div>
-                <button
-                  type="button"
-                  onClick={() => handleJumpToMovement(579.6420416666666, '2nd mov')}
-                  className="font-bold text-stone-900 hover:text-amber-900 transition-colors cursor-pointer text-left font-serif text-lg sm:text-xl flex items-baseline flex-wrap gap-y-1"
-                  title="Jump to 2nd movement in audio player"
-                >
+                <div className="font-bold text-stone-900 text-left font-serif text-lg sm:text-xl flex items-baseline flex-wrap gap-y-1">
                   <span
                     className="mr-2.5 text-amber-950 font-serif font-bold select-none"
                     aria-label="Movement II"
@@ -266,19 +237,14 @@ useEffect(() => {
                   <span className="font-mono text-[0.78em] text-amber-900 font-semibold align-baseline ml-1.5">
                     (09:39)
                   </span>
-                </button>
+                </div>
                 <p className="mt-1 text-stone-900 font-normal leading-relaxed m-0">
                   In the manner of an intermezzo featuring the woodwind predominately.
                 </p>
               </div>
 
               <div>
-                <button
-                  type="button"
-                  onClick={() => handleJumpToMovement(1033.8963333333334, '3rd mov')}
-                  className="font-bold text-stone-900 hover:text-amber-900 transition-colors cursor-pointer text-left font-serif text-lg sm:text-xl flex items-baseline flex-wrap gap-y-1"
-                  title="Jump to 3rd movement in audio player"
-                >
+                <div className="font-bold text-stone-900 text-left font-serif text-lg sm:text-xl flex items-baseline flex-wrap gap-y-1">
                   <span
                     className="mr-2.5 text-amber-950 font-serif font-bold select-none"
                     aria-label="Movement III"
@@ -289,19 +255,14 @@ useEffect(() => {
                   <span className="font-mono text-[0.78em] text-amber-900 font-semibold align-baseline ml-1.5">
                     (17:13)
                   </span>
-                </button>
+                </div>
                 <p className="mt-1 text-stone-900 font-normal leading-relaxed m-0">
                   A scherzo without a trio. Clarinets skip busily along with the main theme.
                 </p>
               </div>
 
               <div>
-                <button
-                  type="button"
-                  onClick={() => handleJumpToMovement(1252.4216458333333, '4th mov')}
-                  className="font-bold text-stone-900 hover:text-amber-900 transition-colors cursor-pointer text-left font-serif text-lg sm:text-xl flex items-baseline flex-wrap gap-y-1"
-                  title="Jump to 4th movement in audio player"
-                >
+                <div className="font-bold text-stone-900 text-left font-serif text-lg sm:text-xl flex items-baseline flex-wrap gap-y-1">
                   <span
                     className="mr-2.5 text-amber-950 font-serif font-bold select-none"
                     aria-label="Movement IV"
@@ -312,7 +273,7 @@ useEffect(() => {
                   <span className="font-mono text-[0.78em] text-amber-900 font-semibold align-baseline ml-1.5">
                     (20:52)
                   </span>
-                </button>
+                </div>
                 <p className="mt-1 text-stone-900 font-normal leading-relaxed m-0">
                   The opening is a repeat of the 1st movement opening but now tutti. Material from the 2nd and 3rd movements is also reworked. There&apos;s a definite feel of a Finale in this Allegro.
                 </p>
@@ -327,14 +288,45 @@ useEffect(() => {
 
             {/* Contemporary Reviews Pop-up Button */}
             <div className="pt-2 flex justify-center">
-              <button
-                type="button"
-                onClick={() => setShowReviewsPopup(true)}
-                className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-amber-50/80 text-amber-900 hover:text-amber-950 border border-stone-300 hover:border-amber-800/60 rounded-md font-serif text-sm sm:text-base font-semibold shadow-2xs transition-colors cursor-pointer no-underline"
-              >
-                <Newspaper className="w-4 h-4 text-amber-900 shrink-0" />
-                <span>Contemporary reviews</span>
-              </button>
+              <section className="my-6 w-full text-left space-y-3"><h3 className="font-serif text-2xl font-bold">Contemporary reviews</h3><div className="text-left space-y-5 font-serif text-stone-800 text-base sm:text-lg leading-relaxed">
+                <p>
+                  The premi&egrave;re of the symphony was in Brighton. Walter in his autobiography recounts an enthusiastic reception.
+                </p>
+
+                <blockquote className="p-5 sm:p-6 bg-white border-l-4 border-amber-800 border-y border-r border-stone-200 rounded-r shadow-xs space-y-3">
+                  <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
+                    On the 5th of February, 1880, my overture, &ldquo;Hero and Leander,&rdquo; was given at the Philharmonic as before mentioned, and my Symphony in B flat was produced at Kuhe&apos;s Brighton Festival on the 24th of the same month, and hence it has been nicknamed &ldquo;The Brighton Symphony.&rdquo;
+                  </p>
+                  <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
+                    Many of the orchestral professors engaged at the Academy were likewise in Mr. Kuhe&apos;s Band, and others, as well as the leading students, volunteered to go down to Brighton, and thus increase the orchestra in support of their conductor, and the occasion was marked by great enthusiasm.
+                  </p>
+                  <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
+                    My dinner-party at the &ldquo;Old Ship&rdquo; (where I was located) was augmented by the arrival of my dear brother G. A. Macfarren, accompanied by his then secretary, the late Windyer Clark, both of whom had travelled down expressly to hear the Symphony, and returned the same night.
+                  </p>
+                  <footer className="pt-3 border-t border-stone-200 text-xs font-mono uppercase tracking-widest text-amber-900 font-semibold">
+                    — Walter Macfarren, Memories: An Autobiography (1905)
+                  </footer>
+                </blockquote>
+
+                <p>
+                  A reviewer from The Sussex Daily News likewise:
+                </p>
+
+                <blockquote className="p-5 sm:p-6 bg-white border-l-4 border-amber-800 border-y border-r border-stone-200 rounded-r shadow-xs space-y-3">
+                  <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
+                    &lsquo;One of the prominent features in the concert was the performance by the orchestra of Walter Macfarren&rsquo;s Symphony in B flat, composed expressly for the festival, and conducted by the composer. The talented professor of the Royal Academy has on previous occasions shown his great ability in orchestral writing, several of his latest works having been produced for the first time at Mr Kuhe&rsquo;s Festival.
+                  </p>
+                  <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
+                    The symphony performed yesterday evening enhanced the popularity of the composer, and its hearty reception by the audience must be chronicled as one of the greatest successes of the present festival. Opening with a pleasing introduction, the composition is worked out in the orthodox style. Each movement was warmly applauded; the slow movement was pleasing and effective, replete with melodious beauties, which were finely interpreted by the orchestra. The short but brightly-written scherzo led to a brilliant finale, which again revealed the powers of the composer over the difficulties of orchestration in a work of such magnitude.
+                  </p>
+                  <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
+                    Although the symphony took nearly half an hour in its interpretation, the audience did not appear to tire, and, at its conclusion, the composer was rewarded by prolonged and hearty applause of a most enthusiastic character, compelling him to return and acknowledge the well-deserved plaudits to the performance of his work.&rsquo;
+                  </p>
+                  <footer className="pt-3 border-t border-stone-200 text-xs font-mono uppercase tracking-widest text-amber-900 font-semibold">
+                    — The Sussex Daily News (February 1880)
+                  </footer>
+                </blockquote>
+              </div></section>
             </div>
           </div>
         </section>
@@ -402,7 +394,7 @@ useEffect(() => {
         <div className="mt-14 pt-8 border-t border-stone-300 text-center">
           <button
             type="button"
-            onClick={() => readOnPanel.current?.scrollTo({top:0,behavior:'smooth'})}
+            onClick={event => event.currentTarget.closest('[role=dialog]')?.scrollTo({top:0,behavior:'smooth'})}
             className="inline-flex items-center gap-2 px-5 py-2.5 bg-white hover:bg-stone-100 text-stone-800 border border-stone-300 rounded-lg font-serif text-sm font-semibold shadow-2xs hover:shadow-xs transition-all cursor-pointer"
           >
             <ArrowUp className="w-4 h-4 text-amber-900" />
@@ -410,7 +402,7 @@ useEffect(() => {
           </button>
         </div>
 
-</div></div></div>,document.body)}
+</ReadOnPopup>
 
         {/* Image Modal for Enlarged Leaf / Theme */}
         {activeImageModal && (
@@ -506,71 +498,7 @@ useEffect(() => {
         )}
 
         {/* Contemporary Reviews Popup Dialog */}
-        {showReviewsPopup && (
-          <div
-            className="fixed inset-0 z-50 bg-stone-950/80 backdrop-blur-xs flex items-center justify-center p-4 cursor-pointer"
-            onClick={() => setShowReviewsPopup(false)}
-          >
-            <div
-              className="bg-[#FAF8F5] border-2 border-[#765B37] rounded-lg max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl relative cursor-default overflow-hidden"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="flex items-center justify-between px-5 py-3.5 bg-white border-b border-stone-200 shrink-0">
-                <h3 className="font-serif text-xl sm:text-2xl font-bold text-stone-900">
-                  Contemporary reviews
-                </h3>
-                <button
-                  type="button"
-                  onClick={() => setShowReviewsPopup(false)}
-                  className="p-1 rounded hover:bg-stone-100 text-stone-500 hover:text-stone-900 transition-colors cursor-pointer shrink-0"
-                  aria-label="Close"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
 
-              <div className="overflow-y-auto p-5 sm:p-6 text-left space-y-5 font-serif text-stone-800 text-base sm:text-lg leading-relaxed">
-                <p>
-                  The premi&egrave;re of the symphony was in Brighton. Walter in his autobiography recounts an enthusiastic reception.
-                </p>
-
-                <blockquote className="p-5 sm:p-6 bg-white border-l-4 border-amber-800 border-y border-r border-stone-200 rounded-r shadow-xs space-y-3">
-                  <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
-                    On the 5th of February, 1880, my overture, &ldquo;Hero and Leander,&rdquo; was given at the Philharmonic as before mentioned, and my Symphony in B flat was produced at Kuhe&apos;s Brighton Festival on the 24th of the same month, and hence it has been nicknamed &ldquo;The Brighton Symphony.&rdquo;
-                  </p>
-                  <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
-                    Many of the orchestral professors engaged at the Academy were likewise in Mr. Kuhe&apos;s Band, and others, as well as the leading students, volunteered to go down to Brighton, and thus increase the orchestra in support of their conductor, and the occasion was marked by great enthusiasm.
-                  </p>
-                  <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
-                    My dinner-party at the &ldquo;Old Ship&rdquo; (where I was located) was augmented by the arrival of my dear brother G. A. Macfarren, accompanied by his then secretary, the late Windyer Clark, both of whom had travelled down expressly to hear the Symphony, and returned the same night.
-                  </p>
-                  <footer className="pt-3 border-t border-stone-200 text-xs font-mono uppercase tracking-widest text-amber-900 font-semibold">
-                    — Walter Macfarren, Memories: An Autobiography (1905)
-                  </footer>
-                </blockquote>
-
-                <p>
-                  A reviewer from The Sussex Daily News likewise:
-                </p>
-
-                <blockquote className="p-5 sm:p-6 bg-white border-l-4 border-amber-800 border-y border-r border-stone-200 rounded-r shadow-xs space-y-3">
-                  <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
-                    &lsquo;One of the prominent features in the concert was the performance by the orchestra of Walter Macfarren&rsquo;s Symphony in B flat, composed expressly for the festival, and conducted by the composer. The talented professor of the Royal Academy has on previous occasions shown his great ability in orchestral writing, several of his latest works having been produced for the first time at Mr Kuhe&rsquo;s Festival.
-                  </p>
-                  <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
-                    The symphony performed yesterday evening enhanced the popularity of the composer, and its hearty reception by the audience must be chronicled as one of the greatest successes of the present festival. Opening with a pleasing introduction, the composition is worked out in the orthodox style. Each movement was warmly applauded; the slow movement was pleasing and effective, replete with melodious beauties, which were finely interpreted by the orchestra. The short but brightly-written scherzo led to a brilliant finale, which again revealed the powers of the composer over the difficulties of orchestration in a work of such magnitude.
-                  </p>
-                  <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
-                    Although the symphony took nearly half an hour in its interpretation, the audience did not appear to tire, and, at its conclusion, the composer was rewarded by prolonged and hearty applause of a most enthusiastic character, compelling him to return and acknowledge the well-deserved plaudits to the performance of his work.&rsquo;
-                  </p>
-                  <footer className="pt-3 border-t border-stone-200 text-xs font-mono uppercase tracking-widest text-amber-900 font-semibold">
-                    — The Sussex Daily News (February 1880)
-                  </footer>
-                </blockquote>
-              </div>
-            </div>
-          </div>
-        )}
       </div>
     </article>
   );

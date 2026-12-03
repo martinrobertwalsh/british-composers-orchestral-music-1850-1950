@@ -56,11 +56,8 @@ export const WilliamSpeerPost: React.FC<WilliamSpeerPostProps> = ({ onBack, isFe
             William Henry Speer (1863–1937)
           </h1>
         </header>
-<div className="w-full space-y-8 text-left"><ArchiveAudioPlayer title="Rhapsody in E-flat" src="https://archive.org/download/william-henry-speer-rhapsody-in-eb/William%20Henry%20Speer%20Rhapsody%20in%20Eb.mp3" audioRef={rhapsodyPlayer.audioRef} id="speer-rhapsody-audio-player" showBack/>
-<ArchiveAudioPlayer title="Nocturne for strings" src="https://archive.org/download/william-henry-speer-nocturne/William%20Henry%20Speer%20Nocturne.mp3" audioRef={nocturnePlayer.audioRef} id="speer-nocturne-audio-player"/>
-
-            </div>
-<ReadOnPopup id="williamspeerpost">
+<ReadOnPopup id="williamspeerpost" recordings={[<ArchiveAudioPlayer title="Rhapsody in E-flat" src="https://archive.org/download/william-henry-speer-rhapsody-in-eb/William%20Henry%20Speer%20Rhapsody%20in%20Eb.mp3" audioRef={rhapsodyPlayer.audioRef} id="speer-rhapsody-audio-player" showBack/>,
+<ArchiveAudioPlayer title="Nocturne for strings" src="https://archive.org/download/william-henry-speer-nocturne/William%20Henry%20Speer%20Nocturne.mp3" audioRef={nocturnePlayer.audioRef} id="speer-nocturne-audio-player"/>]}>
 
 
         {/* William Speer Photo on Left & Compact Audio Realisations + Opening Paragraph on Right */}
@@ -100,7 +97,7 @@ export const WilliamSpeerPost: React.FC<WilliamSpeerPostProps> = ({ onBack, isFe
         </div>
 
         {/* Section: Work Page — Rhapsody in Eb */}
-        <section id="speer-rhapsody-workpage" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
+        <section data-work-about={0} id="speer-rhapsody-workpage" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
           <div className="text-center mb-8 pb-6 border-b border-stone-200">
             <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-stone-900 mb-4">
               Rhapsody in E&#9837;
@@ -224,7 +221,7 @@ export const WilliamSpeerPost: React.FC<WilliamSpeerPostProps> = ({ onBack, isFe
         </section>
 
         {/* Section: Work Page — Nocturne for strings */}
-        <section id="speer-nocturne-workpage" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
+        <section data-work-about={1} id="speer-nocturne-workpage" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
           <div className="text-center mb-8 pb-6 border-b border-stone-200">
             <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-stone-900 mb-4">
               Nocturne for strings

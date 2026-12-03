@@ -17,7 +17,6 @@ interface ArthurHerveyPostProps {
 
 export const ArthurHerveyPost: React.FC<ArthurHerveyPostProps> = ({ onBack, isFeatured = false }) => {
   const [activeImageModal, setActiveImageModal] = useState<string | null>(null);
-  const [showReviewsPopup, setShowReviewsPopup] = useState<boolean>(false);
   const [showPrizePopup, setShowPrizePopup] = useState<boolean>(false);
   const summerPlayer = useArchiveWorkPlayer();
 
@@ -111,7 +110,7 @@ export const ArthurHerveyPost: React.FC<ArthurHerveyPostProps> = ({ onBack, isFe
         </section>
 
         {/* Section 3: Work Page — Summer: Tone Poem */}
-        <section id="hervey-summer-workpage" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
+        <section data-work-about={0} id="hervey-summer-workpage" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
           <div className="text-center mb-8 pb-6 border-b border-stone-200">
             <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-stone-900 mb-4">
               Summer (Tone Poem)
@@ -188,14 +187,46 @@ export const ArthurHerveyPost: React.FC<ArthurHerveyPostProps> = ({ onBack, isFe
 
             {/* Contemporary Reviews Pop-up Button */}
             <div className="pt-2 flex justify-center">
-              <button
-                type="button"
-                onClick={() => setShowReviewsPopup(true)}
-                className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-amber-50/80 text-amber-900 hover:text-amber-950 border border-stone-300 hover:border-amber-800/60 rounded-md font-serif text-sm sm:text-base font-semibold shadow-2xs transition-colors cursor-pointer no-underline"
-              >
-                <Newspaper className="w-4 h-4 text-amber-900 shrink-0" />
-                <span>Contemporary reviews</span>
-              </button>
+              <section className="my-6 w-full text-left space-y-3"><h3 className="font-serif text-2xl font-bold">Contemporary reviews</h3><div className="text-left space-y-5 font-serif text-stone-800 text-base sm:text-lg leading-relaxed">
+                <p>
+                  The most extensive review of &lsquo;Summer&rsquo; was given in <em>The Times</em> (26 September). It began by reminding the reader that three of the composer&apos;s tone poems have been given at previous Cardiff Festivals: these included <em>On the Heights</em> and <em>On the March</em>, both performed in 1902 and <em>In the East</em> which was premiered in 1904.
+                </p>
+
+                <blockquote className="p-5 sm:p-6 bg-white border-l-4 border-amber-800 border-y border-r border-stone-200 rounded-r shadow-xs space-y-3">
+                  <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
+                    &ldquo;The second part of the concert began with a new overture by Mr. Arthur Hervey, three of whose characteristic tone-pictures have been given for the first time at previous Cardiff festivals. The new work is entitled &quot;Summer,&quot; and is a remarkably successful piece of landscape-painting in music. Two beautiful themes of voluptuous warmth are interwoven with great skill, and the section which represents a thunderstorm does so in an unconventional manner, which never once suggests the &quot;Pastoral Symphony,&quot; and surely deserves credit for not suggesting it, especially since the key of both is F major. Not only is the scoring rich and scholarly, but the structure of the piece is interesting and the manipulation of the themes most skilful. The composer conducted a very successful performance.&rdquo;
+                  </p>
+                  <footer className="pt-3 border-t border-stone-200 text-xs font-mono uppercase tracking-widest text-amber-900 font-semibold">
+                    — The Times (26 September 1907)
+                  </footer>
+                </blockquote>
+
+                <p>
+                  <em>The Observer</em> (29 September) was less enthusiastic:
+                </p>
+
+                <blockquote className="p-5 sm:p-6 bg-white border-l-4 border-amber-800 border-y border-r border-stone-200 rounded-r shadow-xs space-y-3">
+                  <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
+                    &ldquo;Mr Arthur Hervey who has so often given proof of his freshness and melodic gifts in the &lsquo;descriptive overture&rsquo; style, was not heard at his best in &lsquo;Summer&rsquo;. It contains some graceful writing it is true, but it lacked the character which made his &lsquo;Youth&rsquo; and &lsquo;On the Heights&rsquo; so pleasing and, in a sense, distinctive.&rdquo;
+                  </p>
+                  <footer className="pt-3 border-t border-stone-200 text-xs font-mono uppercase tracking-widest text-amber-900 font-semibold">
+                    — The Observer (29 September 1907)
+                  </footer>
+                </blockquote>
+
+                <p>
+                  <em>The Musical Times</em> was more positive:
+                </p>
+
+                <blockquote className="p-5 sm:p-6 bg-white border-l-4 border-amber-800 border-y border-r border-stone-200 rounded-r shadow-xs space-y-3">
+                  <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
+                    &ldquo;Two of the octet of novelties were presented in the second part of the programme. The first of these was a Tone-poem for orchestra entitled &lsquo;Summer,&rsquo; composed expressly for the occasion and conducted by Mr. Arthur Hervey. Mainly constructed on two themes, &lsquo;Summer&rsquo; and &lsquo;Nature,&rsquo; Mr. Hervey’s latest work gives further proof of his poetic temperament and creative gifts. Eminently refined in his orchestration, he never over-colours his picture, though—as in the storm episode in this work—he well knows how to paint on a large canvas, yet always with artistic restraint. Admirably played by the orchestra, the Tone-poem and its composer received a cordial reception.&rdquo;
+                  </p>
+                  <footer className="pt-3 border-t border-stone-200 text-xs font-mono uppercase tracking-widest text-amber-900 font-semibold">
+                    — The Musical Times (1907)
+                  </footer>
+                </blockquote>
+              </div></section>
             </div>
           </div>
         </section>
@@ -263,72 +294,7 @@ export const ArthurHerveyPost: React.FC<ArthurHerveyPostProps> = ({ onBack, isFe
         )}
 
         {/* Contemporary Reviews Popup Dialog */}
-        {showReviewsPopup && (
-          <div
-            className="fixed inset-0 z-50 bg-stone-950/80 backdrop-blur-xs flex items-center justify-center p-4 cursor-pointer"
-            onClick={() => setShowReviewsPopup(false)}
-          >
-            <div
-              className="bg-[#FAF8F5] border-2 border-[#765B37] rounded-lg max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl relative cursor-default overflow-hidden"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="flex items-center justify-between px-5 py-3.5 bg-white border-b border-stone-200 shrink-0">
-                <h3 className="font-serif text-xl sm:text-2xl font-bold text-stone-900">
-                  Contemporary reviews
-                </h3>
-                <button
-                  type="button"
-                  onClick={() => setShowReviewsPopup(false)}
-                  className="p-1 rounded hover:bg-stone-100 text-stone-500 hover:text-stone-900 transition-colors cursor-pointer shrink-0"
-                  aria-label="Close"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
 
-              <div className="overflow-y-auto p-5 sm:p-6 text-left space-y-5 font-serif text-stone-800 text-base sm:text-lg leading-relaxed">
-                <p>
-                  The most extensive review of &lsquo;Summer&rsquo; was given in <em>The Times</em> (26 September). It began by reminding the reader that three of the composer&apos;s tone poems have been given at previous Cardiff Festivals: these included <em>On the Heights</em> and <em>On the March</em>, both performed in 1902 and <em>In the East</em> which was premiered in 1904.
-                </p>
-
-                <blockquote className="p-5 sm:p-6 bg-white border-l-4 border-amber-800 border-y border-r border-stone-200 rounded-r shadow-xs space-y-3">
-                  <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
-                    &ldquo;The second part of the concert began with a new overture by Mr. Arthur Hervey, three of whose characteristic tone-pictures have been given for the first time at previous Cardiff festivals. The new work is entitled &quot;Summer,&quot; and is a remarkably successful piece of landscape-painting in music. Two beautiful themes of voluptuous warmth are interwoven with great skill, and the section which represents a thunderstorm does so in an unconventional manner, which never once suggests the &quot;Pastoral Symphony,&quot; and surely deserves credit for not suggesting it, especially since the key of both is F major. Not only is the scoring rich and scholarly, but the structure of the piece is interesting and the manipulation of the themes most skilful. The composer conducted a very successful performance.&rdquo;
-                  </p>
-                  <footer className="pt-3 border-t border-stone-200 text-xs font-mono uppercase tracking-widest text-amber-900 font-semibold">
-                    — The Times (26 September 1907)
-                  </footer>
-                </blockquote>
-
-                <p>
-                  <em>The Observer</em> (29 September) was less enthusiastic:
-                </p>
-
-                <blockquote className="p-5 sm:p-6 bg-white border-l-4 border-amber-800 border-y border-r border-stone-200 rounded-r shadow-xs space-y-3">
-                  <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
-                    &ldquo;Mr Arthur Hervey who has so often given proof of his freshness and melodic gifts in the &lsquo;descriptive overture&rsquo; style, was not heard at his best in &lsquo;Summer&rsquo;. It contains some graceful writing it is true, but it lacked the character which made his &lsquo;Youth&rsquo; and &lsquo;On the Heights&rsquo; so pleasing and, in a sense, distinctive.&rdquo;
-                  </p>
-                  <footer className="pt-3 border-t border-stone-200 text-xs font-mono uppercase tracking-widest text-amber-900 font-semibold">
-                    — The Observer (29 September 1907)
-                  </footer>
-                </blockquote>
-
-                <p>
-                  <em>The Musical Times</em> was more positive:
-                </p>
-
-                <blockquote className="p-5 sm:p-6 bg-white border-l-4 border-amber-800 border-y border-r border-stone-200 rounded-r shadow-xs space-y-3">
-                  <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
-                    &ldquo;Two of the octet of novelties were presented in the second part of the programme. The first of these was a Tone-poem for orchestra entitled &lsquo;Summer,&rsquo; composed expressly for the occasion and conducted by Mr. Arthur Hervey. Mainly constructed on two themes, &lsquo;Summer&rsquo; and &lsquo;Nature,&rsquo; Mr. Hervey’s latest work gives further proof of his poetic temperament and creative gifts. Eminently refined in his orchestration, he never over-colours his picture, though—as in the storm episode in this work—he well knows how to paint on a large canvas, yet always with artistic restraint. Admirably played by the orchestra, the Tone-poem and its composer received a cordial reception.&rdquo;
-                  </p>
-                  <footer className="pt-3 border-t border-stone-200 text-xs font-mono uppercase tracking-widest text-amber-900 font-semibold">
-                    — The Musical Times (1907)
-                  </footer>
-                </blockquote>
-              </div>
-            </div>
-          </div>
-        )}
 </ReadOnPopup>
       </div>
     </article>

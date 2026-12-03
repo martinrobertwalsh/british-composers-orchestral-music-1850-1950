@@ -18,7 +18,6 @@ export const NormanONeillPost: React.FC<NormanONeillPostProps> = ({ onBack }) =>
   const [activeImageModal, setActiveImageModal] = useState<{ src: string; title: string } | null>(null);
   const [isDeliusLetterTextOpen, setIsDeliusLetterTextOpen] = useState<boolean>(false);
   const [showDeliusPopup, setShowDeliusPopup] = useState<boolean>(false);
-  const [showReviewsPopup, setShowReviewsPopup] = useState<boolean>(false);
   const inAutumnPlayer = useArchiveWorkPlayer();
 
   const seekAudio = (seconds: number) => {
@@ -81,7 +80,7 @@ export const NormanONeillPost: React.FC<NormanONeillPostProps> = ({ onBack }) =>
         </section>
 
         {/* Section 3: Work Page — In Autumn (Tone Poem) */}
-        <section id="oneill-autumn-workpage" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
+        <section data-work-about={0} id="oneill-autumn-workpage" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
           <div className="text-center mb-8 pb-6 border-b border-stone-200">
             <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-stone-900 mb-4">
               In Autumn (Tone Poem)
@@ -185,14 +184,44 @@ export const NormanONeillPost: React.FC<NormanONeillPostProps> = ({ onBack }) =>
 
             {/* Contemporary Reviews Pop-up Button */}
             <div className="pt-2 flex justify-center">
-              <button
-                type="button"
-                onClick={() => setShowReviewsPopup(true)}
-                className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-amber-50/80 text-amber-900 hover:text-amber-950 border border-stone-300 hover:border-amber-800/60 rounded-md font-serif text-sm sm:text-base font-semibold shadow-2xs transition-colors cursor-pointer no-underline"
-              >
-                <Newspaper className="w-4 h-4 text-amber-900 shrink-0" />
-                <span>Contemporary reviews</span>
-              </button>
+              <section className="my-6 w-full text-left space-y-3"><h3 className="font-serif text-2xl font-bold">Contemporary reviews</h3><div className="text-left space-y-5 font-serif text-stone-800 text-base sm:text-lg leading-relaxed">
+                <div className="p-4 sm:p-5 bg-white border border-stone-300 rounded-md shadow-xs space-y-2 text-stone-900">
+                  <p>
+                    First performed at the Queens Hall Promenade Concert Oct 1901 (H. J. Wood)
+                  </p>
+                  <p>
+                    Bournemouth Orchestra. Dec 1901. (Dan Godfrey)
+                  </p>
+                  <p>
+                    Manchester at &ldquo;Gentlemens Concerts&rdquo; Jan 1902. (Hans Richter)
+                  </p>
+                  <p>
+                    Birmingham (The Halford Concerts Society) Feb 1903. (conducted O&apos;Neill)
+                  </p>
+                </div>
+
+                <p>
+                  The reception at Queen’s Hall was warmly enthusiastic, with reviewers noting the composer’s command of the modern orchestra:
+                </p>
+
+                <blockquote className="p-5 sm:p-6 bg-white border-l-4 border-amber-800 border-y border-r border-stone-200 rounded-r shadow-xs space-y-3">
+                  <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
+                    &ldquo;Mr. Norman O’Neill’s concert overture &lsquo;In Autumn&rsquo;, performed under Mr. Henry J. Wood at the Queen’s Hall Promenade Concerts, is a work of conspicuous merit and individuality. The composer handles the orchestral forces with a lightness and imaginative colour that show both fine training and genuine poetical feeling... It was received with warm and well-merited applause.&rdquo;
+                  </p>
+                  <footer className="pt-3 border-t border-stone-200 text-xs font-mono uppercase tracking-widest text-amber-900 font-semibold">
+                    — The Musical Times (1901)
+                  </footer>
+                </blockquote>
+
+                <blockquote className="p-5 sm:p-6 bg-white border-l-4 border-amber-800 border-y border-r border-stone-200 rounded-r shadow-xs space-y-3">
+                  <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
+                    &ldquo;The concert concluded with the first performance of a new concert overture by Mr. Norman O’Neill entitled &lsquo;In Autumn.&rsquo; It is a picturesque and delightfully orchestrated piece of tone-painting, full of melodic charm and orchestral resource. The composer was summoned to the platform to acknowledge prolonged applause.&rdquo;
+                  </p>
+                  <footer className="pt-3 border-t border-stone-200 text-xs font-mono uppercase tracking-widest text-amber-900 font-semibold">
+                    — The Times (October 1901)
+                  </footer>
+                </blockquote>
+              </div></section>
             </div>
           </div>
         </section>
@@ -369,70 +398,7 @@ export const NormanONeillPost: React.FC<NormanONeillPostProps> = ({ onBack }) =>
         )}
 
         {/* Contemporary Reviews Popup Dialog */}
-        {showReviewsPopup && (
-          <div
-            className="fixed inset-0 z-50 bg-stone-950/80 backdrop-blur-xs flex items-center justify-center p-4 cursor-pointer"
-            onClick={() => setShowReviewsPopup(false)}
-          >
-            <div
-              className="bg-[#FAF8F5] border-2 border-[#765B37] rounded-lg max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl relative cursor-default overflow-hidden"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="flex items-center justify-between px-5 py-3.5 bg-white border-b border-stone-200 shrink-0">
-                <h3 className="font-serif text-xl sm:text-2xl font-bold text-stone-900">
-                  Contemporary reviews
-                </h3>
-                <button
-                  type="button"
-                  onClick={() => setShowReviewsPopup(false)}
-                  className="p-1 rounded hover:bg-stone-100 text-stone-500 hover:text-stone-900 transition-colors cursor-pointer shrink-0"
-                  aria-label="Close"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
 
-              <div className="overflow-y-auto p-5 sm:p-6 text-left space-y-5 font-serif text-stone-800 text-base sm:text-lg leading-relaxed">
-                <div className="p-4 sm:p-5 bg-white border border-stone-300 rounded-md shadow-xs space-y-2 text-stone-900">
-                  <p>
-                    First performed at the Queens Hall Promenade Concert Oct 1901 (H. J. Wood)
-                  </p>
-                  <p>
-                    Bournemouth Orchestra. Dec 1901. (Dan Godfrey)
-                  </p>
-                  <p>
-                    Manchester at &ldquo;Gentlemens Concerts&rdquo; Jan 1902. (Hans Richter)
-                  </p>
-                  <p>
-                    Birmingham (The Halford Concerts Society) Feb 1903. (conducted O&apos;Neill)
-                  </p>
-                </div>
-
-                <p>
-                  The reception at Queen’s Hall was warmly enthusiastic, with reviewers noting the composer’s command of the modern orchestra:
-                </p>
-
-                <blockquote className="p-5 sm:p-6 bg-white border-l-4 border-amber-800 border-y border-r border-stone-200 rounded-r shadow-xs space-y-3">
-                  <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
-                    &ldquo;Mr. Norman O’Neill’s concert overture &lsquo;In Autumn&rsquo;, performed under Mr. Henry J. Wood at the Queen’s Hall Promenade Concerts, is a work of conspicuous merit and individuality. The composer handles the orchestral forces with a lightness and imaginative colour that show both fine training and genuine poetical feeling... It was received with warm and well-merited applause.&rdquo;
-                  </p>
-                  <footer className="pt-3 border-t border-stone-200 text-xs font-mono uppercase tracking-widest text-amber-900 font-semibold">
-                    — The Musical Times (1901)
-                  </footer>
-                </blockquote>
-
-                <blockquote className="p-5 sm:p-6 bg-white border-l-4 border-amber-800 border-y border-r border-stone-200 rounded-r shadow-xs space-y-3">
-                  <p className="font-serif italic text-base sm:text-lg text-stone-800 leading-relaxed">
-                    &ldquo;The concert concluded with the first performance of a new concert overture by Mr. Norman O’Neill entitled &lsquo;In Autumn.&rsquo; It is a picturesque and delightfully orchestrated piece of tone-painting, full of melodic charm and orchestral resource. The composer was summoned to the platform to acknowledge prolonged applause.&rdquo;
-                  </p>
-                  <footer className="pt-3 border-t border-stone-200 text-xs font-mono uppercase tracking-widest text-amber-900 font-semibold">
-                    — The Times (October 1901)
-                  </footer>
-                </blockquote>
-              </div>
-            </div>
-          </div>
-        )}
 </ReadOnPopup>
       </div>
     </article>
