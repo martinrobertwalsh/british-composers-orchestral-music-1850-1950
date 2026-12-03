@@ -78,7 +78,7 @@ useEffect(() => {
     <article id="featured-post" className="w-full bg-[#FAF8F5] text-stone-900 py-12 px-4 sm:px-6 lg:px-8 selection:bg-amber-200 selection:text-stone-900">
       <div className="max-w-4xl mx-auto">
         {/* Header Bar: Featured Post label on left, Jump to Audio right-justified on same level */}
-        
+
 
         {/* Post Title */}
         <header className="text-center mb-8 pb-6 border-b border-stone-200">
@@ -93,7 +93,7 @@ useEffect(() => {
 
               {/* Quick Movement Jump Buttons Bar under Audio */}
               <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-                
+
                 {movementJumps.map((jump, idx) => (
                   <button
                     key={idx}
@@ -106,25 +106,33 @@ useEffect(() => {
                     }`}
                     title={`Jump to ${jump.title} (${jump.timeStr})`}
                   >
-                    
+
                     <span>{jump.label}</span>
                   </button>
                 ))}
               </div>
 
-              
+
             </div>
+        <div className="recording-score-snippets mt-4 mb-2 flex flex-wrap gap-3"><button
+                  type="button"
+                  onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/snippet_89ad4c83.jpg`)}
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-amber-50/80 text-amber-900 hover:text-amber-950 border border-stone-300 hover:border-amber-800/60 rounded-md font-serif text-sm sm:text-base font-semibold shadow-2xs transition-colors cursor-pointer no-underline"
+                >
+                  <Music className="w-4 h-4 text-amber-900 shrink-0" />
+                  <span>SCORE SNIPPET</span>
+                </button></div>
         <button ref={readOnTrigger} type="button" onClick={()=>setReadOnOpen(true)} className="mt-5 inline-block font-serif text-3xl sm:text-4xl text-black underline underline-offset-8 hover:text-black cursor-pointer">Read on ....</button>
         {readOnOpen&&createPortal(<div className="fixed inset-0 z-40 bg-stone-950/75 flex items-center justify-center p-4" onClick={closeReadOn}><div ref={readOnPanel} role="dialog" aria-modal="true" aria-labelledby="macfarren-read-on-title" className="w-full max-w-4xl max-h-[85dvh] overflow-y-auto overscroll-contain bg-[#FAF8F5] rounded-lg border border-[#bda77e] shadow-2xl" onClick={event=>event.stopPropagation()}><div className="sticky top-0 z-10 flex justify-between items-center gap-4 p-4 bg-[#FAF8F5] border-b border-stone-200"><h2 id="macfarren-read-on-title" className="font-serif text-2xl text-amber-900">Read on ....</h2><button type="button" aria-label="Close Read on popup" onClick={closeReadOn} className="cursor-pointer"><X className="w-7 h-7"/></button></div><div className="p-4 sm:p-6">
         {/* Section 1: Biography */}
         <section id="macfarren-bio">
           {/* Walter Macfarren Photo on Left & Compact Audio Realisations + Opening Paragraph on Right */}
           <div className="mt-8 mb-4 flex flex-col sm:flex-row gap-6 sm:gap-8 items-center sm:items-start">
-            
+
 
             <div className="flex-1 min-w-0 w-full flex flex-col gap-5">
               {/* Audio Realisations Work-Page Selector */}
-              
+
 
               <p className="font-serif text-stone-800 text-lg sm:text-xl leading-relaxed text-left first-letter:text-5xl first-letter:font-bold first-letter:text-stone-900 first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:leading-none">
                 Born in London in 1826, Walter showed a gift for music early on; he was a choir-boy at Westminster Abbey, and sang at the coronation of Queen Victoria. When his voice broke, he had thoughts of becoming an artist, and took some lessons in painting, and then served as salesman in a piano shop in Brighton.
@@ -163,14 +171,7 @@ useEffect(() => {
               Symphony in B flat (1879)
             </h2>
 <div className="mt-2 mb-5 flex justify-start">
-                <button
-                  type="button"
-                  onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/snippet_89ad4c83.jpg`)}
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-amber-50/80 text-amber-900 hover:text-amber-950 border border-stone-300 hover:border-amber-800/60 rounded-md font-serif text-sm sm:text-base font-semibold shadow-2xs transition-colors cursor-pointer no-underline"
-                >
-                  <Music className="w-4 h-4 text-amber-900 shrink-0" />
-                  <span>SCORE SNIPPET</span>
-                </button>
+
               </div>
 
             <div className="font-serif text-stone-800 text-lg sm:text-xl leading-relaxed text-left space-y-5 mb-6">
@@ -182,7 +183,7 @@ useEffect(() => {
               </p>
             </div>
 
-            
+
 
             <p className="font-serif text-stone-800 text-lg sm:text-xl leading-relaxed text-left mt-6">
               The symphony received a number of performances in some surprising places. These are noted, with dates, on the inside cover of the score. For a relatively &lsquo;minor&rsquo; composer this record of performance was impressive to say the least. However, it was not typical; many composers would achieve maybe one and if lucky a single repeat elsewhere. The work was even revived after a ten year gap just two years before Macfarren died.
@@ -393,7 +394,7 @@ useEffect(() => {
               </figcaption>
             </figure>
 
-            
+
           </div>
         </section>
 
