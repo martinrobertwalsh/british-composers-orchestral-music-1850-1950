@@ -214,7 +214,7 @@ export const TO_FOLLOW_ARTICLES = ALL_TO_FOLLOW_ARTICLES.filter(article=>['morri
 
 export interface ToFollowTabProps {initialArticleId?:string|null;}
 const SAMPLE_WORKS:Record<string,{work:string;workDate:string;videoId:string;aboutNote?:string;movements?:readonly string[]}>={
- morris:{work:'Sinfonia in C major — 2nd movement',workDate:'1928',videoId:'VW4pC2-k5tw',aboutNote:'No work notes or reviews are available.',movements:["Allegro","Andante mosso","Tempo di Gavotto, con anima","Ciacona: Maestoso assai"]},
+ morris:{work:'Sinfonia in C major — 2nd movement',workDate:'1928',videoId:'VW4pC2-k5tw',aboutNote:'No work notes or reviews are currently available.',movements:["Allegro","Andante mosso","Tempo di Gavotto, con anima","Ciacona: Maestoso assai"]},
  godfrey:{work:'Coronation Prize March',workDate:'1902',videoId:'m3VZtszG4z0'}
 };
 export const ToFollowTab:React.FC<ToFollowTabProps>=({initialArticleId=null})=>{
