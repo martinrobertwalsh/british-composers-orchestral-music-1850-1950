@@ -224,11 +224,6 @@ export const NormanONeillPost: React.FC<NormanONeillPostProps> = ({ onBack }) =>
             </div>
           </div>
         </section>
-        {/* Acknowledgement */}
-        <p className="mt-8 pt-6 border-t border-stone-200/80 text-sm sm:text-base font-serif italic text-stone-700 leading-relaxed text-center">
-          I am grateful to <strong className="font-bold text-stone-900">Katherine Jessel</strong>, Norman O’Neill’s granddaughter, for permission to create and share realisations of his music.
-        </p>
-
         {/* Delius letter popup */}
         {showDeliusPopup && (
           <div
