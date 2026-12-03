@@ -1,14 +1,14 @@
-import {AudioLoadingLabel} from './AudioLoadingLabel';
+import {ReadOnPopup} from './ReadOnPopup';
 import React, { useState } from 'react';
 import { ArchivalImageModal } from './ArchivalImageModal';
 import { Volume2, ArrowUp, ZoomIn, ArrowLeft, BookOpen, PenLine, X, Newspaper, Award, Music } from 'lucide-react';
 import { QuaversIcon } from './QuaversIcon';
 import { HolePunchMargin } from './HolePunchMargin';
 import { ListenToItAllLink } from './ListenToItAllLink';
-import { FramedYouTubePlayer, scrollToYouTubePlayer } from './FramedYouTubePlayer';
-import { useYouTubeWorkPlayer } from '../utils/youtubePlayer';
+import {ArchiveAudioPlayer} from './ArchiveAudioPlayer';
+import {useArchiveWorkPlayer} from '../utils/useArchiveWorkPlayer';
 
-const HERVEY_YT_VIDEO_ID = '9Biwq8hOWzk';
+
 
 interface ArthurHerveyPostProps {
   onBack?: () => void;
@@ -19,7 +19,7 @@ export const ArthurHerveyPost: React.FC<ArthurHerveyPostProps> = ({ onBack, isFe
   const [activeImageModal, setActiveImageModal] = useState<string | null>(null);
   const [showReviewsPopup, setShowReviewsPopup] = useState<boolean>(false);
   const [showPrizePopup, setShowPrizePopup] = useState<boolean>(false);
-  const summerPlayer = useYouTubeWorkPlayer(HERVEY_YT_VIDEO_ID);
+  const summerPlayer = useArchiveWorkPlayer();
 
   const seekAudio = (seconds: number) => {
     summerPlayer.seekWithFade(seconds);
@@ -49,39 +49,18 @@ export const ArthurHerveyPost: React.FC<ArthurHerveyPostProps> = ({ onBack, isFe
             Arthur Hervey (1855–1922)
           </h1>
         </header>
+<ArchiveAudioPlayer title="Summer (1907)" src="https://archive.org/download/hervey-summer/Hervey%20Summer.mp3" audioRef={summerPlayer.audioRef} id="hervey-summer-audio-player" showBack/>
+<ReadOnPopup id="arthurherveypost">
 
         {/* Section 1: Biography */}
         <section id="hervey-bio">
           {/* Arthur Hervey Photo on Left & Compact Audio Realisations + Opening Paragraph on Right */}
           <div className="mt-8 mb-4 flex flex-col sm:flex-row gap-6 sm:gap-8 items-center sm:items-start">
-            
+
 
             <div className="flex-1 min-w-0 w-full flex flex-col gap-5">
               {/* Audio Realisations Work-Page Selector */}
-              <div
-                id="hervey-audio-selector"
-                className="w-full sm:w-1/2 scroll-mt-24"
-              >
-                <div className="w-full bg-white border border-stone-300 rounded-lg px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-2xs text-left">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="font-serif text-base sm:text-lg font-bold tracking-wider text-amber-900 uppercase">
-                      Audio Realisation
-                    </span>
-                    <QuaversIcon ascending className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
-                  </div>
 
-                  <button
-                    type="button"
-                    onClick={() => { summerPlayer.togglePlay(); }}
-                    className="audio-work-link w-full flex items-center justify-between gap-2 px-3 py-2 bg-[#FAF8F5] hover:bg-amber-50/70 border border-stone-300 hover:border-amber-800/60 rounded-md text-left transition-colors cursor-pointer group"
-                  >
-                    <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">
-                      Summer (Tone Poem)
-                    </div>
-                    
-                  <AudioLoadingLabel player={summerPlayer} speaker/></button>
-                </div>
-              </div>
 
               <p className="font-serif text-stone-800 text-lg sm:text-xl leading-relaxed text-left first-letter:text-5xl first-letter:font-bold first-letter:text-stone-900 first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:leading-none">
                 Hervey was born in Paris to Irish parents who were rich landowners in Ireland. The actual family name was Harvey but for some reason Arthur chose to change his surname to Hervey. The family seat had been at{' '}
@@ -139,16 +118,7 @@ export const ArthurHerveyPost: React.FC<ArthurHerveyPostProps> = ({ onBack, isFe
             </h2>
 
             {/* Framed Archival YouTube Player */}
-            <FramedYouTubePlayer
-              player={summerPlayer}
-              iframeId="hervey-summer-youtube-player"
-              title="Arthur Hervey - Summer (Tone Poem)"
-              caption={
-                <>
-                  Arthur Hervey — <em>Summer</em> (Tone Poem)
-                </>
-              }
-            />
+
 
             <div className="mt-5 flex justify-center">
               <button
@@ -229,29 +199,6 @@ export const ArthurHerveyPost: React.FC<ArthurHerveyPostProps> = ({ onBack, isFe
             </div>
           </div>
         </section>
-
-        {/* Bottom Navigation Buttons */}
-        <div className="mt-14 pt-8 border-t border-stone-300 flex flex-wrap items-center justify-center gap-3 text-center">
-          <button
-            type="button"
-            onClick={() => window.scrollTo({ top: 350, behavior: 'smooth' })}
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-white hover:bg-stone-100 text-stone-800 border border-stone-300 rounded-lg font-serif text-sm font-semibold shadow-2xs hover:shadow-xs transition-all cursor-pointer"
-          >
-            <ArrowUp className="w-4 h-4 text-amber-900" />
-            <span>Return to top</span>
-          </button>
-          {onBack && (
-            <button
-              type="button"
-              onClick={onBack}
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-stone-900 hover:bg-stone-800 text-stone-100 rounded-lg font-serif text-sm font-semibold shadow-2xs transition-all cursor-pointer"
-            >
-              <ArrowLeft className="w-4 h-4 text-amber-300" />
-              <span>Back to To Follow Cards</span>
-            </button>
-          )}
-        </div>
-
         {/* Annual Arthur Hervey Prize at RAM Pop-up */}
         {showPrizePopup && (
           <div
@@ -284,7 +231,7 @@ export const ArthurHerveyPost: React.FC<ArthurHerveyPostProps> = ({ onBack, isFe
 
               <div className="overflow-y-auto p-5 sm:p-6">
                 <div className="flex flex-col sm:flex-row gap-6 items-start p-5 bg-white border border-stone-300 rounded-md shadow-xs">
-                  
+
 
                   <div className="flex-1 font-serif text-stone-800 text-base sm:text-lg leading-relaxed">
                     <p>
@@ -382,6 +329,7 @@ export const ArthurHerveyPost: React.FC<ArthurHerveyPostProps> = ({ onBack, isFe
             </div>
           </div>
         )}
+</ReadOnPopup>
       </div>
     </article>
   );

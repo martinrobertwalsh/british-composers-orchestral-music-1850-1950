@@ -1,5 +1,23 @@
 [
   {
+    "id": "oneill",
+    "name": "Norman O’Neill",
+    "dates": "1875–1934",
+    "work": "In Autumn — Tone Poem (1901)",
+    "image": "/british-composers-orchestral-music-1850-1950/assets/aistudio/norman_oneill_portrait.webp?v=4",
+    "collection": "archive",
+    "url": "https://martinrobertwalsh.github.io/british-composers-orchestral-music-1850-1950/share/archive/oneill/"
+  },
+  {
+    "id": "hervey",
+    "name": "Arthur Hervey",
+    "dates": "1855–1922",
+    "work": "Summer (1907)",
+    "image": "/british-composers-orchestral-music-1850-1950/assets/aistudio/arthur_hervey_portrait.webp?v=4",
+    "collection": "archive",
+    "url": "https://martinrobertwalsh.github.io/british-composers-orchestral-music-1850-1950/share/archive/hervey/"
+  },
+  {
     "id": "percy-pitt",
     "name": "Percy Pitt",
     "dates": "1869–1932",
@@ -52,24 +70,6 @@
     "image": "/british-composers-orchestral-music-1850-1950/assets/aistudio/speer_portrait_restored.webp?v=4",
     "collection": "archive",
     "url": "https://martinrobertwalsh.github.io/british-composers-orchestral-music-1850-1950/share/archive/speer/"
-  },
-  {
-    "id": "hervey",
-    "name": "Arthur Hervey",
-    "dates": "1855–1922",
-    "work": "Summer (1907)",
-    "image": "/british-composers-orchestral-music-1850-1950/assets/aistudio/arthur_hervey_portrait.webp?v=4",
-    "collection": "to-follow",
-    "url": "https://martinrobertwalsh.github.io/british-composers-orchestral-music-1850-1950/share/to-follow/hervey/"
-  },
-  {
-    "id": "oneill",
-    "name": "Norman O’Neill",
-    "dates": "1875–1934",
-    "work": "In Autumn — Tone Poem (1901)",
-    "image": "/british-composers-orchestral-music-1850-1950/assets/aistudio/norman_oneill_portrait.webp?v=4",
-    "collection": "to-follow",
-    "url": "https://martinrobertwalsh.github.io/british-composers-orchestral-music-1850-1950/share/to-follow/oneill/"
   },
   {
     "id": "godfrey",

@@ -3,7 +3,8 @@ let sharedComposerOpened=false;
 function sharedPage(){
  const query=new URLSearchParams(window.location.search);
  const path=(window.location.pathname.split('/share/')[1]||'').split('/').filter(Boolean);
- return {id:query.get('composer')||path[1],collection:query.get('collection')||path[0]};
+ const id=query.get('composer')||path[1];
+ return {id,collection:['hervey','oneill'].includes(id??'')?'archive':query.get('collection')||path[0]};
 }
 export function useSharedComposer(cards:ReadonlyArray<{id:string}>,onSelect?:((id:string)=>void)){
  useEffect(()=>{if(sharedComposerOpened||!onSelect)return;const {id}=sharedPage();if(id&&cards.some(card=>card.id===id)){sharedComposerOpened=true;onSelect(id);}},[cards,onSelect]);

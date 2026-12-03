@@ -12,5 +12,6 @@ for(const item of catalog){
  const tags=[['property','og:title',title],['property','og:description',description],['property','og:type','article'],['property','og:url',item.url],['property','og:image',image],['property','og:image:alt',item.name],['property','og:site_name','Forgotten Composers'],['name','description',description],['name','twitter:card','summary'],['name','twitter:title',title],['name','twitter:description',description],['name','twitter:image',image]].map(([attr,key,value])=>'<meta '+attr+'="'+key+'" content="'+escapeHtml(value)+'">').join('\n');
  html=html.replace('</head>',tags+'\n<link rel="canonical" href="'+item.url+'">\n</head>');
  const dir=path.join('dist','share',item.collection,item.id);fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'index.html'),html);
+ if(['hervey','oneill'].includes(item.id)&&item.collection==='archive'){const oldDir=path.join('dist','share','to-follow',item.id);fs.mkdirSync(oldDir,{recursive:true});fs.writeFileSync(path.join(oldDir,'index.html'),html);}
 }
 console.log('Rendered '+catalog.length+' direct composer pages without redirects');

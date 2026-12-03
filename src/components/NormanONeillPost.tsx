@@ -1,14 +1,14 @@
-import {AudioLoadingLabel} from './AudioLoadingLabel';
+import {ReadOnPopup} from './ReadOnPopup';
 import React, { useState } from 'react';
 import { Volume2, ArrowUp, ZoomIn, X, ArrowLeft, BookOpen, PenLine, ExternalLink, Newspaper, Mail, Music } from 'lucide-react';
 import { QuaversIcon } from './QuaversIcon';
 import { HolePunchMargin } from './HolePunchMargin';
 import { ListenToItAllLink } from './ListenToItAllLink';
-import { FramedYouTubePlayer, scrollToYouTubePlayer } from './FramedYouTubePlayer';
+import {ArchiveAudioPlayer} from './ArchiveAudioPlayer';
 import { ArchivalImageModal } from './ArchivalImageModal';
-import { useYouTubeWorkPlayer } from '../utils/youtubePlayer';
+import {useArchiveWorkPlayer} from '../utils/useArchiveWorkPlayer';
 
-const ONEILL_YT_VIDEO_ID = 'GjSFZTRtagU';
+
 
 interface NormanONeillPostProps {
   onBack?: () => void;
@@ -19,7 +19,7 @@ export const NormanONeillPost: React.FC<NormanONeillPostProps> = ({ onBack }) =>
   const [isDeliusLetterTextOpen, setIsDeliusLetterTextOpen] = useState<boolean>(false);
   const [showDeliusPopup, setShowDeliusPopup] = useState<boolean>(false);
   const [showReviewsPopup, setShowReviewsPopup] = useState<boolean>(false);
-  const inAutumnPlayer = useYouTubeWorkPlayer(ONEILL_YT_VIDEO_ID);
+  const inAutumnPlayer = useArchiveWorkPlayer();
 
   const seekAudio = (seconds: number) => {
     inAutumnPlayer.seekWithFade(seconds);
@@ -42,39 +42,18 @@ export const NormanONeillPost: React.FC<NormanONeillPostProps> = ({ onBack }) =>
             Norman O’Neill (1875–1934)
           </h1>
         </header>
+<ArchiveAudioPlayer title="In Autumn (1901)" src="https://archive.org/download/o-neill-in-autumn/O%27Neill%20In%20Autumn.mp3" audioRef={inAutumnPlayer.audioRef} id="oneill-in-autumn-audio-player" showBack/>
+<ReadOnPopup id="normanoneillpost">
 
         {/* Section 1: Biography */}
         <section id="oneill-bio">
           {/* Norman O'Neill Photo on Left & Compact Audio Realisations + Opening Paragraph on Right */}
           <div className="mt-8 mb-4 flex flex-col sm:flex-row gap-6 sm:gap-8 items-center sm:items-start">
-            
+
 
             <div className="flex-1 min-w-0 w-full flex flex-col gap-5">
               {/* Audio Realisations Work-Page Selector */}
-              <div
-                id="oneill-audio-selector"
-                className="w-full sm:w-1/2 scroll-mt-24"
-              >
-                <div className="w-full bg-white border border-stone-300 rounded-lg px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-2xs text-left">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="font-serif text-base sm:text-lg font-bold tracking-wider text-amber-900 uppercase">
-                      Audio Realisation
-                    </span>
-                    <QuaversIcon ascending className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
-                  </div>
 
-                  <button
-                    type="button"
-                    onClick={() => { inAutumnPlayer.togglePlay(); }}
-                    className="audio-work-link w-full flex items-center justify-between gap-2 px-3 py-2 bg-[#FAF8F5] hover:bg-amber-50/70 border border-stone-300 hover:border-amber-800/60 rounded-md text-left transition-colors cursor-pointer group"
-                  >
-                    <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">
-                      In Autumn (Tone Poem)
-                    </div>
-                    
-                  <AudioLoadingLabel player={inAutumnPlayer} speaker/></button>
-                </div>
-              </div>
 
               <p className="font-serif text-stone-800 text-lg sm:text-xl leading-relaxed text-left first-letter:text-5xl first-letter:font-bold first-letter:text-stone-900 first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:leading-none">
                 Norman O’Neill was born in Kensington, London, the son of Irish artist G. B. O’Neill. He studied theory and composition with Arthur Somervell and from 1893, on the advice of the violinist Joachim, he continued his studies at the Hoch Conservatorium, Frankfurt. Here he joined a number of students who together became known as the Frankfurt Group – Percy Grainger, Cyril Scott, Roger Quilter and Balfour Gardiner – destined to have considerable influence on the development of English music.
@@ -113,16 +92,7 @@ export const NormanONeillPost: React.FC<NormanONeillPostProps> = ({ onBack }) =>
             </p>
 
             {/* Framed Archival YouTube Player */}
-            <FramedYouTubePlayer
-              player={inAutumnPlayer}
-              iframeId="oneill-autumn-youtube-player"
-              title="Norman O’Neill - In Autumn (Tone Poem)"
-              caption={
-                <>
-                  Norman O’Neill — <em>In Autumn</em> (Tone Poem)
-                </>
-              }
-            />
+
 
             <div className="mt-5 flex justify-center">
               <button
@@ -226,29 +196,6 @@ export const NormanONeillPost: React.FC<NormanONeillPostProps> = ({ onBack }) =>
             </div>
           </div>
         </section>
-
-        {/* Bottom Navigation Buttons */}
-        <div className="mt-14 pt-8 border-t border-stone-300 flex flex-wrap items-center justify-center gap-3 text-center">
-          <button
-            type="button"
-            onClick={() => window.scrollTo({ top: 350, behavior: 'smooth' })}
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-white hover:bg-stone-100 text-stone-800 border border-stone-300 rounded-lg font-serif text-sm font-semibold shadow-2xs hover:shadow-xs transition-all cursor-pointer"
-          >
-            <ArrowUp className="w-4 h-4 text-amber-900" />
-            <span>Return to top</span>
-          </button>
-          {onBack && (
-            <button
-              type="button"
-              onClick={onBack}
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-stone-900 hover:bg-stone-800 text-stone-100 rounded-lg font-serif text-sm font-semibold shadow-2xs transition-all cursor-pointer"
-            >
-              <ArrowLeft className="w-4 h-4 text-amber-300" />
-              <span>Back to To Follow Cards</span>
-            </button>
-          )}
-        </div>
-
         {/* Acknowledgement */}
         <p className="mt-8 pt-6 border-t border-stone-200/80 text-sm sm:text-base font-serif italic text-stone-700 leading-relaxed text-center">
           I am grateful to <strong className="font-bold text-stone-900">Katherine Jessel</strong>, Norman O’Neill’s granddaughter, for permission to create and share realisations of his music.
@@ -486,6 +433,7 @@ export const NormanONeillPost: React.FC<NormanONeillPostProps> = ({ onBack }) =>
             </div>
           </div>
         )}
+</ReadOnPopup>
       </div>
     </article>
   );

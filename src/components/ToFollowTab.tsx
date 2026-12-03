@@ -210,12 +210,10 @@ const ALL_TO_FOLLOW_ARTICLES: ToFollowArticle[] = [
 ];
 
 
-export const TO_FOLLOW_ARTICLES = ALL_TO_FOLLOW_ARTICLES.filter(article=>['oneill','hervey','morris','godfrey'].includes(article.id)).map(article=>({...article,quote:'',notableWork:article.id==='hervey'?'Summer (1907)':article.id==='morris'?'Sinfonia in C major — 2nd movement (1928)':article.notableWork}));
+export const TO_FOLLOW_ARTICLES = ALL_TO_FOLLOW_ARTICLES.filter(article=>['morris','godfrey'].includes(article.id)).map(article=>({...article,quote:'',notableWork:article.id==='morris'?'Sinfonia in C major — 2nd movement (1928)':article.notableWork}));
 
 export interface ToFollowTabProps {initialArticleId?:string|null;}
 const SAMPLE_WORKS:Record<string,{work:string;workDate:string;videoId:string}>={
- oneill:{work:'In Autumn',workDate:'1901',videoId:'8WcHupPBhRI'},
- hervey:{work:'Summer',workDate:'1907',videoId:'FsE7nqA5dT8'},
  morris:{work:'Sinfonia in C major — 2nd movement',workDate:'1928',videoId:'VW4pC2-k5tw'},
  godfrey:{work:'Coronation Prize March',workDate:'1902',videoId:'m3VZtszG4z0'}
 };

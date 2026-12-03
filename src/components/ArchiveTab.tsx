@@ -1,3 +1,5 @@
+const NormanONeillPost=React.lazy(()=>import('./NormanONeillPost').then(module=>({default:module.NormanONeillPost})));
+const ArthurHerveyPost=React.lazy(()=>import('./ArthurHerveyPost').then(module=>({default:module.ArthurHerveyPost})));
 const PercyPittPost=React.lazy(()=>import('./PercyPittPost').then(module=>({default:module.PercyPittPost})));
 import React, { useState, useEffect, useRef } from 'react';
 const FeaturedPost=React.lazy(()=>import('./FeaturedPost').then(module=>({default:module.FeaturedPost})));
@@ -20,6 +22,8 @@ export interface ArchiveArticle {
 }
 
 export const ARCHIVE_ARTICLES: ArchiveArticle[] = [
+ {id:'oneill',name:'Norman O’Neill',dates:'1875–1934',image:import.meta.env.BASE_URL+'assets/aistudio/norman_oneill_portrait.webp?v=4',quote:'',notableWork:'In Autumn — Tone Poem (1901)',tags:['Norman O’Neill','In Autumn','Tone Poem']},
+ {id:'hervey',name:'Arthur Hervey',dates:'1855–1922',image:import.meta.env.BASE_URL+'assets/aistudio/arthur_hervey_portrait.webp?v=4',quote:'',notableWork:'Summer (1907)',tags:['Arthur Hervey','Summer','Tone Poem']},
  {id:'percy-pitt',name:'Percy Pitt',dates:'1869–1932',image:import.meta.env.BASE_URL+'assets/aistudio/percy_pitt_sharp.webp?v=4',quote:'',notableWork:'Coronation March (1896)',tags:['Percy Pitt']},
   {
     id: 'macfarren',
@@ -134,6 +138,8 @@ export const ArchiveTab: React.FC<ArchiveTabProps> = ({ initialArticleId = null 
     window.scrollTo({ top: 380, behavior: 'smooth' });
   };
 
+ if(selectedArticleId==='oneill')return <NormanONeillPost onBack={handleBackToCarousel}/>;
+ if(selectedArticleId==='hervey')return <ArthurHerveyPost onBack={handleBackToCarousel}/>;
  if(selectedArticleId==='percy-pitt')return <PercyPittPost onBack={handleBackToCarousel}/>;
   // Selected Article Views
   if (selectedArticleId === 'macfarren') {
