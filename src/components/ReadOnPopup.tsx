@@ -99,10 +99,10 @@ export function ReadingButton({label,children,movements}:{label:'CONTEXT'|'Biogr
    <div className="fixed inset-0 z-40 bg-stone-950/75 flex items-center justify-center p-4" onClick={close}>
     <div ref={panel} role="dialog" aria-modal="true" aria-labelledby={title} className="w-full max-w-4xl max-h-[85dvh] overflow-y-auto overscroll-contain bg-[#FAF8F5] rounded-lg border border-[#bda77e] shadow-2xl" onClick={event=>event.stopPropagation()}>
      <div className={`sticky top-0 z-10 flex items-center justify-between gap-4 bg-[#FAF8F5] ${label==='CONTEXT'?'px-4 pt-4 pb-1 sm:px-6':'border-b border-stone-200 p-4'}`}>
-      <h2 id={title} className={label==='CONTEXT'?'font-serif text-3xl sm:text-4xl leading-tight text-amber-900':'font-serif text-2xl text-amber-900'}>{label==='CONTEXT'?'Context':label}</h2>
+      <h2 id={title} className={label==='CONTEXT'?'font-serif text-3xl sm:text-4xl font-bold leading-tight text-amber-900':'font-serif text-2xl text-amber-900'}>{label==='CONTEXT'?'Context':label}</h2>
       <button type="button" aria-label={'Close '+label} onClick={close} className="cursor-pointer"><X className="w-7 h-7"/></button>
      </div>
-     <div className={`recording-reading-content ${label==='CONTEXT'?'px-4 pt-2 pb-4 sm:px-6 sm:pb-6':'p-4 sm:p-6'}`}>
+     <div className={`recording-reading-content ${label==='CONTEXT'?'recording-context-content px-4 pt-2 pb-4 sm:px-6 sm:pb-6':'p-4 sm:p-6'}`}>
       {!!movements?.length&&<ul aria-label="Movements" className="mb-6 space-y-1 font-serif text-lg text-[#89651f]">
        {movements.map((movement,index)=>(
         <li key={index} className="grid grid-cols-[4.25em_minmax(0,1fr)]">
