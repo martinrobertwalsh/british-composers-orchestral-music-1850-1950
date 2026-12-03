@@ -65,6 +65,24 @@ export const NormanONeillPost: React.FC<NormanONeillPostProps> = ({ onBack }) =>
               In 1908 he became musical director at the Haymarket Theatre, establishing himself as England’s pre-eminent composer of theatrical incidental music, most famously for J. M. Barrie’s <em>Mary Rose</em> (1920) and Maeterlinck’s <em>The Blue Bird</em> (1910). He was elected Treasurer of the Royal Philharmonic Society in 1918, serving with distinction until his death in 1934. He joined the faculty of the Royal Academy of Music in 1924 as professor of composition.
             </p>
 
+            <p>
+              In the same year, 1908, he played a significant role in the formation of the short-lived Musical League of which he became secretary. Elgar was president, and the vice-president was Delius whom Norman first met in 1907, becoming one of the composer&rsquo;s closest friends. Delius dedicated his <em>Dance Rhapsody No. 2</em> to O&apos;Neill.
+            </p>
+            <p>
+              Delius was usually a visitor to O&apos;Neill&apos;s home, Pembroke Villas, on his occasional trips to England, and in December 1907 Norman made the first of his visits to Delius&rsquo;s home at Grez-sur-Loing. When Delius came again in June 1909 for the first complete performance of <em>A Mass of Life</em> he stayed with the O&rsquo;Neills, and in July Norman went on a walking holiday with Delius in the Black Forest. Much later it was O&rsquo;Neill who persuaded Delius to allow James Gunn to paint him, resulting in the familiar portrait of the blind and paralysed composer in his last years.
+            </p>
+            <p className="pt-1 text-base sm:text-lg">
+              <a
+                href="https://www.normanoneill.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-amber-900 hover:text-amber-950 no-underline font-medium transition-colors"
+              >
+                <span>See very comprehensive website on O&rsquo;Neill</span>
+                <ExternalLink className="w-4 h-4 shrink-0" />
+              </a>
+            </p>
+
             <div className="my-6 flex justify-center">
               <button
                 type="button"
@@ -242,8 +260,8 @@ export const NormanONeillPost: React.FC<NormanONeillPostProps> = ({ onBack }) =>
               </div>
 
               <div className="overflow-y-auto p-5 sm:p-6 font-serif text-stone-800 text-base sm:text-lg leading-relaxed">
-                <div className="flex flex-col sm:flex-row gap-6 sm:gap-7 items-center sm:items-start">
-                  <div className="w-52 sm:w-56 md:w-60 shrink-0 mx-auto sm:mx-0 flex flex-col gap-2.5">
+                <div className="flex justify-center">
+                  <div className="w-52 sm:w-56 md:w-60 max-w-full flex flex-col gap-2.5">
                     <figure className="w-full p-2 bg-white border-2 border-stone-300 rounded shadow-md text-center">
                       <div
                         className="overflow-hidden rounded border border-stone-200 bg-amber-50/40 cursor-pointer group relative"
@@ -281,25 +299,6 @@ export const NormanONeillPost: React.FC<NormanONeillPostProps> = ({ onBack }) =>
                     </button>
                   </div>
 
-                  <div className="flex-1 min-w-0 space-y-4">
-                    <p>
-                      In the same year, 1908, he played a significant role in the formation of the short-lived Musical League of which he became secretary. Elgar was president, and the vice-president was Delius whom Norman first met in 1907, becoming one of the composer&rsquo;s closest friends. Delius dedicated his <em>Dance Rhapsody No. 2</em> to O&apos;Neill.
-                    </p>
-                    <p>
-                      Delius was usually a visitor to O&apos;Neill&apos;s home, Pembroke Villas, on his occasional trips to England, and in December 1907 Norman made the first of his visits to Delius&rsquo;s home at Grez-sur-Loing. When Delius came again in June 1909 for the first complete performance of <em>A Mass of Life</em> he stayed with the O&rsquo;Neills, and in July Norman went on a walking holiday with Delius in the Black Forest. Much later it was O&rsquo;Neill who persuaded Delius to allow James Gunn to paint him, resulting in the familiar portrait of the blind and paralysed composer in his last years.
-                    </p>
-                    <p className="pt-1 text-base sm:text-lg">
-                      <a
-                        href="https://www.normanoneill.com/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-amber-900 hover:text-amber-950 no-underline font-medium transition-colors"
-                      >
-                        <span>See very comprehensive website on O&rsquo;Neill</span>
-                        <ExternalLink className="w-4 h-4 shrink-0" />
-                      </a>
-                    </p>
-                  </div>
                 </div>
               </div>
             </div>
