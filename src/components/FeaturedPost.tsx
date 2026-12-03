@@ -187,7 +187,7 @@ useEffect(() => {
               </h3>
             </div>
 
-            <div className="my-5 relative bg-white border border-stone-300 rounded-md shadow-sm font-serif font-normal text-stone-900 text-lg sm:text-xl leading-relaxed pl-12 sm:pl-16 pr-5 sm:pr-7 py-5 sm:py-6 space-y-6 text-left overflow-hidden">
+            <div className="my-5 font-serif font-normal text-stone-900 text-lg sm:text-xl leading-relaxed space-y-6 text-left">
 
 
               <div>
