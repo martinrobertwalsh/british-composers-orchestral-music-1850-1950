@@ -90,7 +90,7 @@ export const NormanONeillPost: React.FC<NormanONeillPostProps> = ({ onBack }) =>
                 className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-amber-50/80 text-amber-900 hover:text-amber-950 border border-stone-300 hover:border-amber-800/60 rounded-md font-serif text-sm sm:text-base font-semibold shadow-2xs transition-colors cursor-pointer no-underline"
               >
                 <Mail className="w-4 h-4 shrink-0 text-amber-800" />
-                <span>Friendship with Delius</span>
+                <span>Letter to O&rsquo;Neill from Delius</span>
               </button>
             </div>
           </div>
@@ -229,7 +229,7 @@ export const NormanONeillPost: React.FC<NormanONeillPostProps> = ({ onBack }) =>
           I am grateful to <strong className="font-bold text-stone-900">Katherine Jessel</strong>, Norman O’Neill’s granddaughter, for permission to create and share realisations of his music.
         </p>
 
-        {/* Friendship with Delius Pop-up */}
+        {/* Delius letter popup */}
         {showDeliusPopup && (
           <div
             className="fixed inset-0 z-50 bg-stone-950/80 backdrop-blur-xs flex items-center justify-center p-4 cursor-pointer"
@@ -247,7 +247,7 @@ export const NormanONeillPost: React.FC<NormanONeillPostProps> = ({ onBack }) =>
                   id="oneill-delius-modal-title"
                   className="font-serif text-xl sm:text-2xl font-bold text-stone-900"
                 >
-                  Friendship with Delius
+                  Letter to O&rsquo;Neill from Delius
                 </h3>
                 <button
                   type="button"
