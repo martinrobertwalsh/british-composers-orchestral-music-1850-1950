@@ -137,12 +137,8 @@ useEffect(() => {
         </section>
 
         {/* Section 3: Work Page */}
-        <section data-work-about={0} data-work-movements={["Andante lento: Allegro assai","Andante poco allegretto","Scherzo: Allegretto leggiero","Andante lento: Allegro con maestà"]} id="macfarren-score-samples" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
-          <div className="text-center mb-8 pb-6 border-b border-stone-200">
-<div className="mt-2 mb-5 flex justify-start">
-
-              </div>
-
+        <section data-work-about={0} data-work-movements={["Andante lento: Allegro assai","Andante poco allegretto","Scherzo: Allegretto leggiero","Andante lento: Allegro con maestà"]} id="macfarren-score-samples" className="scroll-mt-20">
+          <div>
             <div className="font-serif text-stone-800 text-lg sm:text-xl leading-relaxed text-left space-y-5 mb-6">
               <p className="first-letter:text-5xl first-letter:font-bold first-letter:text-stone-900 first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:leading-none">
                 This was presumed to be lost but I was fortunate enough to discover, through much searching online, an autograph score residing in the archives of the library of North-Western University, Illinois, 4000 miles away! The very helpful library staff kindly made a copy of the score.
