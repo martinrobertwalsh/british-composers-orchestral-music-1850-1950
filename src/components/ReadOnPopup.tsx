@@ -77,7 +77,7 @@ export function splitRecordingReading(children:React.ReactNode){
  return {biography,works,overlays};
 }
 
-export function ReadingButton({label,children,movements}:{label:'CONTEXT'|'Biography';children:React.ReactNode;movements?:WorkReading['movements']}){
+export function ReadingButton({label,children,movements,classicBiography=false}:{label:'CONTEXT'|'Biography';children:React.ReactNode;movements?:WorkReading['movements'];classicBiography?:boolean}){
  const showOverview=label==='CONTEXT'&&!!movements?.length&&React.Children.toArray(children).length>0
   && textOf(children).trim()!=='No work notes or reviews are currently available.';
  const [open,setOpen]=useState(false);
@@ -109,8 +109,8 @@ export function ReadingButton({label,children,movements}:{label:'CONTEXT'|'Biogr
   {open&&createPortal(
    <div className="fixed inset-0 z-40 bg-stone-950/75 flex items-center justify-center p-4" onClick={close}>
     <div ref={panel} role="dialog" aria-modal="true" aria-labelledby={title} className="w-full max-w-4xl max-h-[85dvh] overflow-y-auto overscroll-contain bg-[#FAF8F5] rounded-lg border border-[#bda77e] shadow-2xl" onClick={event=>event.stopPropagation()}>
-     <div className={`sticky top-0 z-10 flex items-center justify-between gap-4 bg-[#FAF8F5] ${label==='CONTEXT'?'border-0 px-4 pt-4 pb-4 sm:px-6':'border-b border-stone-200 p-4'}`}>
-      <h2 id={title} className="m-0 border-0 p-0 font-serif text-3xl font-bold leading-tight sm:text-4xl text-amber-900">{label==='CONTEXT'?'Context':label}</h2>
+     <div className={`sticky top-0 z-10 flex items-center justify-between gap-4 bg-[#FAF8F5] ${label==='CONTEXT'?'border-0 px-4 pt-4 pb-4 sm:px-6':classicBiography?'p-4 shadow-[inset_0_-1px_0_#e7e5e4]':'border-b border-stone-200 p-4'}`}>
+      <h2 id={title} className={classicBiography?'font-serif text-2xl text-amber-900':'m-0 border-0 p-0 font-serif text-3xl font-bold leading-tight sm:text-4xl text-amber-900'}>{label==='CONTEXT'?'Context':label}</h2>
       <button type="button" aria-label={'Close '+label} onClick={close} className="cursor-pointer"><X className="w-7 h-7"/></button>
      </div>
      <div data-overview-promoted={showOverview||undefined} className={`recording-reading-content ${label==='CONTEXT'?'recording-context-content px-4 pt-0 pb-4 sm:px-6 sm:pb-6':'p-4 sm:p-6'}`}>
@@ -130,19 +130,19 @@ export function ReadingButton({label,children,movements}:{label:'CONTEXT'|'Biogr
  </>;
 }
 
-export function RecordingLinks({work,biography}:{work?:WorkReading;biography?:React.ReactNode}){
+export function RecordingLinks({work,biography,classicBiography}:{work?:WorkReading;biography?:React.ReactNode;classicBiography?:boolean}){
  return <div className="recording-score-snippets mt-4 mb-2">
   {work?.snippets}
   <ReadingButton label="CONTEXT" movements={work?.movements}>{work?.notes.length?work.notes:!work?.movements?.length&&<p className="font-serif text-lg">No work notes or reviews are currently available.</p>}</ReadingButton>
-  {biography!==undefined&&<ReadingButton label="Biography">{biography}</ReadingButton>}
+  {biography!==undefined&&<ReadingButton label="Biography" classicBiography={classicBiography}>{biography}</ReadingButton>}
  </div>;
 }
 
-export function ReadOnPopup({children,recordings}:{id:string;children:React.ReactNode;recordings?:React.ReactNode[]}){
+export function ReadOnPopup({children,recordings,classicBiography}:{id:string;children:React.ReactNode;recordings?:React.ReactNode[];classicBiography?:boolean}){
  const {biography,works,overlays}=splitRecordingReading(children);
  return <>
-  {recordings?recordings.map((player,index)=><ShowComposerHeading.Provider key={index} value={index===0}>{player}<RecordingLinks work={works.get(index)} biography={index===0?biography:undefined}/></ShowComposerHeading.Provider>):<RecordingLinks work={works.get(0)} biography={biography}/>}
-  {recordings?.length===0&&<ReadingButton label="Biography">{biography}</ReadingButton>}
+  {recordings?recordings.map((player,index)=><ShowComposerHeading.Provider key={index} value={index===0}>{player}<RecordingLinks work={works.get(index)} biography={index===0?biography:undefined} classicBiography={classicBiography}/></ShowComposerHeading.Provider>):<RecordingLinks work={works.get(0)} biography={biography} classicBiography={classicBiography}/>}
+  {recordings?.length===0&&<ReadingButton label="Biography" classicBiography={classicBiography}>{biography}</ReadingButton>}
   {overlays}
  </>;
 }
