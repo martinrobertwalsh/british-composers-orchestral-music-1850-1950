@@ -24,10 +24,19 @@ export function ArchiveAudioPlayer({className='',title,src,movements=[],showBack
   if(element.error)element.load();
   element.play().catch(()=>{setLoading(false);setError('Playback could not start. Please try again.');});
  };
+ const toggle=()=>{
+  const element=audio.current;
+  if(!element)return;
+  if(element.paused)start();else element.pause();
+ };
  return <div ref={root} id={id} className={`archive-audio-player w-full max-w-md text-left ${className}`}>
   {showBack&&<><button type="button" aria-label="Composer index" className="player-composer-return inline-flex items-center gap-3 font-serif text-black cursor-pointer" onClick={()=>window.dispatchEvent(new CustomEvent('fc-composer-index'))}><span aria-hidden="true" className="composer-index-symbol">𝄞 <span className="composer-index-arrow">←</span></span><span>Composer index</span></button><ComposerShareLink/></>}
   <PlayerHeading title={title} source={src}/>
-  <div className="rounded-lg border border-[#b08a36] bg-white p-3">
+  <div onClick={event=>{
+        if(event.target instanceof Element && !event.target.closest('audio, button, a, input, select, textarea, label, [role="button"], [role="slider"]')){
+          toggle();
+        }
+      }} className="cursor-pointer rounded-lg border border-[#b08a36] bg-white p-3">
    <audio ref={audio} src={src} preload="metadata" controls aria-label={title} className="block w-full h-[42px]" onPlay={()=>pauseOtherAudios(audio.current)} onPlaying={()=>setLoading(false)} onWaiting={()=>setLoading(true)} onPause={()=>setLoading(false)} onEnded={()=>setLoading(false)} onError={()=>{setLoading(false);setError('Recording unavailable. Please try again shortly.');}}/>
    {loading&&<p role="status" className="mt-2 text-xs text-amber-900">Loading audio…</p>}
    {sample&&<p className="mt-2 font-serif text-sm tracking-wider text-amber-900">SAMPLE ONLY</p>}
