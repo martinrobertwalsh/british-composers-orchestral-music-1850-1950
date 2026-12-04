@@ -5,7 +5,7 @@ import {registerNavigationPlayer} from '../utils/navigationAudioFade';
 import {ComposerShareLink} from './ComposerShareLink';
 
 /** Direct Internet Archive audio, with native controls and the site's exit fade. */
-export function ArchiveAudioPlayer({className='',title,src,movements=[],showBack=false,sample=false,audioRef,id,waveform,waveformPulse}:{className?:string;title:string;src:string;movements?:Array<{label:string;time:number}>;showBack?:boolean;sample?:boolean;audioRef?:React.RefObject<HTMLAudioElement|null>;id?:string;waveform?:readonly number[];waveformPulse?:string}){
+export function ArchiveAudioPlayer({className='',title,src,movements=[],showBack=false,sample=false,audioRef,id,waveform}:{className?:string;title:string;src:string;movements?:Array<{label:string;time:number}>;showBack?:boolean;sample?:boolean;audioRef?:React.RefObject<HTMLAudioElement|null>;id?:string;waveform?:readonly number[]}){
  const ownAudio=useRef<HTMLAudioElement>(null);const audio=audioRef??ownAudio;
  const root=useRef<HTMLDivElement>(null);
  useEffect(()=>{const article=root.current?.closest('article');const layout=sample?'sample-recording-layout':'full-recording-layout';article?.classList.add(layout);return()=>article?.classList.remove(layout);},[sample]);
@@ -46,20 +46,18 @@ export function ArchiveAudioPlayer({className='',title,src,movements=[],showBack
         }
       }} className={waveform?'max-w-[520px] rounded-md border border-[#c2a878] bg-[#faf8f3] px-[18px] pt-4 pb-3.5 text-[#2b2825]':'cursor-pointer rounded-lg border border-[#b08a36] bg-white p-3'}>
    {waveform&&<>
-    <div className="relative mb-2 rounded-sm bg-linear-to-b from-[#b0b0b0] via-[#ededed] to-[#f5f5f5] focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[#8c6d3f]">
-     <div aria-hidden="true" className="relative flex h-[76px] items-center justify-between gap-px px-1">
+    <div className="relative mb-3 rounded-sm focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[#8c6d3f]">
+     <div aria-hidden="true" className="relative flex h-[54px] items-center gap-[2px]">
       {waveform.map((height,index)=>{
        const played=Math.max(0,Math.min(1,progress*waveform.length-index))*100;
-       const sampleIndex=Math.floor(playback.time*4)+(index%7)-3;
-       const level=playback.playing&&waveformPulse?parseInt(waveformPulse[sampleIndex]??'0',36)/35:0;
-       return <span key={index} className="w-[2px] min-w-0 shrink rounded-full transition-transform duration-200 motion-reduce:transition-none" style={{transform:level?`scaleY(${1+level*0.8})`:undefined,height:Math.max(3,Math.round(Math.pow(height/38,2)*(playback.playing&&waveformPulse?43:60))),backgroundImage:`linear-gradient(to right,#856736 ${played}%,#24282d ${played}%)`}}/>;
+       return <span key={index} className="min-w-0 flex-1 rounded-sm" style={{height,backgroundImage:`linear-gradient(to right,#5b6b82 ${played}%,#c8c2b6 ${played}%)`}}/>;
       })}
       <span data-waveform-playhead="" className="absolute inset-y-0 w-[1.5px] bg-[#8c6d3f]" style={{left:`${progress*100}%`}}/>
      </div>
      <input type="range" aria-label="Seek through recording" aria-valuetext={formatTime(playback.time)} min={0} max={playback.duration||1} step={0.1} value={playback.time} disabled={!playback.duration} className="absolute inset-0 m-0 h-full w-full cursor-pointer opacity-0" onChange={event=>{if(audio.current)audio.current.currentTime=event.currentTarget.valueAsNumber;}}/>
-     <button type="button" aria-label={playback.playing?'Pause':'Play'} onClick={toggle} className="absolute top-1/2 left-1/2 flex size-12 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-[#26282b]/55 text-xl text-white hover:bg-[#26282b]/75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#26282b]"><span aria-hidden="true">{playback.playing?'❚❚':'▶'}</span></button>
     </div>
     <div className="flex items-center gap-3.5 font-[Georgia,serif]">
+     <button type="button" aria-label={playback.playing?'Pause':'Play'} onClick={toggle} className="inline-flex min-h-7 min-w-7 cursor-pointer items-center justify-center p-1 text-sm hover:opacity-65">{playback.playing?'❚❚':'▶'}</button>
      <span className="text-[13px] tracking-[.02em] text-[#5e5850] tabular-nums">{formatTime(playback.time)} / {formatTime(playback.duration)}</span>
      <button type="button" aria-label={playback.muted?'Unmute':'Mute'} onClick={()=>{if(audio.current)audio.current.muted=!audio.current.muted;}} className="ml-auto inline-flex min-h-7 min-w-7 cursor-pointer items-center justify-center p-1 text-[15px] hover:opacity-65">{playback.muted?'🔇':'🔊'}</button>
     </div>

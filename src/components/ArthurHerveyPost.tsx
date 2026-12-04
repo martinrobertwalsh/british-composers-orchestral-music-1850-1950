@@ -17,32 +17,6 @@ interface ArthurHerveyPostProps {
 // RMS levels sampled evenly across the full Summer recording.
 const summerWaveform=[15, 18, 18, 26, 21, 22, 28, 34, 29, 30, 31, 28, 26, 23, 22, 21, 21, 19, 23, 21, 23, 26, 33, 27, 28, 34, 35, 33, 23, 15, 12, 18, 9, 15, 7, 14, 18, 15, 16, 19, 20, 23, 27, 31, 33, 34, 34, 37, 38, 34, 32, 33, 34, 36, 36, 21] as const;
 
-// Quarter-second RMS levels of Summer, encoded as base-36 digits.
-const summerPulse=
- 'cgeghhgghgedeeggggggffkjjjijkjkgiihiigiiiiiijiijhihhiijjklkjkjihhjjllkkkjkhijlkkkkkjjgijkjihjihfhjigffhihiijjihg' +
- 'ikjjjikjkkkjllllklmknnnnmnnrqpqqqsspqqssssmmmnllknnllllljlhijiihgijjgfjkjkkjkkkkjlljkkljkklljlklikkjljonmmlmnonn' +
- 'lkkjjjmnnmlmnnnmmmmmkkmmlkikoomlmomkkjlnomlkjjjjlnmllloonlklnomnpqponnrqpoorspnpqsrppptttuttuutusstuuuutuuuvuuuu' +
- 'uututrsqrtspqsrqopppqnopooopqqpopqqnopqqoqqqqqrsqooqrppnrtsqorrposstssrppoorqqqrtstpqstsqrqqrpsrrrqpqpqptrqrqsss' +
- 'ppqrrqqrrroqrqqpqsqqqtttssrsrpqssrpqsspqqqqrqpqqopqppoqrrppqqrpopnooqrnqqppooorrrppnnpqrrrqqoponqtuqrqqooprqqpoo' +
- 'ponmonmmmkjljjklmnmlmkllmkkkjlkiijkmlllonnlppponnmlljopommlmmmlnnmlmljihlmnonmmnmnomnnnmmmkmljklnlkjkjjklmmjjjjj' +
- 'jkkllkjkkkkkkljjimnnnomlllmnomjmlkkjkkmmlkllllmlmlkkjiikmnnnnnnmmllkllllmmkllkjjnlkkklllllnmmlnmomllmlmkmmnkjllj' +
- 'iijhgghighfgiiikkihhgfcfdfhdcdfffffedddecfgeeghjjmpqqqrrpqppoonmmlmmnnmmkjjjjlhkmnnlllmloolkmkjjjlllmmlmnlkkkllm' +
- 'mlllmnmkkljlnonmmnmlnqnnnnmnmmmjkjlmllnomlommmmompponlllnonoponmnmnnnnopoqoooqpqpqqqoopqqoomloooqrqqrusppqpprssr' +
- 'rsstvuutttttttstusttuvssqrqqorqqorrooppnnoqpqpompqpoqpmooqpppompqooqpmoroonnnprpnopompqqqpsqrrrqppnpqrrsqpnqqpqq' +
- 'qqprrstrrrrrorsrpsrttttttutsssrrrsutuvuvvwwwvuuuvuvuutvwvvvuuuuvwwwutvtuuuttuutssttvuutsrrssrrrrqqttvvvtstutssst' +
- 'rttttusrrttsrrssrrtssrpppppppnnoooonmmlmmmmmlnooooononlmllmkklkjkjkiijjkjihhhhgfedggighhihhhihhhgghghjihggikkkki' +
- 'jjjjjjjjihiigggghiihggfcdghggffgffffdfedgffeddddefedccdeggiihhhgggghhllnlkilllknmljkkkkkkiijliighfeadbacdccdddff' +
- 'fdeecgeecdcfefecfffecfddeaba988abbacbaaa879aba99889853000fijmmnllkkmlkkkjheddcefcgdbbaaa8aabbcdbbccbcdebbcbcddca' +
- 'cdeeecddcbbdcbeeiigggdfhfdecdfecefefgecbdb986006jmnopopnonnommlkhbacfddegeefgfeedddcdeffffehhhffgffeedefggggghih' +
- 'jlklkihijjiijkjjihhhghigeeedefddghhgfedeebbefgggefhffhhiiiijijigklllmjjilmikmllkklkkkjiklllnjkkklljllkjjiigjjkkj' +
- 'jjihhikkjjjjihggikkjhhijihjlmnllmllklklklmmlllkkllklmmmmmnmnnmlonlkjljnonmnnmmmklnlmmlmmmllnpqomoookknopnnmnpooo' +
- 'oqpppqqqqrpqpnnmnoonmnopopqpnrsssrqrqqprssrorssrrortsrrrssrrqsttsrrrsspqrssqrurrrqsttsrrssrqqstttrqssrrrrststuur' +
- 'tuuttsttvttstuvvtttuuustsssstuttttsrrqsuuvutturrrtuvuttutssrsutuvsuttsrstttsuusssuuvwusuussrsttstutrsutuvvusuvvu' +
- 'uvwxwutwwvttxxwutuvtvutvuuvtuvvtsuuuuttwuvvsvwwuuwxxwwuwxxxwwwvuuuvuvwvvuuutuuvvuuuttrtttssrtvuttuutusqsrrqsvsqs' +
- 'strrqsrtttsrrsqtsutrssssrtsruuutsrstrqpqrsqqrrppqrtrrsrrrrpqtututttssstsssssttrssssssutsstssstsststtttttuvuuttts' +
- 'tttsrrqttstrttuuttrrqsssruusuuuuswuvuvuuuutuwwuusuutuutvuvvuuvuuvutuuuuuuvvwvwwvwwwuvwwwvwwwxwvvvwvvvtttsrqqqrrr' +
- 'rrststtutuuuwuog94100000000000000000000000000000000000000000000';
-
 export const ArthurHerveyPost: React.FC<ArthurHerveyPostProps> = ({ onBack, isFeatured = false }) => {
   const [activeImageModal, setActiveImageModal] = useState<string | null>(null);
   const [showPrizePopup, setShowPrizePopup] = useState<boolean>(false);
@@ -76,7 +50,7 @@ export const ArthurHerveyPost: React.FC<ArthurHerveyPostProps> = ({ onBack, isFe
             Arthur Hervey (1855–1922)
           </h1>
         </header>
-<ArchiveAudioPlayer title="Summer (1907)" src="https://archive.org/download/hervey-summer/Hervey%20Summer.mp3" audioRef={summerPlayer.audioRef} id="hervey-summer-audio-player" waveform={summerWaveform} waveformPulse={summerPulse} showBack/>
+<ArchiveAudioPlayer title="Summer (1907)" src="https://archive.org/download/hervey-summer/Hervey%20Summer.mp3" audioRef={summerPlayer.audioRef} id="hervey-summer-audio-player" waveform={summerWaveform} showBack/>
 <ReadOnPopup id="arthurherveypost" classicBiography>
 
         {/* Section 1: Biography */}
