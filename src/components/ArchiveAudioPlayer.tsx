@@ -1,3 +1,4 @@
+import {withoutSymphonyKey} from '../utils/symphonyTitle.mjs';
 import {PlayerHeading} from './PlayerHeading';
 import {CornerDownLeft} from 'lucide-react';
 import React,{useEffect,useRef,useState} from 'react';
@@ -44,10 +45,10 @@ export function ArchiveAudioPlayer({className='',title,src,movements=[],showBack
      {showBack&&<ComposerShareLink/>}
     </div>
     <div className="mb-1.5 flex w-full items-center justify-between gap-2 rounded border border-stone-300 bg-[#faf8f5] px-2 py-0.5 text-left font-serif text-lg leading-7">
-     <span>{audioLabel}</span>
+     <span>{withoutSymphonyKey(audioLabel)}</span>
     </div>
    </>}
-   <audio ref={audio} src={src} preload="metadata" controls aria-label={audioLabel??title} className="block w-full h-[42px]" onPlay={()=>pauseOtherAudios(audio.current)} onPlaying={()=>setLoading(false)} onWaiting={()=>setLoading(true)} onPause={()=>setLoading(false)} onEnded={()=>setLoading(false)} onError={()=>{setLoading(false);setError('Recording unavailable. Please try again shortly.');}}/>
+   <audio ref={audio} src={src} preload="metadata" controls aria-label={withoutSymphonyKey(audioLabel??title)} className="block w-full h-[42px]" onPlay={()=>pauseOtherAudios(audio.current)} onPlaying={()=>setLoading(false)} onWaiting={()=>setLoading(true)} onPause={()=>setLoading(false)} onEnded={()=>setLoading(false)} onError={()=>{setLoading(false);setError('Recording unavailable. Please try again shortly.');}}/>
    {loading&&<p role="status" className="mt-2 text-xs text-amber-900">Loading audio…</p>}
    {error&&<p role="alert" className="mt-2 text-sm text-amber-900">{error} <button type="button" onClick={start} className="underline cursor-pointer">Retry</button></p>}
   </div>

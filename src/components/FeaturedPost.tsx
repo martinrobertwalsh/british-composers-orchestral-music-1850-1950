@@ -386,7 +386,7 @@ useEffect(() => {
             }
             alt={
               activeImageModal.includes('snippet_89ad4c83')
-                ? 'Score snippet from Walter Macfarren Symphony in B flat (1879)'
+                ? 'Score snippet from Walter Macfarren Symphony (1879)'
                 : 'Enlarged document leaf'
             }
             onClose={() => setActiveImageModal(null)}

@@ -1,3 +1,4 @@
+import {withoutSymphonyKey} from '../utils/symphonyTitle.mjs';
 import React,{useEffect,useRef,useState} from 'react';
 const samplePortraits:Record<string,string>={"Arthur Hervey":"assets/aistudio/arthur_hervey_portrait.webp?v=4","Norman O’Neill":"assets/aistudio/norman_oneill_portrait.webp?v=4","Percy Godfrey":"assets/aistudio/percy_godfrey_portrait.webp?v=2","R. O. Morris":"assets/aistudio/ro_morris_portrait.webp?v=2","Percy Sherwood":"assets/aistudio/photo2_199f64f0.webp","Sam Hartley Braithwaite":"assets/aistudio/sam_hartley_braithwaite_portrait.webp","William George Cusins":"assets/aistudio/cusins_portrait_bw.webp?v=4","Ernest Austin":"assets/aistudio/ernest_austin_portrait.webp?v=5","Emanuel Moór":"assets/aistudio/emanuel_moor_portrait.webp?v=4","Mary Anderson Lucas":"assets/aistudio/photo_8de8d51a.webp","Arthur Hinton":"assets/aistudio/photo_fbef27ce.webp?v=4","William “Billy” Reed":"assets/aistudio/photo_4693fd63.webp"};
 interface CoverDetails{composerName?:string;dates?:string;portraitSrc?:string;workTitle?:string;workSubtitle?:string;workDate?:string;}
@@ -18,7 +19,7 @@ export function FullRecordingCover({title,details,sample=false,caption}:{title:s
   setDiscovered({workDate,composerName:name||parts[0],dates:dateMatch?.[1]||'',portraitSrc:portrait?.src||(samplePortraits[name]?import.meta.env.BASE_URL+samplePortraits[name]:undefined),workTitle:sample?(article?.querySelector('h2')?.textContent?.trim()||parts.slice(1).join(' — ')):(parts.length>1?parts.slice(1).join(' — '):title)});
  },[title,sample,caption]);
  const cover={...discovered,...details};
- const work=[cover.workTitle,cover.workSubtitle].filter(Boolean).join(' — ');
+ const work=withoutSymphonyKey([cover.workTitle,cover.workSubtitle].filter(Boolean).join(' — '));
  const plainWork=work
   .replace(/\bOp(?:us)?\.?\s*\d+[a-z]?(?:\s*[,;]?\s*No\.?\s*\d+)?/gi,'')
   .replace(/\([^)]*\b(?:18|19|20)\d{2}[^)]*\)/g,'')
