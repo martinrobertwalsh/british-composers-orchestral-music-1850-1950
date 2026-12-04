@@ -5,7 +5,7 @@ import {registerNavigationPlayer} from '../utils/navigationAudioFade';
 import {ComposerShareLink} from './ComposerShareLink';
 
 /** Direct Internet Archive audio, with native controls and the site's exit fade. */
-export function ArchiveAudioPlayer({className='',title,src,movements=[],showBack=false,sample=false,audioRef,id,waveform}:{className?:string;title:string;src:string;movements?:Array<{label:string;time:number}>;showBack?:boolean;sample?:boolean;audioRef?:React.RefObject<HTMLAudioElement|null>;id?:string;waveform?:readonly number[]}){
+export function ArchiveAudioPlayer({className='',title,src,movements=[],showBack=false,sample=false,audioRef,id,waveform,waveformPulse}:{className?:string;title:string;src:string;movements?:Array<{label:string;time:number}>;showBack?:boolean;sample?:boolean;audioRef?:React.RefObject<HTMLAudioElement|null>;id?:string;waveform?:readonly number[];waveformPulse?:string}){
  const ownAudio=useRef<HTMLAudioElement>(null);const audio=audioRef??ownAudio;
  const root=useRef<HTMLDivElement>(null);
  useEffect(()=>{const article=root.current?.closest('article');const layout=sample?'sample-recording-layout':'full-recording-layout';article?.classList.add(layout);return()=>article?.classList.remove(layout);},[sample]);
@@ -50,7 +50,9 @@ export function ArchiveAudioPlayer({className='',title,src,movements=[],showBack
      <div aria-hidden="true" className="relative flex h-[76px] items-center justify-between gap-px px-1">
       {waveform.map((height,index)=>{
        const played=Math.max(0,Math.min(1,progress*waveform.length-index))*100;
-       return <span key={index} className="w-[2px] min-w-0 shrink rounded-full" style={{height:Math.max(3,Math.round(Math.pow(height/38,2)*60)),backgroundImage:`linear-gradient(to right,#856736 ${played}%,#24282d ${played}%)`}}/>;
+       const sampleIndex=Math.floor(playback.time*4)+(index%7)-3;
+       const level=playback.playing&&waveformPulse?parseInt(waveformPulse[sampleIndex]??'0',36)/35:0;
+       return <span key={index} className="w-[2px] min-w-0 shrink rounded-full transition-transform duration-200 motion-reduce:transition-none" style={{transform:level?`scaleY(${1+level*0.8})`:undefined,height:Math.max(3,Math.round(Math.pow(height/38,2)*(playback.playing&&waveformPulse?43:60))),backgroundImage:`linear-gradient(to right,#856736 ${played}%,#24282d ${played}%)`}}/>;
       })}
       <span data-waveform-playhead="" className="absolute inset-y-0 w-[1.5px] bg-[#8c6d3f]" style={{left:`${progress*100}%`}}/>
      </div>
