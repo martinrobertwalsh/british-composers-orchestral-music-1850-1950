@@ -47,10 +47,10 @@ export function ArchiveAudioPlayer({className='',title,src,movements=[],showBack
       }} className={waveform?'max-w-[520px] rounded-md border border-[#c2a878] bg-[#faf8f3] px-[18px] pt-4 pb-3.5 text-[#2b2825]':'cursor-pointer rounded-lg border border-[#b08a36] bg-white p-3'}>
    {waveform&&<>
     <div className="relative mb-3 rounded-sm focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[#8c6d3f]">
-     <div aria-hidden="true" className="relative flex h-[54px] items-center gap-[2px]">
+     <div aria-hidden="true" className="relative flex h-[54px] items-center justify-between gap-px">
       {waveform.map((height,index)=>{
        const played=Math.max(0,Math.min(1,progress*waveform.length-index))*100;
-       return <span key={index} className="min-w-0 flex-1 rounded-sm" style={{height,backgroundImage:`linear-gradient(to right,#5b6b82 ${played}%,#c8c2b6 ${played}%)`}}/>;
+       return <span key={index} className="w-[2px] min-w-0 shrink rounded-full" style={{height,backgroundImage:`linear-gradient(to right,#5b6b82 ${played}%,#c8c2b6 ${played}%)`}}/>;
       })}
       <span data-waveform-playhead="" className="absolute inset-y-0 w-[1.5px] bg-[#8c6d3f]" style={{left:`${progress*100}%`}}/>
      </div>
