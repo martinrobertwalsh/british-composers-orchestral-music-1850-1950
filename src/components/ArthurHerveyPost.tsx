@@ -47,7 +47,7 @@ export const ArthurHerveyPost: React.FC<ArthurHerveyPostProps> = ({ onBack, isFe
             Arthur Hervey (1855–1922)
           </h1>
         </header>
-<ArchiveAudioPlayer title="Summer (1907)" src="https://archive.org/download/hervey-summer/Hervey%20Summer.mp3" audioRef={summerPlayer.audioRef} id="hervey-summer-audio-player" workFirst audioLabel="Summer" bentBackArrow showBack/>
+<ArchiveAudioPlayer title="Summer (1907)" src="https://archive.org/download/hervey-summer/Hervey%20Summer.mp3" audioRef={summerPlayer.audioRef} id="hervey-summer-audio-player" audioLabel="Summer" showBack/>
 <ReadOnPopup id="arthurherveypost" classicBiography>
 
         {/* Section 1: Biography */}
