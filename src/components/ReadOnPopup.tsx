@@ -1,3 +1,4 @@
+import {useRecordingControlsAlignment} from '../utils/useRecordingControlsAlignment';
 import {withoutSymphonyKeysInText} from '../utils/symphonyTitleText';
 import {returnToPlayerArrow} from '../utils/returnToPlayerArrow';
 import React,{useEffect,useId,useRef,useState} from 'react';
@@ -148,7 +149,7 @@ export function ReadingButton({label,children,movements,showWorkTitle=false}:{sh
 }
 
 export function RecordingLinks({work,biography,sample=false}:{work?:WorkReading;biography?:React.ReactNode;sample?:boolean}){
- const linksRef=useRef<HTMLDivElement>(null);
+ const linksRef=useRecordingControlsAlignment();
  useEffect(()=>{
   const links=linksRef.current;if(!links)return;
   let cancelled=false;
