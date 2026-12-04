@@ -217,11 +217,15 @@ const SAMPLE_WORKS:Record<string,{work:string;workDate:string;videoId:string;mov
  morris:{work:'Sinfonia in C major — 2nd movement',workDate:'1928',videoId:'VW4pC2-k5tw',movements:["Allegro","Andante mosso","Tempo di Gavotto, con anima","Ciacona: Maestoso assai"]},
  godfrey:{work:'Coronation Prize March',workDate:'1902',videoId:'m3VZtszG4z0'}
 };
+const sampleReading:Record<string,{biography:React.ReactNode;workNotes:React.ReactNode}> = {
+ godfrey:{biography:<p>Percy Godfrey (1859–1945) was a British composer, organist and teacher. He served for many years as music master and organist at The King's School, Canterbury. His output included chamber music as well as the march that brought him national attention in 1902.</p>,workNotes:<p>The Worshipful Company of Musicians selected Godfrey's march from 189 entries in its competition for the coronation of Edward VII and Queen Alexandra. The march was played at the coronation in Westminster Abbey in August 1902. The Company record shows that sales of the sheet music raised £866 for the King Edward VII Hospital Fund.</p>},
+ morris:{biography:<p>Reginald Owen Morris (1886–1948) was a British composer, music scholar and teacher. He taught composition and counterpoint at the Royal College of Music and wrote textbooks including Contrapuntal Technique in the Sixteenth Century. His own music includes chamber works and orchestral scores.</p>,workNotes:<p>Morris drafted this four-movement Sinfonia in 1928–29. Manuscripts are preserved at the Royal College of Music and New College, Oxford, under several titles, including A Little Symphony and Sinfonietta. This sample is the second movement, Andante mosso. The concluding ciacona uses a variation form rooted in earlier music.</p>},
+};
 export const ToFollowTab:React.FC<ToFollowTabProps>=({initialArticleId=null})=>{
  const [selectedId,setSelectedId]=useState<string|null>(initialArticleId);
  const selected=TO_FOLLOW_ARTICLES.find(article=>article.id===selectedId);
  const selectedWork=selectedId?SAMPLE_WORKS[selectedId]:undefined;
- if(selected&&selectedWork)return <CompactSamplePost name={selected.name} dates={selected.dates} {...selectedWork} onBack={()=>{setSelectedId(null);window.scrollTo({top:380,behavior:'smooth'});}}/>;
+ if(selected&&selectedWork)return <CompactSamplePost name={selected.name} dates={selected.dates} {...selectedWork} {...sampleReading[selected.id]} onBack={()=>{setSelectedId(null);window.scrollTo({top:380,behavior:'smooth'});}}/>;
  const cards:CarouselCard[]=TO_FOLLOW_ARTICLES.map(article=>({...article,category:'to-follow'}));
  return <div className="w-full min-w-0"><CardsCarousel alphaIndexTitle="Sample Composers (A–Z)" showAlphaIndex cards={cards} centerControls={true} onSelectCard={id=>{if(SAMPLE_WORKS[id]){setSelectedId(id);window.scrollTo({top:380,behavior:'smooth'});}}}/></div>;
 };
