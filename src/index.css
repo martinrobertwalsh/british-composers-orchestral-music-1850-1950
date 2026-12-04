@@ -298,6 +298,12 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
 }
 
 
+.composer-card-track {
+  display: flex;
+  flex-flow: row nowrap;
+  overflow-x: auto;
+}
+
 /* Show complete composer cards on landscape tablets. */
 @media (orientation: landscape) and (min-width: 768px) and (max-width: 1366px) and (max-height: 900px) {
   [aria-label="Music collection"]:has(.composer-card-track) {
