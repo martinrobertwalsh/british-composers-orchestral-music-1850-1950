@@ -452,3 +452,15 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
 }
 
 .player-composer-return svg.hervey-back-arrow{width:22px!important;height:22px!important}
+
+#hervey-summer-audio-player .player-composer-return {
+  width: 34px;
+  min-height: 30px;
+  height: 30px !important;
+  justify-content: center;
+  margin-bottom: 2px !important;
+  padding: 0 !important;
+}
+#hervey-summer-audio-player .player-details-work-first {
+  margin-top: 2px;
+}
