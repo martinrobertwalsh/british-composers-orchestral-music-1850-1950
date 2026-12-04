@@ -437,3 +437,16 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
     margin-block-end: .5rem;
   }
 }
+
+/* Work-first recording title treatment. */
+[aria-label="Music collection"] .player-details.player-details-work-first .player-work-title {
+  margin-top: 0;
+  font-size: 24px;
+}
+[aria-label="Music collection"] .player-details.player-details-work-first .player-composer-name {
+  margin-top: 4px;
+  font-size: 19px;
+}
+[aria-label="Music collection"] .player-details.player-details-work-first .player-composer-dates {
+  font-size: 15px;
+}
