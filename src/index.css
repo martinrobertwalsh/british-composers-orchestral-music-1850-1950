@@ -441,7 +441,7 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
 /* Work-first recording title treatment. */
 [aria-label="Music collection"] .player-details.player-details-work-first .player-work-title {
   margin-top: 0;
-  font-size: 24px;
+  font-size: clamp(30px, 4.5vw, 36px);
 }
 [aria-label="Music collection"] .player-details.player-details-work-first .player-composer-name {
   margin-top: 4px;

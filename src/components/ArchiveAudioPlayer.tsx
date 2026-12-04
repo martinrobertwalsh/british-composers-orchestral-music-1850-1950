@@ -1,23 +1,16 @@
 import {PlayerHeading} from './PlayerHeading';
+import {Volume2} from 'lucide-react';
 import React,{useEffect,useRef,useState} from 'react';
 import {pauseOtherAudios} from '../utils/audioFade';
 import {registerNavigationPlayer} from '../utils/navigationAudioFade';
 import {ComposerShareLink} from './ComposerShareLink';
 
 /** Direct Internet Archive audio, with native controls and the site's exit fade. */
-export function ArchiveAudioPlayer({className='',title,src,movements=[],showBack=false,sample=false,audioRef,id,waveform,workFirst}:{className?:string;title:string;src:string;movements?:Array<{label:string;time:number}>;showBack?:boolean;sample?:boolean;audioRef?:React.RefObject<HTMLAudioElement|null>;id?:string;waveform?:readonly number[];workFirst?:boolean}){
+export function ArchiveAudioPlayer({className='',title,src,movements=[],showBack=false,sample=false,audioRef,id,workFirst=false,showAudioLabel=false}:{className?:string;title:string;src:string;movements?:Array<{label:string;time:number}>;showBack?:boolean;sample?:boolean;audioRef?:React.RefObject<HTMLAudioElement|null>;id?:string;workFirst?:boolean;showAudioLabel?:boolean}){
  const ownAudio=useRef<HTMLAudioElement>(null);const audio=audioRef??ownAudio;
  const root=useRef<HTMLDivElement>(null);
  useEffect(()=>{const article=root.current?.closest('article');const layout=sample?'sample-recording-layout':'full-recording-layout';article?.classList.add(layout);return()=>article?.classList.remove(layout);},[sample]);
  const [loading,setLoading]=useState(false),[error,setError]=useState('');
- const [playback,setPlayback]=useState({time:0,duration:0,playing:false,muted:false});
- const updatePlayback=(event:React.SyntheticEvent<HTMLAudioElement>)=>{
-  if(!waveform)return;
-  const {currentTime,duration,paused,ended,muted}=event.currentTarget;
-  setPlayback({time:currentTime,duration:Number.isFinite(duration)?duration:0,playing:!paused&&!ended,muted});
- };
- const progress=playback.duration>0?Math.min(1,playback.time/playback.duration):0;
- const formatTime=(time:number)=>Math.floor(time/60)+':'+String(Math.floor(time%60)).padStart(2,'0');
  useEffect(()=>{if(!loading)return;const timer=window.setTimeout(()=>{audio.current?.pause();setLoading(false);setError('Loading is taking too long. Please try again.');},20000);return()=>window.clearTimeout(timer);},[loading]);
  useEffect(()=>registerNavigationPlayer(()=>({
   isPlaying:!!audio.current&&!audio.current.paused,
@@ -41,28 +34,17 @@ export function ArchiveAudioPlayer({className='',title,src,movements=[],showBack
   {showBack&&<><button type="button" aria-label="Composer index" className="player-composer-return inline-flex items-center gap-3 font-serif text-black cursor-pointer" onClick={()=>window.dispatchEvent(new CustomEvent('fc-composer-index'))}><span aria-hidden="true" className="composer-index-symbol">𝄞 <span className="composer-index-arrow">←</span></span><span>Composer index</span></button><ComposerShareLink/></>}
   <PlayerHeading title={title} source={src} workFirst={workFirst}/>
   <div onClick={event=>{
-        if(!waveform && event.target instanceof Element && !event.target.closest('audio, button, a, input, select, textarea, label, [role="button"], [role="slider"]')){
+        if(event.target instanceof Element && !event.target.closest('audio, button, a, input, select, textarea, label, [role="button"], [role="slider"]')){
           toggle();
         }
-      }} className={waveform?'max-w-[520px] rounded-md border border-[#c2a878] bg-[#faf8f3] px-[18px] pt-4 pb-3.5 text-[#2b2825]':'cursor-pointer rounded-lg border border-[#b08a36] bg-white p-3'}>
-   {waveform&&<>
-    <div className="relative mb-3 rounded-sm focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[#8c6d3f]">
-     <div aria-hidden="true" className="relative flex h-[54px] items-center gap-[2px]">
-      {waveform.map((height,index)=>{
-       const played=Math.max(0,Math.min(1,progress*waveform.length-index))*100;
-       return <span key={index} className="min-w-0 flex-1 rounded-sm" style={{height,backgroundImage:`linear-gradient(to right,#5b6b82 ${played}%,#c8c2b6 ${played}%)`}}/>;
-      })}
-      <span data-waveform-playhead="" className="absolute inset-y-0 w-[1.5px] bg-[#8c6d3f]" style={{left:`${progress*100}%`}}/>
-     </div>
-     <input type="range" aria-label="Seek through recording" aria-valuetext={formatTime(playback.time)} min={0} max={playback.duration||1} step={0.1} value={playback.time} disabled={!playback.duration} className="absolute inset-0 m-0 h-full w-full cursor-pointer opacity-0" onChange={event=>{if(audio.current)audio.current.currentTime=event.currentTarget.valueAsNumber;}}/>
-    </div>
-    <div className="flex items-center gap-3.5 font-[Georgia,serif]">
-     <button type="button" aria-label={playback.playing?'Pause':'Play'} onClick={toggle} className="inline-flex min-h-7 min-w-7 cursor-pointer items-center justify-center p-1 text-sm hover:opacity-65">{playback.playing?'❚❚':'▶'}</button>
-     <span className="text-[13px] tracking-[.02em] text-[#5e5850] tabular-nums">{formatTime(playback.time)} / {formatTime(playback.duration)}</span>
-     <button type="button" aria-label={playback.muted?'Unmute':'Mute'} onClick={()=>{if(audio.current)audio.current.muted=!audio.current.muted;}} className="ml-auto inline-flex min-h-7 min-w-7 cursor-pointer items-center justify-center p-1 text-[15px] hover:opacity-65">{playback.muted?'🔇':'🔊'}</button>
-    </div>
+      }} className="cursor-pointer rounded-lg border border-[#b08a36] bg-white p-3">
+   {showAudioLabel&&<>
+    <div className="mb-1 font-serif text-base leading-5 tracking-wider text-amber-900">AUDIO REALISATION ♫</div>
+    <button type="button" aria-label={`Play or pause ${title}`} onClick={toggle} className="mb-1.5 flex w-full cursor-pointer items-center justify-between gap-2 rounded border border-stone-300 bg-[#faf8f5] px-2 py-0.5 text-left font-serif text-lg leading-7">
+     <span>{title}</span><Volume2 aria-hidden="true" size={18} className="shrink-0"/>
+    </button>
    </>}
-   <audio ref={audio} src={src} preload="metadata" controls={!waveform} aria-label={title} className={waveform?'hidden':'block w-full h-[42px]'} onTimeUpdate={waveform?updatePlayback:undefined} onSeeking={waveform?updatePlayback:undefined} onLoadedMetadata={waveform?updatePlayback:undefined} onVolumeChange={waveform?updatePlayback:undefined} onPlay={event=>{updatePlayback(event);pauseOtherAudios(audio.current);}} onPlaying={()=>setLoading(false)} onWaiting={()=>setLoading(true)} onPause={event=>{updatePlayback(event);setLoading(false);}} onEnded={event=>{updatePlayback(event);setLoading(false);}} onError={()=>{setLoading(false);setError('Recording unavailable. Please try again shortly.');}}/>
+   <audio ref={audio} src={src} preload="metadata" controls aria-label={title} className="block w-full h-[42px]" onPlay={()=>pauseOtherAudios(audio.current)} onPlaying={()=>setLoading(false)} onWaiting={()=>setLoading(true)} onPause={()=>setLoading(false)} onEnded={()=>setLoading(false)} onError={()=>{setLoading(false);setError('Recording unavailable. Please try again shortly.');}}/>
    {loading&&<p role="status" className="mt-2 text-xs text-amber-900">Loading audio…</p>}
    {error&&<p role="alert" className="mt-2 text-sm text-amber-900">{error} <button type="button" onClick={start} className="underline cursor-pointer">Retry</button></p>}
   </div>
