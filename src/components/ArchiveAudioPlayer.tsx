@@ -10,6 +10,11 @@ export function ArchiveAudioPlayer({className='',title,src,movements=[],showBack
  const root=useRef<HTMLDivElement>(null);
  useEffect(()=>{const article=root.current?.closest('article');const layout=sample?'sample-recording-layout':'full-recording-layout';article?.classList.add(layout);return()=>article?.classList.remove(layout);},[sample]);
  const [loading,setLoading]=useState(false),[error,setError]=useState('');
+ const [progress,setProgress]=useState(0);
+ const updateProgress=(event:React.SyntheticEvent<HTMLAudioElement>)=>{
+  const {currentTime,duration}=event.currentTarget;
+  setProgress(Number.isFinite(duration)&&duration>0?Math.min(1,currentTime/duration):0);
+ };
  useEffect(()=>{if(!loading)return;const timer=window.setTimeout(()=>{audio.current?.pause();setLoading(false);setError('Loading is taking too long. Please try again.');},20000);return()=>window.clearTimeout(timer);},[loading]);
  useEffect(()=>registerNavigationPlayer(()=>({
   isPlaying:!!audio.current&&!audio.current.paused,
@@ -37,10 +42,16 @@ export function ArchiveAudioPlayer({className='',title,src,movements=[],showBack
           toggle();
         }
       }} className={waveform?'cursor-pointer rounded-2xl border border-[#b08a36] bg-[#fdfbf7] p-4':'cursor-pointer rounded-lg border border-[#b08a36] bg-white p-3'}>
-   {waveform&&<div aria-hidden="true" className="mb-2 flex h-11 items-center gap-[2px] rounded-md border border-[#e6dace] bg-[#f7f4ee] px-2">
-    {waveform.map((height,index)=><span key={index} className="min-w-0 flex-1 rounded-full bg-[#c4c9e2]" style={{height}}/>)}
+   {waveform&&<div aria-hidden="true" className="mb-2 h-11 rounded-md border border-[#e6dace] bg-[#f7f4ee] px-2">
+    <div className="relative flex h-full items-center gap-[2px]">
+     {waveform.map((height,index)=>{
+      const played=Math.max(0,Math.min(1,progress*waveform.length-index))*100;
+      return <span key={index} className="min-w-0 flex-1 rounded-full" style={{height,backgroundImage:`linear-gradient(to right,#545f98 ${played}%,#c4c9e2 ${played}%)`}}/>;
+     })}
+     {progress>0&&<span data-waveform-playhead="" className="pointer-events-none absolute inset-y-1 w-px bg-[#545f98]" style={{left:`${progress*100}%`}}/>}
+    </div>
    </div>}
-   <audio ref={audio} src={src} preload="metadata" controls aria-label={title} className={waveform?'block w-full h-12':'block w-full h-[42px]'} onPlay={()=>pauseOtherAudios(audio.current)} onPlaying={()=>setLoading(false)} onWaiting={()=>setLoading(true)} onPause={()=>setLoading(false)} onEnded={()=>setLoading(false)} onError={()=>{setLoading(false);setError('Recording unavailable. Please try again shortly.');}}/>
+   <audio ref={audio} src={src} preload="metadata" controls aria-label={title} className={waveform?'block w-full h-12':'block w-full h-[42px]'} onTimeUpdate={waveform?updateProgress:undefined} onSeeking={waveform?updateProgress:undefined} onLoadedMetadata={waveform?updateProgress:undefined} onPlay={()=>pauseOtherAudios(audio.current)} onPlaying={()=>setLoading(false)} onWaiting={()=>setLoading(true)} onPause={()=>setLoading(false)} onEnded={()=>setLoading(false)} onError={()=>{setLoading(false);setError('Recording unavailable. Please try again shortly.');}}/>
    {loading&&<p role="status" className="mt-2 text-xs text-amber-900">Loading audio…</p>}
    {error&&<p role="alert" className="mt-2 text-sm text-amber-900">{error} <button type="button" onClick={start} className="underline cursor-pointer">Retry</button></p>}
   </div>
