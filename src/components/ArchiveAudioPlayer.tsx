@@ -1,5 +1,5 @@
 import {PlayerHeading} from './PlayerHeading';
-import {CornerDownLeft,Volume2} from 'lucide-react';
+import {CornerDownLeft} from 'lucide-react';
 import React,{useEffect,useRef,useState} from 'react';
 import {pauseOtherAudios} from '../utils/audioFade';
 import {registerNavigationPlayer} from '../utils/navigationAudioFade';
@@ -44,7 +44,7 @@ export function ArchiveAudioPlayer({className='',title,src,movements=[],showBack
      {showBack&&<ComposerShareLink/>}
     </div>
     <div className="mb-1.5 flex w-full items-center justify-between gap-2 rounded border border-stone-300 bg-[#faf8f5] px-2 py-0.5 text-left font-serif text-lg leading-7">
-     <span>{audioLabel}</span><Volume2 aria-hidden="true" size={18} className="shrink-0"/>
+     <span>{audioLabel}</span>
     </div>
    </>}
    <audio ref={audio} src={src} preload="metadata" controls aria-label={audioLabel??title} className="block w-full h-[42px]" onPlay={()=>pauseOtherAudios(audio.current)} onPlaying={()=>setLoading(false)} onWaiting={()=>setLoading(true)} onPause={()=>setLoading(false)} onEnded={()=>setLoading(false)} onError={()=>{setLoading(false);setError('Recording unavailable. Please try again shortly.');}}/>
