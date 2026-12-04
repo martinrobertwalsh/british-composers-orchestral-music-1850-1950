@@ -144,10 +144,10 @@ export const WilliamGeorgeCusinsPost: React.FC<WilliamGeorgeCusinsPostProps> = (
               It tells the story of Gilliatt, a solitary fisherman on the Isle of Guernsey, who falls in love with Deruchette, the niece of wealthy shipowner Lethierry. When Lethierry&rsquo;s steamship, the <em>Durande</em>, is wrecked, Deruchette promises to marry whoever can salvage the ship&rsquo;s engine. Gilliatt, driven by his love for her, undertakes the dangerous task, battling the sea and his own inner demons, only to discover that Deruchette&rsquo;s affections have unknowingly shifted to the new rector, Caudray. Despite this, Gilliatt selflessly ensures their happiness, ultimately sacrificing himself to the sea.
             </p>
 
-            {/* Section Heading: Work overview */}
+            {/* Section Heading: Work notes */}
             <div className="flex items-center gap-2.5 pt-2">
               <h3 className="font-serif text-xl sm:text-2xl font-bold text-amber-950 tracking-tight">
-                Work overview
+                Work notes
               </h3>
             </div>
 

@@ -176,10 +176,10 @@ export const ErnestAustinPost: React.FC<ErnestAustinPostProps> = ({
               Ernest Austin&rsquo;s orchestral variations on the traditional English tune <em>The Vicar of Bray</em> were broadcast on BBC Radio on 15 November 1929 alongside his orchestral suite <em>Stella-Mary Dances</em>.
             </p>
 
-            {/* Section Heading: Work overview */}
+            {/* Section Heading: Work notes */}
             <div className="flex items-center gap-2.5 pt-2">
               <h3 className="font-serif text-xl sm:text-2xl font-bold text-amber-950 tracking-tight">
-                Work overview
+                Work notes
               </h3>
             </div>
 

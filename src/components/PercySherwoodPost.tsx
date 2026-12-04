@@ -218,7 +218,7 @@ export const PercySherwoodPost: React.FC<PercySherwoodPostProps> = ({
             {/* Section Heading above Manuscript Notes */}
             <div className="flex items-center gap-2.5 pt-2">
               <h3 className="font-serif text-xl sm:text-2xl font-bold text-amber-950 tracking-tight">
-                Work overview
+                Work notes
               </h3>
             </div>
 

@@ -131,7 +131,7 @@ export const TobiasMatthayPost: React.FC = () => {
 
             <div className="flex flex-wrap items-center gap-2.5 pt-2">
               <h3 className="font-serif text-xl sm:text-2xl font-bold text-amber-950 tracking-tight">
-                Work overview
+                Work notes
               </h3>
               <span className="font-serif italic text-base sm:text-lg text-amber-900 font-medium">
                 As penned by Matthay himself

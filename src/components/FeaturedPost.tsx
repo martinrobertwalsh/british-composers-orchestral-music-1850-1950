@@ -171,7 +171,7 @@ useEffect(() => {
           <div className="font-serif text-stone-800 text-lg sm:text-xl leading-relaxed space-y-6 mt-6 text-left">
             <div className="flex items-center gap-2.5 pt-2">
               <h3 className="font-serif text-xl sm:text-2xl font-bold text-amber-950 tracking-tight">
-                Work overview
+                Work notes
               </h3>
             </div>
 
