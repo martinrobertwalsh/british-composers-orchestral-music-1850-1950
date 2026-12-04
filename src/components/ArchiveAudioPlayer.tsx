@@ -31,7 +31,7 @@ export function ArchiveAudioPlayer({className='',title,src,movements=[],showBack
   if(element.paused)start();else element.pause();
  };
  return <div ref={root} id={id} className={`archive-audio-player w-full max-w-md text-left ${className}`}>
-  {showBack&&<><button type="button" aria-label="Composer index" className="player-composer-return inline-flex items-center gap-3 font-serif text-black cursor-pointer" onClick={()=>window.dispatchEvent(new CustomEvent('fc-composer-index'))}>{bentBackArrow?<CornerDownLeft aria-hidden="true" className="hervey-back-arrow"/>:<><span aria-hidden="true" className="composer-index-symbol">𝄞 <span className="composer-index-arrow">←</span></span><span>Composer index</span></>}</button><ComposerShareLink/></>}
+  {showBack&&<><button type="button" aria-label="Composer index" className="player-composer-return inline-flex items-center gap-3 font-serif text-black cursor-pointer" onClick={()=>window.dispatchEvent(new CustomEvent('fc-composer-index'))}>{bentBackArrow?<CornerDownLeft aria-hidden="true" className="hervey-back-arrow"/>:<><span aria-hidden="true" className="composer-index-symbol">𝄞 <span className="composer-index-arrow">←</span></span><span>Composer index</span></>}</button>{!showAudioLabel&&<ComposerShareLink/>}</>}
   <PlayerHeading title={title} source={src} workFirst={workFirst}/>
   <div onClick={showAudioLabel?undefined:event=>{
         if(event.target instanceof Element && !event.target.closest('audio, button, a, input, select, textarea, label, [role="button"], [role="slider"]')){
@@ -39,7 +39,10 @@ export function ArchiveAudioPlayer({className='',title,src,movements=[],showBack
         }
       }} className={`rounded-lg border border-[#b08a36] bg-white p-3 ${showAudioLabel?'':'cursor-pointer'}`}>
    {showAudioLabel&&<>
-    <div className="mb-1 font-serif text-base leading-5 tracking-wider text-amber-900">AUDIO REALISATION ♫</div>
+    <div className="mb-1 flex items-start justify-between gap-2 [&>[data-composer-share]]:mt-0 [&>[data-composer-share]]:text-base">
+     <span className="font-serif text-base leading-5 tracking-wider text-amber-900">AUDIO REALISATION ♫</span>
+     {showBack&&<ComposerShareLink/>}
+    </div>
     <div className="mb-1.5 flex w-full items-center justify-between gap-2 rounded border border-stone-300 bg-[#faf8f5] px-2 py-0.5 text-left font-serif text-lg leading-7">
      <span>{title}</span><Volume2 aria-hidden="true" size={18} className="shrink-0"/>
     </div>
