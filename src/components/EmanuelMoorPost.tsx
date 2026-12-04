@@ -102,7 +102,7 @@ export const EmanuelMoorPost: React.FC<EmanuelMoorPostProps> = ({
         <section id="moor-bio">
           {/* Portrait on Left & Work Pages Selector + Opening Paragraph on Right */}
           <div className="mt-8 mb-4 flex flex-col sm:flex-row gap-6 sm:gap-8 items-center sm:items-start">
-            
+
 
             <div className="flex-1 min-w-0 w-full flex flex-col gap-5">
               {/* Audio Realisations Work-Page Selector */}
@@ -112,9 +112,7 @@ export const EmanuelMoorPost: React.FC<EmanuelMoorPostProps> = ({
               >
                 <div className="w-full bg-white border border-stone-300 rounded-lg px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-2xs text-left">
                   <div className="flex items-center gap-2 mb-2">
-                    <span className="font-serif text-base sm:text-lg font-bold tracking-wider text-amber-900 uppercase">
-                      Audio Realisations
-                    </span>
+
                     <QuaversIcon ascending className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
                   </div>
 
@@ -127,10 +125,10 @@ export const EmanuelMoorPost: React.FC<EmanuelMoorPostProps> = ({
                       <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">
                         Symphony No. 3 in D minor (1895–96)
                       </div>
-                      
+
                     <AudioLoadingLabel player={symphony3Player} speaker/></button>
 <div data-top-movement-controls="" className="top-movement-controls mt-4 flex flex-wrap items-center justify-center gap-2">
-              
+
               {SYMPHONY_3_MOVEMENTS.map((mov) => (
                 <button
                   key={mov.num}
@@ -161,10 +159,10 @@ export const EmanuelMoorPost: React.FC<EmanuelMoorPostProps> = ({
                       <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">
                         Symphony No. 5 in A minor (1901)
                       </div>
-                      
+
                     <AudioLoadingLabel player={symphony5Player} speaker/></button>
 <div data-top-movement-controls="" className="top-movement-controls mt-4 flex flex-wrap items-center justify-center gap-2">
-              
+
               {SYMPHONY_5_MOVEMENTS.map((mov) => (
                 <button
                   key={mov.num}
@@ -221,7 +219,7 @@ export const EmanuelMoorPost: React.FC<EmanuelMoorPostProps> = ({
 
             {/* Interactive Movement Timestamp Buttons */}
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-              
+
               {SYMPHONY_3_MOVEMENTS.map((mov) => (
                 <button
                   key={mov.num}
@@ -289,7 +287,7 @@ export const EmanuelMoorPost: React.FC<EmanuelMoorPostProps> = ({
 
             {/* Interactive Movement Timestamp Buttons */}
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-              
+
               {SYMPHONY_5_MOVEMENTS.map((mov) => (
                 <button
                   key={mov.num}

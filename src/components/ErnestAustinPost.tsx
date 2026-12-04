@@ -59,7 +59,7 @@ export const ErnestAustinPost: React.FC<ErnestAustinPostProps> = ({
         <section id="austin-bio">
           {/* Portrait on Left & Compact Work Selector + Opening Paragraph on Right */}
           <div className="mt-8 mb-4 flex flex-col sm:flex-row gap-6 sm:gap-8 items-center sm:items-start">
-            
+
 
             <div className="flex-1 min-w-0 w-full flex flex-col gap-5">
               {/* Audio Realisation Work-Page Selector */}
@@ -69,9 +69,7 @@ export const ErnestAustinPost: React.FC<ErnestAustinPostProps> = ({
               >
                 <div className="w-full bg-white border border-stone-300 rounded-lg px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-2xs text-left">
                   <div className="flex items-center gap-2 mb-2">
-                    <span className="font-serif text-base sm:text-lg font-bold tracking-wider text-amber-900 uppercase">
-                      Audio Realisation
-                    </span>
+
                     <QuaversIcon ascending className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
                   </div>
 
@@ -83,7 +81,7 @@ export const ErnestAustinPost: React.FC<ErnestAustinPostProps> = ({
                     <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">
                       Variations on &ldquo;The Vicar of Bray&rdquo;
                     </div>
-                    
+
                   <AudioLoadingLabel player={vicarPlayer} speaker/></button>
                 </div>
               </div>

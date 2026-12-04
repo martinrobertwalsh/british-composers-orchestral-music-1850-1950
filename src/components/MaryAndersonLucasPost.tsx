@@ -78,7 +78,7 @@ export const MaryAndersonLucasPost: React.FC<MaryAndersonLucasPostProps> = ({
         <section id="lucas-bio">
           {/* Portrait on Left & Work Selector + Opening Paragraph on Right */}
           <div className="mt-8 mb-4 flex flex-col sm:flex-row gap-6 sm:gap-8 items-center sm:items-start">
-            
+
 
             <div className="flex-1 min-w-0 w-full flex flex-col gap-5">
               {/* Audio Realisation Work-Page Selector */}
@@ -88,9 +88,7 @@ export const MaryAndersonLucasPost: React.FC<MaryAndersonLucasPostProps> = ({
               >
                 <div className="w-full bg-white border border-stone-300 rounded-lg px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-2xs text-left">
                   <div className="flex items-center gap-2 mb-2">
-                    <span className="font-serif text-base sm:text-lg font-bold tracking-wider text-amber-900 uppercase">
-                      Audio Realisation
-                    </span>
+
                     <QuaversIcon ascending className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
                   </div>
 
@@ -102,10 +100,10 @@ export const MaryAndersonLucasPost: React.FC<MaryAndersonLucasPostProps> = ({
                     <div className="min-w-0 font-serif text-sm sm:text-base font-bold text-stone-900 group-hover:text-amber-950 leading-snug">
                       The Circus, suite for orchestra (1939)
                     </div>
-                    
+
                   <AudioLoadingLabel player={circusPlayer} speaker/></button>
 <div data-top-movement-controls="" className="top-movement-controls mt-4 flex flex-wrap items-center justify-center gap-2">
-              
+
               {CIRCUS_MOVEMENTS.map((mov) =>
                 mov.time !== null && mov.timeStr ? (
                   <button
@@ -207,7 +205,7 @@ export const MaryAndersonLucasPost: React.FC<MaryAndersonLucasPostProps> = ({
 
             {/* Interactive Movement Timestamp Buttons */}
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-              
+
               {CIRCUS_MOVEMENTS.map((mov) =>
                 mov.time !== null && mov.timeStr ? (
                   <button
