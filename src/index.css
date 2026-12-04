@@ -457,10 +457,13 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
   width: 34px;
   min-height: 30px;
   height: 30px !important;
+  float: left;
   justify-content: center;
-  margin-bottom: 2px !important;
+  margin: 3px 10px 0 0 !important;
   padding: 0 !important;
 }
 #hervey-summer-audio-player .player-details-work-first {
+  display: flow-root;
+  clear: none;
   margin-top: 2px;
 }
