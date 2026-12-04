@@ -71,7 +71,7 @@ useEffect(() => {
 
 <div className="w-full text-left">
               {/* Internet Archive recording */}
-              <ArchiveAudioPlayer title="Symphony in B-flat major (1879)" src="https://archive.org/download/macfarren-symphony/Macfarren%20Symphony.mp3" audioRef={symphonyPlayer.audioRef} id="macfarren-symphony-audio-player" showBack/>
+              <ArchiveAudioPlayer title="Symphony in B-flat major (1879)" src="https://archive.org/download/macfarren-symphony/Macfarren%20Symphony.mp3" audioRef={symphonyPlayer.audioRef} id="macfarren-symphony-audio-player" workFirst audioLabel="Symphony in B-flat major" bentBackArrow showBack/>
 
               {/* Quick Movement Jump Buttons Bar under Audio */}
               <div className="mt-4 flex flex-wrap items-center justify-center gap-2">

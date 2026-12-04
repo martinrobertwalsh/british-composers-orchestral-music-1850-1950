@@ -30,8 +30,8 @@ export function ArchiveAudioPlayer({className='',title,src,movements=[],showBack
   if(!element)return;
   if(element.paused)start();else element.pause();
  };
- return <div ref={root} id={id} className={`archive-audio-player w-full max-w-md text-left ${className}`}>
-  {showBack&&<><button type="button" aria-label="Composer index" className="player-composer-return inline-flex items-center gap-3 font-serif text-black cursor-pointer" onClick={()=>window.dispatchEvent(new CustomEvent('fc-composer-index'))}>{bentBackArrow?<CornerDownLeft aria-hidden="true" className="hervey-back-arrow"/>:<><span aria-hidden="true" className="composer-index-symbol">𝄞 <span className="composer-index-arrow">←</span></span><span>Composer index</span></>}</button>{!audioLabel&&<ComposerShareLink/>}</>}
+ return <div ref={root} id={id} className={`archive-audio-player ${workFirst&&bentBackArrow?'archive-audio-work-first':''} w-full max-w-md text-left ${className}`}>
+  {showBack&&<><button type="button" aria-label="Composer index" className="player-composer-return inline-flex items-center gap-3 font-serif text-black cursor-pointer" onClick={()=>window.dispatchEvent(new CustomEvent('fc-composer-index'))}>{bentBackArrow?<CornerDownLeft aria-hidden="true" className="archive-audio-back-arrow"/>:<><span aria-hidden="true" className="composer-index-symbol">𝄞 <span className="composer-index-arrow">←</span></span><span>Composer index</span></>}</button>{!audioLabel&&<ComposerShareLink/>}</>}
   <PlayerHeading title={title} source={src} workFirst={workFirst}/>
   <div onClick={audioLabel?undefined:event=>{
         if(event.target instanceof Element && !event.target.closest('audio, button, a, input, select, textarea, label, [role="button"], [role="slider"]')){
