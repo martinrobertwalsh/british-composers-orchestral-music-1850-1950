@@ -1,12 +1,12 @@
 import {PlayerHeading} from './PlayerHeading';
-import {Volume2} from 'lucide-react';
+import {CornerDownLeft,Volume2} from 'lucide-react';
 import React,{useEffect,useRef,useState} from 'react';
 import {pauseOtherAudios} from '../utils/audioFade';
 import {registerNavigationPlayer} from '../utils/navigationAudioFade';
 import {ComposerShareLink} from './ComposerShareLink';
 
 /** Direct Internet Archive audio, with native controls and the site's exit fade. */
-export function ArchiveAudioPlayer({className='',title,src,movements=[],showBack=false,sample=false,audioRef,id,workFirst=false,showAudioLabel=false}:{className?:string;title:string;src:string;movements?:Array<{label:string;time:number}>;showBack?:boolean;sample?:boolean;audioRef?:React.RefObject<HTMLAudioElement|null>;id?:string;workFirst?:boolean;showAudioLabel?:boolean}){
+export function ArchiveAudioPlayer({className='',title,src,movements=[],showBack=false,sample=false,audioRef,id,workFirst=false,showAudioLabel=false,bentBackArrow=false}:{className?:string;title:string;src:string;movements?:Array<{label:string;time:number}>;showBack?:boolean;sample?:boolean;audioRef?:React.RefObject<HTMLAudioElement|null>;id?:string;workFirst?:boolean;showAudioLabel?:boolean;bentBackArrow?:boolean}){
  const ownAudio=useRef<HTMLAudioElement>(null);const audio=audioRef??ownAudio;
  const root=useRef<HTMLDivElement>(null);
  useEffect(()=>{const article=root.current?.closest('article');const layout=sample?'sample-recording-layout':'full-recording-layout';article?.classList.add(layout);return()=>article?.classList.remove(layout);},[sample]);
@@ -31,7 +31,7 @@ export function ArchiveAudioPlayer({className='',title,src,movements=[],showBack
   if(element.paused)start();else element.pause();
  };
  return <div ref={root} id={id} className={`archive-audio-player w-full max-w-md text-left ${className}`}>
-  {showBack&&<><button type="button" aria-label="Composer index" className="player-composer-return inline-flex items-center gap-3 font-serif text-black cursor-pointer" onClick={()=>window.dispatchEvent(new CustomEvent('fc-composer-index'))}><span aria-hidden="true" className="composer-index-symbol">𝄞 <span className="composer-index-arrow">←</span></span><span>Composer index</span></button><ComposerShareLink/></>}
+  {showBack&&<><button type="button" aria-label="Composer index" className="player-composer-return inline-flex items-center gap-3 font-serif text-black cursor-pointer" onClick={()=>window.dispatchEvent(new CustomEvent('fc-composer-index'))}>{bentBackArrow?<CornerDownLeft aria-hidden="true" className="hervey-back-arrow"/>:<><span aria-hidden="true" className="composer-index-symbol">𝄞 <span className="composer-index-arrow">←</span></span><span>Composer index</span></>}</button><ComposerShareLink/></>}
   <PlayerHeading title={title} source={src} workFirst={workFirst}/>
   <div onClick={event=>{
         if(event.target instanceof Element && !event.target.closest('audio, button, a, input, select, textarea, label, [role="button"], [role="slider"]')){
