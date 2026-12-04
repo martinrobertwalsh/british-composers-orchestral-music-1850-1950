@@ -6,7 +6,7 @@ import {registerNavigationPlayer} from '../utils/navigationAudioFade';
 import {ComposerShareLink} from './ComposerShareLink';
 
 /** Direct Internet Archive audio, with native controls and the site's exit fade. */
-export function ArchiveAudioPlayer({className='',title,src,movements=[],showBack=false,sample=false,audioRef,id,workFirst=false,showAudioLabel=false,bentBackArrow=false}:{className?:string;title:string;src:string;movements?:Array<{label:string;time:number}>;showBack?:boolean;sample?:boolean;audioRef?:React.RefObject<HTMLAudioElement|null>;id?:string;workFirst?:boolean;showAudioLabel?:boolean;bentBackArrow?:boolean}){
+export function ArchiveAudioPlayer({className='',title,src,movements=[],showBack=false,sample=false,audioRef,id,workFirst=false,audioLabel,bentBackArrow=false}:{className?:string;title:string;src:string;movements?:Array<{label:string;time:number}>;showBack?:boolean;sample?:boolean;audioRef?:React.RefObject<HTMLAudioElement|null>;id?:string;workFirst?:boolean;audioLabel?:string;bentBackArrow?:boolean}){
  const ownAudio=useRef<HTMLAudioElement>(null);const audio=audioRef??ownAudio;
  const root=useRef<HTMLDivElement>(null);
  useEffect(()=>{const article=root.current?.closest('article');const layout=sample?'sample-recording-layout':'full-recording-layout';article?.classList.add(layout);return()=>article?.classList.remove(layout);},[sample]);
@@ -31,23 +31,23 @@ export function ArchiveAudioPlayer({className='',title,src,movements=[],showBack
   if(element.paused)start();else element.pause();
  };
  return <div ref={root} id={id} className={`archive-audio-player w-full max-w-md text-left ${className}`}>
-  {showBack&&<><button type="button" aria-label="Composer index" className="player-composer-return inline-flex items-center gap-3 font-serif text-black cursor-pointer" onClick={()=>window.dispatchEvent(new CustomEvent('fc-composer-index'))}>{bentBackArrow?<CornerDownLeft aria-hidden="true" className="hervey-back-arrow"/>:<><span aria-hidden="true" className="composer-index-symbol">𝄞 <span className="composer-index-arrow">←</span></span><span>Composer index</span></>}</button>{!showAudioLabel&&<ComposerShareLink/>}</>}
+  {showBack&&<><button type="button" aria-label="Composer index" className="player-composer-return inline-flex items-center gap-3 font-serif text-black cursor-pointer" onClick={()=>window.dispatchEvent(new CustomEvent('fc-composer-index'))}>{bentBackArrow?<CornerDownLeft aria-hidden="true" className="hervey-back-arrow"/>:<><span aria-hidden="true" className="composer-index-symbol">𝄞 <span className="composer-index-arrow">←</span></span><span>Composer index</span></>}</button>{!audioLabel&&<ComposerShareLink/>}</>}
   <PlayerHeading title={title} source={src} workFirst={workFirst}/>
-  <div onClick={showAudioLabel?undefined:event=>{
+  <div onClick={audioLabel?undefined:event=>{
         if(event.target instanceof Element && !event.target.closest('audio, button, a, input, select, textarea, label, [role="button"], [role="slider"]')){
           toggle();
         }
-      }} className={`rounded-lg border border-[#b08a36] bg-white p-3 ${showAudioLabel?'':'cursor-pointer'}`}>
-   {showAudioLabel&&<>
+      }} className={`rounded-lg border border-[#b08a36] bg-white p-3 ${audioLabel?'':'cursor-pointer'}`}>
+   {audioLabel&&<>
     <div className="mb-1 flex items-start justify-between gap-2 [&>[data-composer-share]]:mt-0 [&>[data-composer-share]]:text-base">
      <span className="font-serif text-base leading-5 tracking-wider text-amber-900">AUDIO REALISATION ♫</span>
      {showBack&&<ComposerShareLink/>}
     </div>
     <div className="mb-1.5 flex w-full items-center justify-between gap-2 rounded border border-stone-300 bg-[#faf8f5] px-2 py-0.5 text-left font-serif text-lg leading-7">
-     <span>{title}</span><Volume2 aria-hidden="true" size={18} className="shrink-0"/>
+     <span>{audioLabel}</span><Volume2 aria-hidden="true" size={18} className="shrink-0"/>
     </div>
    </>}
-   <audio ref={audio} src={src} preload="metadata" controls aria-label={title} className="block w-full h-[42px]" onPlay={()=>pauseOtherAudios(audio.current)} onPlaying={()=>setLoading(false)} onWaiting={()=>setLoading(true)} onPause={()=>setLoading(false)} onEnded={()=>setLoading(false)} onError={()=>{setLoading(false);setError('Recording unavailable. Please try again shortly.');}}/>
+   <audio ref={audio} src={src} preload="metadata" controls aria-label={audioLabel??title} className="block w-full h-[42px]" onPlay={()=>pauseOtherAudios(audio.current)} onPlaying={()=>setLoading(false)} onWaiting={()=>setLoading(true)} onPause={()=>setLoading(false)} onEnded={()=>setLoading(false)} onError={()=>{setLoading(false);setError('Recording unavailable. Please try again shortly.');}}/>
    {loading&&<p role="status" className="mt-2 text-xs text-amber-900">Loading audio…</p>}
    {error&&<p role="alert" className="mt-2 text-sm text-amber-900">{error} <button type="button" onClick={start} className="underline cursor-pointer">Retry</button></p>}
   </div>
