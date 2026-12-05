@@ -55,7 +55,7 @@ export const WilliamSpeerPost: React.FC<WilliamSpeerPostProps> = ({ onBack, isFe
             William Henry Speer (1863–1937)
           </h1>
         </header>
-<ReadOnPopup id="williamspeerpost" recordings={[<ArchiveAudioPlayer title="Rhapsody in E-flat" src="https://archive.org/download/william-henry-speer-rhapsody-in-eb/William%20Henry%20Speer%20Rhapsody%20in%20Eb.mp3" audioRef={rhapsodyPlayer.audioRef} id="speer-rhapsody-audio-player" showBack separateHeading/>,
+<ReadOnPopup id="williamspeerpost" recordings={[<ArchiveAudioPlayer title="Rhapsody in E-flat" src="https://archive.org/download/william-henry-speer-rhapsody-in-eb/William%20Henry%20Speer%20Rhapsody%20in%20Eb.mp3" audioRef={rhapsodyPlayer.audioRef} id="speer-rhapsody-audio-player" showBack/>,
 <ArchiveAudioPlayer title="Nocturne for strings" src="https://archive.org/download/william-henry-speer-nocturne/William%20Henry%20Speer%20Nocturne.mp3" audioRef={nocturnePlayer.audioRef} id="speer-nocturne-audio-player"/>]}>
 
 
