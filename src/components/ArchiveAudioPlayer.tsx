@@ -9,7 +9,7 @@ import {registerNavigationPlayer} from '../utils/navigationAudioFade';
 import {ComposerShareLink} from './ComposerShareLink';
 
 /** Direct Internet Archive audio, with native controls and the site's exit fade. */
-export function ArchiveAudioPlayer({className='',title,src,movements=[],showBack=false,sample=false,visualizer=true,visualizerPeaks=[],audioRef,id,audioLabel}:{className?:string;title:string;src:string;movements?:Array<{label:string;time:number}>;showBack?:boolean;sample?:boolean;visualizer?:boolean;visualizerPeaks?:readonly number[];audioRef?:React.RefObject<HTMLAudioElement|null>;id?:string;audioLabel?:string}){
+export function ArchiveAudioPlayer({className='',title,src,movements=[],showBack=false,separateHeading=false,sample=false,visualizer=true,visualizerPeaks=[],audioRef,id,audioLabel}:{className?:string;title:string;src:string;movements?:Array<{label:string;time:number}>;showBack?:boolean;separateHeading?:boolean;sample?:boolean;visualizer?:boolean;visualizerPeaks?:readonly number[];audioRef?:React.RefObject<HTMLAudioElement|null>;id?:string;audioLabel?:string}){
  const ownAudio=useRef<HTMLAudioElement>(null);const audio=audioRef??ownAudio;
  const root=useRef<HTMLDivElement>(null);
  useEffect(()=>{const article=root.current?.closest('article');const layout=sample?'sample-recording-layout':'full-recording-layout';article?.classList.add(layout);return()=>article?.classList.remove(layout);},[sample]);
@@ -31,9 +31,12 @@ export function ArchiveAudioPlayer({className='',title,src,movements=[],showBack
  const movementWaveforms=(audioWaveforms as Record<string,{movements?:MovementWaveform[]}>)[src.split('?')[0]]?.movements;
  const waveformPeaks=visualizerPeaks.length?visualizerPeaks:(audioWaveforms as Record<string,{peaks:number[]}>)[src.split('?')[0]]?.peaks??[];
  const label=withoutSymphonyKey(audioLabel??title.replace(/^.*? — /,'').replace(/\s*\([^()]*(?:\b(?:18|19|20)\d{2}\b|undated)[^()]*\)\s*$/i,''));
- return <div ref={root} id={id} className={`archive-audio-player archive-audio-work-first w-full max-w-md text-left ${className}`}>
+ const heading=<>
   {showBack&&<button type="button" aria-label="Composer index" className="player-composer-return inline-flex items-center text-black cursor-pointer" onClick={()=>window.dispatchEvent(new CustomEvent('fc-composer-index'))}><CornerDownLeft aria-hidden="true" className="archive-audio-back-arrow"/></button>}
   <PlayerHeading title={title} source={src} workFirst/>
+ </>;
+ return <div ref={root} id={id} className={`archive-audio-player archive-audio-work-first w-full max-w-md text-left ${className}`}>
+  {separateHeading?<div className="archive-audio-heading-block">{heading}</div>:heading}
   <div className="rounded-lg border border-[#b08a36] bg-white p-3">
    <div className="mb-1 flex items-start justify-between gap-2 [&>[data-composer-share]]:mt-0 [&>[data-composer-share]]:text-base">
     <span className="font-serif text-base leading-5 tracking-wider text-amber-900">{sample?'SAMPLE AUDIO REALISATION':'FULL AUDIO REALISATION'} <span aria-hidden="true">♫</span></span>
