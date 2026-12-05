@@ -118,7 +118,7 @@ export const PercyPittPost: React.FC<PercyPittPostProps> = ({
 <div className="mt-2 mb-5 flex justify-center">
               <button
                 type="button"
-                onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/snippet_c9d6eaeb.jpg`)}
+                onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/pitt-coronation-march-opening-score.jpg`)}
                 className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-amber-50/80 text-amber-900 hover:text-amber-950 border border-stone-300 hover:border-amber-800/60 rounded-md font-serif text-sm sm:text-base font-semibold shadow-2xs transition-colors cursor-pointer no-underline"
               >
                 <Music className="w-4 h-4 text-amber-900 shrink-0" />
@@ -483,7 +483,7 @@ export const PercyPittPost: React.FC<PercyPittPostProps> = ({
           <ArchivalImageModal
             src={activeImageModal}
             title={
-              activeImageModal.includes('snippet_c9d6eaeb')
+              activeImageModal.includes('pitt-coronation-march-opening-score')
                 ? 'Score Snippet — Coronation March (1896)'
                 : activeImageModal.includes('percy_pitt_sharp')
                 ? 'Percy Pitt (1869–1932)'
@@ -494,7 +494,7 @@ export const PercyPittPost: React.FC<PercyPittPostProps> = ({
                 : ''
             }
             alt={
-              activeImageModal.includes('snippet_c9d6eaeb')
+              activeImageModal.includes('pitt-coronation-march-opening-score')
                 ? 'Score snippet from Coronation March (1896) by Percy Pitt'
                 : 'Enlarged autograph document excerpt'
             }
