@@ -820,3 +820,5 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
 /* Waveform changes follow movement boundaries and movement-button seeks. */
 .movement-waveform-pattern{transition:opacity 350ms ease-in-out}
 @media(prefers-reduced-motion:reduce){.movement-waveform-pattern{transition:none}}
+
+.recording-context-notes p[data-oneill-opening]{margin-bottom:1em!important}
