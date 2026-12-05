@@ -779,11 +779,13 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
   padding: 1.25rem 1rem 0 !important;
 }
 #root [aria-label="Music collection"] article:has(.archive-audio-work-first) > .max-w-4xl {
+  --recording-panel-gutter: 1rem;
   display: flow-root;
   width: 100%;
   max-width: 30rem;
   margin-inline: auto;
-  padding: 1rem;
+  overflow: clip;
+  padding: 1rem var(--recording-panel-gutter) .5rem;
   background: #f7f2e7;
 }
 #root [aria-label="Music collection"] article:has(.archive-audio-work-first) .recording-score-snippets:last-child {
@@ -815,18 +817,13 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
   border:0!important;
   box-shadow:none!important;
   background:#fff!important;
+  font-size:15px!important;
   justify-content:flex-start!important;
   text-align:left!important;
+  text-transform:none!important;
   white-space:normal;
   padding:6px 10px!important;
   min-height:28px!important;
-}
-
-/* Slightly larger reading labels, flush with the recording's left edge. */
-#root [aria-label="Music collection"] article .recording-score-snippets :is(.recording-reading-button,.recording-snippet-control>button),
-#root #ropartz-post .recording-score-snippets :is(.recording-reading-button,.recording-snippet-control>button) {
-  font-size:15px!important;
-  padding-left:10px!important;
 }
 
 /* Fine black and gold edging for the country menu. */
@@ -840,13 +837,6 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
 
 
 /* Composer frame and full-width white spacing between recording panels. */
-#root [aria-label="Music collection"] article:has(.archive-audio-work-first) > .max-w-4xl {
-  --recording-panel-gutter: 1rem;
-  display: flow-root;
-  overflow: clip;
-  padding: 1rem var(--recording-panel-gutter) .5rem;
-}
-
 #root [aria-label="Music collection"] article .archive-audio-work-first {
   position: relative;
   width: 100%;
@@ -899,8 +889,4 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
 
 .archive-audio-work-first ~ .archive-audio-work-first::before {
   top: -1rem;
-}
-
-#root [aria-label="Music collection"] .recording-score-snippets :is(.recording-reading-button, .recording-snippet-control > button) {
-  text-transform: none !important;
 }
