@@ -825,31 +825,22 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
 
 #william-speer-post #speer-nocturne-audio-player {
   position: relative;
-  margin-top: 1.5rem;
-  padding-top: 1.25rem;
+  margin-top: 1rem;
+  padding-top: .75rem;
 }
 
 #william-speer-post #speer-nocturne-audio-player::before {
   content: "";
   position: absolute;
-  inset: 0 8% auto;
-  height: 1px;
-  transform: translateY(-50%);
-  background: linear-gradient(90deg, transparent, #aaa49c 45%, #aaa49c 55%, transparent);
-  pointer-events: none;
-}
-
-#william-speer-post #speer-nocturne-audio-player::after {
-  content: "";
-  position: absolute;
-  inset: -0.625rem 10% auto;
-  height: 0.625rem;
-  background: radial-gradient(ellipse 48% 100% at 50% 100%, #5e57504d, transparent);
+  inset: -1rem var(--speer-gap-bleed) auto;
+  height: 1rem;
+  background: #fff;
   pointer-events: none;
 }
 
 #root [aria-label="Music collection"] #william-speer-post > .max-w-4xl {
   --speer-panel-gutter: 1rem;
+  --speer-gap-bleed: calc(-1 * var(--speer-panel-gutter) - 2px);
   padding-inline: var(--speer-panel-gutter);
   overflow: clip;
 }
@@ -885,7 +876,7 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
 #william-speer-post .archive-audio-heading-block::after {
   content: "";
   position: absolute;
-  inset: calc(100% + 1px) calc(-1 * var(--speer-panel-gutter) - 2px) auto;
+  inset: calc(100% + 1px) var(--speer-gap-bleed) auto;
   height: 1rem;
   background: #fff;
   pointer-events: none;
