@@ -112,7 +112,7 @@ export const NormanONeillPost: React.FC<NormanONeillPostProps> = ({ onBack }) =>
                 type="button"
                 onClick={() =>
                   setActiveImageModal({
-                    src: `${import.meta.env.BASE_URL}assets/aistudio/oneill-in-autumn-opening-score.jpg`,
+                    src: `${import.meta.env.BASE_URL}assets/aistudio/oneill-in-autumn-opening-score.webp`,
                     secondarySrc: `${import.meta.env.BASE_URL}assets/aistudio/oneill-in-autumn-performance-notes.jpg`,
                     title: 'Score Snippet — Overture “In Autumn”',
                   })

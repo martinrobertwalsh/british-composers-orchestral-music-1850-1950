@@ -98,7 +98,7 @@ useEffect(() => {
             </div>
         <ReadOnPopup id="macfarren"><button
                   type="button"
-                  onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/macfarren-symphony-opening-score.jpg`)}
+                  onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/macfarren-symphony-opening-score.webp`)}
                   className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-amber-50/80 text-amber-900 hover:text-amber-950 border border-stone-300 hover:border-amber-800/60 rounded-md font-serif text-sm sm:text-base font-semibold shadow-2xs transition-colors cursor-pointer no-underline"
                 >
                   <Music className="w-4 h-4 text-amber-900 shrink-0" />
