@@ -98,9 +98,14 @@ export const WilliamSpeerPost: React.FC<WilliamSpeerPostProps> = ({ onBack, isFe
         {/* Section: Work Page — Rhapsody in Eb */}
         <section data-work-about={0} id="speer-rhapsody-workpage" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
           <div className="text-center mb-8 pb-6 border-b border-stone-200">
-
-            {/* Embedded YouTube Recording */}
-            
+            <button
+                type="button"
+                onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/speer-rhapsody-opening-score.jpg`)}
+                className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-amber-50/80 text-amber-900 hover:text-amber-950 border border-stone-300 hover:border-amber-800/60 rounded-md font-serif text-sm sm:text-base font-semibold shadow-2xs transition-colors cursor-pointer no-underline"
+              >
+                <Music className="w-4 h-4 text-amber-900 shrink-0" />
+                <span>SCORE SNIPPET</span>
+              </button>
           </div>
 
           {/* Musical Analysis — Rhapsody in Eb */}
@@ -500,7 +505,9 @@ export const WilliamSpeerPost: React.FC<WilliamSpeerPostProps> = ({ onBack, isFe
         <ArchivalImageModal
           src={activeImageModal}
           title={
-            activeImageModal.includes('snippet_acdcb2b8')
+            activeImageModal.includes('speer-rhapsody-opening-score')
+              ? 'Score Snippet — Rhapsody in E-flat'
+              : activeImageModal.includes('snippet_acdcb2b8')
               ? 'Score Snippet — Nocturne for strings'
               : activeImageModal.includes('legacy_dc57f23c')
               ? 'Hastings and St Leonards Observer — Published Saturday, 17 June 1939'
@@ -511,7 +518,9 @@ export const WilliamSpeerPost: React.FC<WilliamSpeerPostProps> = ({ onBack, isFe
               : 'Dr. William Henry Speer (1863–1937)'
           }
           alt={
-            activeImageModal.includes('snippet_acdcb2b8')
+            activeImageModal.includes('speer-rhapsody-opening-score')
+              ? 'Opening Adagio of the Rhapsody manuscript by W. H. Speer'
+              : activeImageModal.includes('snippet_acdcb2b8')
               ? 'Score snippet from Nocturne for strings by W. H. Speer'
               : 'Archival document'
           }
