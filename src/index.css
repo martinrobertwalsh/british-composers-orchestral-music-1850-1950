@@ -231,11 +231,15 @@ button.player-composer-return svg{flex-shrink:0}
 .carousel-arrival-fade{animation:carousel-arrival 1.5s ease-out}
 @media(prefers-reduced-motion:reduce){.carousel-arrival-fade{animation:none}}
 
-/* Centre collection navigation on desktop and omit it on phones. */
+/* Centre navigation on desktop and keep A–Z next to Samples on phones. */
 #carousel-top-controls{grid-column:2!important;justify-content:center!important}
 .carousel-navigation-controls{justify-content:center!important}
 @media (max-width: 639px) {
-  #carousel-top-controls { grid-column: 1 !important; }
+  .country-collection-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+  }
   #carousel-top-controls:empty,
   .carousel-navigation-controls:not(:has(.carousel-az-button)),
   .carousel-navigation-controls > div > :not(.carousel-az-button) {
