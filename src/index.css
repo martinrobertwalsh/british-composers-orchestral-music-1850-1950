@@ -861,3 +861,12 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
   top: .375rem;
   right: .375rem;
 }
+
+#william-speer-post .archive-audio-heading-block::after {
+  content: "";
+  position: absolute;
+  inset: calc(100% + 1px) calc(-1rem - 1px) auto;
+  height: 1rem;
+  background: #fff;
+  pointer-events: none;
+}
