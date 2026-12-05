@@ -118,7 +118,7 @@ export const ArthurHerveyPost: React.FC<ArthurHerveyPostProps> = ({ onBack, isFe
             <div className="mt-5 flex justify-center">
               <button
                 type="button"
-                onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/hervey_summer_manuscript.webp`)}
+                onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/hervey_summer_manuscript.jpg`)}
                 className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-amber-50/80 text-amber-900 hover:text-amber-950 border border-stone-300 hover:border-amber-800/60 rounded-md font-serif text-sm sm:text-base font-semibold shadow-2xs transition-colors cursor-pointer no-underline"
               >
                 <Music className="w-4 h-4 text-amber-900 shrink-0" />
@@ -267,10 +267,10 @@ export const ArthurHerveyPost: React.FC<ArthurHerveyPostProps> = ({ onBack, isFe
                 : activeImageModal.includes('hervey_plaque')
                 ? 'Arthur Hervey Plaque — Royal Academy of Music'
                 : activeImageModal.includes('hervey_summer_manuscript')
-                ? 'Score Snippet — Summer (Manuscript Excerpt)'
+                ? 'Storm section from the middle'
                 : 'Arthur Hervey (1855–1922)'
             }
-            alt="Enlarged document or portrait"
+            alt={activeImageModal.includes('hervey_summer_manuscript')?'Arthur Hervey, Summer — storm section from the middle of the manuscript score':'Enlarged document or portrait'}
             onClose={() => setActiveImageModal(null)}
           />
         )}
