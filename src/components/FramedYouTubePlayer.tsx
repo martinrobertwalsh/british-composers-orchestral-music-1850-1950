@@ -1,3 +1,5 @@
+import {ArchiveAudioPlayer} from './ArchiveAudioPlayer';
+import migratedSampleAudio from '../data/migratedSampleAudio.json';
 import {CornerDownLeft} from 'lucide-react';
 import {withoutSymphonyKey} from '../utils/symphonyTitle.mjs';
 import {PlayerHeading} from './PlayerHeading';
@@ -52,7 +54,7 @@ export function scrollToYouTubePlayer(iframeId: string): void {
   }
 }
 
-export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
+const LegacyYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
   player,
   iframeId,
   title,
@@ -247,4 +249,11 @@ export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
       </div>
     </div>
   );
+};
+
+/** Migrated samples retain their page links while using the shared MP3 player. */
+export const FramedYouTubePlayer:React.FC<FramedYouTubePlayerProps>=(props)=>{
+ const source=(migratedSampleAudio as Record<string,string>)[props.player.videoId];
+ if(source)return <ArchiveAudioPlayer title={props.title} src={source} sample showBack className={props.className} id={props.iframeId+'-mp3'}/>;
+ return <LegacyYouTubePlayer {...props}/>;
 };
