@@ -231,7 +231,7 @@ button.player-composer-return svg{flex-shrink:0}
 .carousel-arrival-fade{animation:carousel-arrival 1.5s ease-out}
 @media(prefers-reduced-motion:reduce){.carousel-arrival-fade{animation:none}}
 
-/* Centre navigation on desktop and keep A–Z next to Samples on phones. */
+/* Centre navigation on desktop and align A–Z to the right on phones. */
 #carousel-top-controls{grid-column:2!important;justify-content:center!important}
 .carousel-navigation-controls{justify-content:center!important}
 @media (max-width: 639px) {
@@ -240,6 +240,7 @@ button.player-composer-return svg{flex-shrink:0}
     flex-wrap: wrap;
     gap: .5rem;
   }
+  #carousel-top-controls { margin-inline-start: auto; }
   #carousel-top-controls:empty,
   .carousel-navigation-controls:not(:has(.carousel-az-button)),
   .carousel-navigation-controls > div > :not(.carousel-az-button) {
