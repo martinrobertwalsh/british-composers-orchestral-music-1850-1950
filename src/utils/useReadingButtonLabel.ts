@@ -5,18 +5,19 @@ export function useReadingButtonLabel(trigger:RefObject<HTMLButtonElement|null>,
  const [label,setLabel]=useState('');
  useLayoutEffect(()=>{
   const button=trigger.current,article=button?.closest('article');if(!button||!article)return;
+  const format=(text:string)=>article.id==='william-speer-post'?text:text.toLocaleUpperCase('en-GB');
   const withoutDates=(text:string)=>text.replace(/\([^()]*(?:\b(?:18|19|20)\d{2}\b|undated)[^()]*\)/gi,'').replace(/\s+/g,' ').trim();
   const update=()=>{
    if(kind==='CONTEXT'){
     const headings=Array.from(article.querySelectorAll<HTMLElement>('.player-work-title'));
     const heading=headings.reverse().find(node=>Boolean(node.compareDocumentPosition(button)&Node.DOCUMENT_POSITION_FOLLOWING));
     const work=withoutDates(heading?.textContent??'');
-    if(work)setLabel(`${work}: Context and reviews`.toLocaleUpperCase('en-GB'));
+    if(work)setLabel(format(`${work}: Context and reviews`));
    }else{
     const composer=withoutDates(article.querySelector('.player-composer-name')?.textContent??'');
     const words=composer.split(/\s+/);let surname=words.at(-1)??'';
     if(/^(?:de|van|von|brandts)$/i.test(words.at(-2)??''))surname=words.slice(-2).join(' ');
-    if(surname)setLabel(`${surname}: Brief biography`.toLocaleUpperCase('en-GB'));
+    if(surname)setLabel(format(`${surname}: Brief biography`));
    }
   };
   const observer=new MutationObserver(changes=>{
