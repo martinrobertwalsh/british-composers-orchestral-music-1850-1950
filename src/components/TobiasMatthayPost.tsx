@@ -107,7 +107,7 @@ export const TobiasMatthayPost: React.FC = () => {
 <div className="mt-2 mb-5 flex justify-center">
               <button
                 type="button"
-                onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/image_39994c25.webp`)}
+                onClick={() => setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/matthay-in-may-score-page.webp`)}
                 className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-amber-50/80 text-amber-900 hover:text-amber-950 border border-stone-300 hover:border-amber-800/60 rounded-md font-serif text-sm sm:text-base font-semibold shadow-2xs transition-colors cursor-pointer no-underline"
               >
                 <Music className="w-4 h-4 text-amber-900 shrink-0" />
@@ -274,7 +274,7 @@ export const TobiasMatthayPost: React.FC = () => {
                 ? "Tobias Matthay's Country Residence: 'High Marley', Haslemere"
                 : activeImageModal.includes('matthay_piano_school')
                 ? 'The Tobias Matthay Piano School, Wimpole Street, London'
-                : activeImageModal.includes('image_39994c25')
+                : activeImageModal.includes('matthay-in-may-score-page')
                 ? 'Score Snippet — In May (Symphonic Overture)'
                 : 'Tobias Matthay (1858–1945)'
             }
@@ -283,7 +283,7 @@ export const TobiasMatthayPost: React.FC = () => {
                 ? 'High Marley, Haslemere'
                 : activeImageModal.includes('matthay_piano_school')
                 ? 'Tobias Matthay Piano School'
-                : activeImageModal.includes('image_39994c25')
+                : activeImageModal.includes('matthay-in-may-score-page')
                 ? 'Score snippet from In May by Tobias Matthay'
                 : 'Tobias Matthay'
             }
