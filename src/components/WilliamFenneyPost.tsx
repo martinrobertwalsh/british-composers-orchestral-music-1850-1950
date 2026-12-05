@@ -109,7 +109,7 @@ export const WilliamFenneyPost: React.FC<WilliamFenneyPostProps> = ({ onBack, is
                 type="button"
                 onClick={() =>
                   setActiveImageModal({
-                    src: `${import.meta.env.BASE_URL}assets/aistudio/snippet_42e65931.jpg`,
+                    src: `${import.meta.env.BASE_URL}assets/aistudio/fenney-pastoral-opening-score.webp`,
                     title: 'Score Snippet — Pastoral for Small Orchestra (1916)',
                   })
                 }
