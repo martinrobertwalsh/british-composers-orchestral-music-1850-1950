@@ -87,10 +87,10 @@ export const NormanONeillPost: React.FC<NormanONeillPostProps> = ({ onBack }) =>
                 href="https://www.normanoneill.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-amber-900 hover:text-amber-950 no-underline font-medium transition-colors"
+                className="inline-flex items-center gap-1.5 text-sm text-amber-900 hover:text-amber-950 no-underline font-medium transition-colors"
               >
                 <span>See very comprehensive website on O&rsquo;Neill</span>
-                <ExternalLink className="w-4 h-4 shrink-0" />
+                <ExternalLink className="w-3 h-3 shrink-0" />
               </a>
             </p>
           </div>
