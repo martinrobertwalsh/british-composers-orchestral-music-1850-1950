@@ -824,7 +824,20 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
 .recording-context-notes p[data-oneill-opening]{margin-bottom:1em!important}
 
 #william-speer-post #speer-nocturne-audio-player {
+  position: relative;
   margin-top: 1.5rem;
   padding-top: 1.25rem;
-  border-top: 1px solid #ded4c2;
+}
+
+#william-speer-post #speer-nocturne-audio-player::before {
+  content: "♫" / "";
+  position: absolute;
+  inset: 0 0 auto;
+  transform: translateY(-50%);
+  background: linear-gradient(to right, currentColor calc(50% - 1rem), transparent calc(50% - 1rem) calc(50% + 1rem), currentColor calc(50% + 1rem)) center / 100% 1px no-repeat;
+  color: #89651f;
+  font-size: 1.125rem;
+  line-height: 1;
+  text-align: center;
+  pointer-events: none;
 }
