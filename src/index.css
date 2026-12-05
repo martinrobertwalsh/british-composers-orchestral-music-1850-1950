@@ -863,15 +863,18 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
 #william-speer-post .archive-audio-heading-block {
   position: relative;
   margin-bottom: 1rem;
-  padding: .5rem 3rem;
+  padding: .5rem .625rem;
   border: 1px solid #d6c6a7;
   border-radius: .375rem;
   background: #faf8f5;
 }
 
+#william-speer-post #speer-rhapsody-audio-player .player-details-work-first {
+  padding-inline: 0 !important;
+}
+
 #william-speer-post .archive-audio-heading-block .player-composer-name {
-  width: 100%;
-  text-align: center !important;
+  padding-inline-end: 2rem;
 }
 
 #william-speer-post .archive-audio-heading-block button.player-composer-return[aria-label="Composer index"] {
