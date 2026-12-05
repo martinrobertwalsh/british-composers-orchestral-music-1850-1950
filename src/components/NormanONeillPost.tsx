@@ -14,7 +14,7 @@ interface NormanONeillPostProps {
 }
 
 export const NormanONeillPost: React.FC<NormanONeillPostProps> = ({ onBack }) => {
-  const [activeImageModal, setActiveImageModal] = useState<{ src: string; title: string } | null>(null);
+  const [activeImageModal, setActiveImageModal] = useState<{ src: string; title: string; secondarySrc?: string } | null>(null);
   const [isDeliusLetterTextOpen, setIsDeliusLetterTextOpen] = useState<boolean>(false);
   const [showDeliusPopup, setShowDeliusPopup] = useState<boolean>(false);
   const inAutumnPlayer = useArchiveWorkPlayer();
@@ -112,7 +112,8 @@ export const NormanONeillPost: React.FC<NormanONeillPostProps> = ({ onBack }) =>
                 type="button"
                 onClick={() =>
                   setActiveImageModal({
-                    src: `${import.meta.env.BASE_URL}assets/aistudio/SAMPLE_PAGE_7b255674.jpg`,
+                    src: `${import.meta.env.BASE_URL}assets/aistudio/oneill-in-autumn-manuscript.jpg`,
+                    secondarySrc: `${import.meta.env.BASE_URL}assets/aistudio/oneill-in-autumn-performance-notes.jpg`,
                     title: 'Score Snippet — Overture “In Autumn”',
                   })
                 }
@@ -307,7 +308,12 @@ export const NormanONeillPost: React.FC<NormanONeillPostProps> = ({ onBack }) =>
             title={activeImageModal.title}
             alt={activeImageModal.title}
             onClose={() => setActiveImageModal(null)}
-          />
+          >
+            {activeImageModal.secondarySrc&&<figure className="mt-5">
+              <figcaption className="mb-2 font-serif text-base text-stone-800">Manuscript performance notes</figcaption>
+              <img src={activeImageModal.secondarySrc} alt="Norman O’Neill’s handwritten address, performance duration and performance dates for In Autumn" className="max-w-full h-auto mx-auto"/>
+            </figure>}
+          </ArchivalImageModal>
         )}
         {/* Delius Letter Transcription Modal */}
         {isDeliusLetterTextOpen && (
