@@ -311,7 +311,7 @@ export const NormanONeillPost: React.FC<NormanONeillPostProps> = ({ onBack }) =>
           >
             {activeImageModal.secondarySrc&&<figure className="mt-5">
               <figcaption className="mb-2 font-serif text-base text-stone-800">Manuscript performance notes</figcaption>
-              <img src={activeImageModal.secondarySrc} alt="Norman O’Neill’s handwritten address, performance duration and performance dates for In Autumn" className="max-w-full h-auto mx-auto"/>
+              <img src={activeImageModal.secondarySrc} alt="Norman O’Neill’s handwritten address, performance duration and performance dates for In Autumn" className="max-w-[70%] h-auto mx-auto"/>
             </figure>}
           </ArchivalImageModal>
         )}
