@@ -850,15 +850,11 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
 
 #william-speer-post .archive-audio-heading-block {
   position: relative;
-  margin-bottom: .625rem;
+  margin-bottom: 1rem;
   padding: .5rem .625rem;
   border: 1px solid #d6c6a7;
   border-radius: .375rem;
   background: #faf8f5;
-}
-
-#william-speer-post .archive-audio-heading-block .player-details-work-first {
-  margin-bottom: 0;
 }
 
 #william-speer-post .archive-audio-heading-block button.player-composer-return[aria-label="Composer index"] {
