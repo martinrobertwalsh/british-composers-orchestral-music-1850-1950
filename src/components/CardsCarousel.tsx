@@ -237,7 +237,7 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
             <button
               type="button"
               onClick={() => setIsAlphaModalOpen(true)}
-              className="ml-2 h-[34px] px-3 inline-flex items-center justify-center rounded border border-stone-300 bg-white hover:bg-amber-50/70 hover:border-amber-900 text-stone-800 hover:text-amber-950 font-serif text-sm font-bold leading-none tracking-wider shadow-2xs transition-all cursor-pointer active:scale-95"
+              className="carousel-az-button ml-2 h-[34px] px-3 inline-flex items-center justify-center rounded border border-stone-300 bg-white hover:bg-amber-50/70 hover:border-amber-900 text-stone-800 hover:text-amber-950 font-serif text-sm font-bold leading-none tracking-wider shadow-2xs transition-all cursor-pointer active:scale-95"
               title="List composers alphabetically by surname"
               aria-label="Open A to Z composer index"
             >

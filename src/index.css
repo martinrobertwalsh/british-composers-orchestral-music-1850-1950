@@ -234,7 +234,15 @@ button.player-composer-return svg{flex-shrink:0}
 /* Centre collection navigation on desktop and omit it on phones. */
 #carousel-top-controls{grid-column:2!important;justify-content:center!important}
 .carousel-navigation-controls{justify-content:center!important}
-@media(max-width:639px){#carousel-top-controls,.carousel-navigation-controls{display:none!important}}
+@media (max-width: 639px) {
+  #carousel-top-controls { grid-column: 1 !important; }
+  #carousel-top-controls:empty,
+  .carousel-navigation-controls:not(:has(.carousel-az-button)),
+  .carousel-navigation-controls > div > :not(.carousel-az-button) {
+    display: none;
+  }
+  .carousel-navigation-controls .carousel-az-button { margin-left: 0; }
+}
 
 /* Half-size composer return graphic; retain a comfortable tap target. */
 button.player-composer-return[aria-label='Composer index']{font-size:12px!important;gap:.625rem!important;min-height:44px;height:44px!important}
