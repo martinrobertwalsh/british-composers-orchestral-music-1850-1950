@@ -1,4 +1,5 @@
-import React,{useState} from 'react';
+import React,{useId,useRef,useState} from 'react';
+import {createPortal} from 'react-dom';
 const CompactSamplePost=React.lazy(()=>import('./CompactSamplePost').then(module=>({default:module.CompactSamplePost})));
 import {CardsCarousel,CarouselCard} from './CardsCarousel';
 export interface ToFollowArticle {
@@ -217,17 +218,31 @@ const SAMPLE_WORKS:Record<string,{work:string;workDate:string;videoId:string;mov
  morris:{work:'Sinfonia in C major — 2nd movement',workDate:'1928',videoId:'VW4pC2-k5tw',movements:["Allegro","Andante mosso","Tempo di Gavotto, con anima","Ciacona: Maestoso assai"]},
  godfrey:{work:'Coronation Prize March',workDate:'1902',videoId:'m3VZtszG4z0'}
 };
+function GodfreyArchivePopup({title,children,inline=false,icon}:{title:string;children:React.ReactNode;inline?:boolean;icon?:string}) {
+ const dialog=useRef<HTMLDialogElement>(null);
+ const titleId=useId();
+ const buttonClass=inline?'cursor-pointer font-semibold text-amber-900 underline underline-offset-2':'cursor-pointer rounded-md border border-stone-300 bg-white px-4 py-2 font-serif text-base font-semibold text-amber-900 hover:bg-amber-50';
+ return <span className={inline?undefined:'my-6 block text-center'}>
+  <button type="button" aria-haspopup="dialog" className={buttonClass} onClick={()=>dialog.current?.showModal()}>{icon&&<span aria-hidden="true">{icon} </span>}{title}</button>
+  {createPortal(<dialog ref={dialog} aria-modal="true" aria-labelledby={titleId} className="m-auto max-h-[85dvh] w-[calc(100%-2rem)] max-w-3xl space-y-4 overflow-y-auto rounded-lg border border-[#bda77e] bg-[#FAF8F5] p-4 text-left font-serif shadow-2xl backdrop:bg-stone-950/75 sm:p-6" onClick={event=>event.stopPropagation()}>
+   <header className="flex items-start justify-between gap-4">
+    <h3 id={titleId} className="font-serif text-lg font-bold text-amber-900">{title}</h3>
+    <button type="button" autoFocus aria-label="Close" className="cursor-pointer rounded px-2 text-xl" onClick={()=>dialog.current?.close()}>×</button>
+   </header>
+   {children}
+  </dialog>,document.body)}
+ </span>;
+}
 const sampleReading:Record<string,{biography:React.ReactNode;workNotes:React.ReactNode}> = {
  godfrey:{biography:<>
   <p>Godfrey began his studies at the University of Durham and then at the Royal Academy of Music, where his teachers included Sir George Macfarren and Ebenezer Prout. The Dutch violinist and composer Berthold Tours, who became a close friend, was also an important early influence.</p>
   <p>After graduating he became a schoolmaster in Bengeo, Hertford before being appointed music-master and organist at{' '}
-   <a href={`${import.meta.env.BASE_URL}assets/aistudio/1910_Common_Room_df2c1dc6.webp`} target="_blank" rel="noopener noreferrer" className="font-semibold text-amber-900 underline underline-offset-2" title="View the 1910 school photograph in a new tab">The King&apos;s School, Canterbury</a>, a position he occupied for over 25 years. He conducted the East Kent Orchestra.</p>
+   <GodfreyArchivePopup title="The King’s School, Canterbury" inline><img src={import.meta.env.BASE_URL + 'assets/aistudio/1910_Common_Room_df2c1dc6.webp'} alt="The King’s School, Canterbury, common room photograph, 1910" loading="lazy" className="mx-auto mt-4 h-auto max-w-full"/></GodfreyArchivePopup>, a position he occupied for over 25 years. He conducted the East Kent Orchestra.</p>
   <p>In 1900 he claimed the Lesley Alexander Prize with his Piano Quintet in E flat, judged by a panel of London critics. And two years later he won a nationwide competition for a grand Coronation March to celebrate the crowning of King Edward VII instigated by The Worshipful Company of Musicians.</p>
   <p>Orchestral music was continuously being produced alongside his school duties and local conducting, resulting in a substantial catalogue of work, including four symphonies.</p>
   <p>Sadly most of his compositions are now lost and apart from the Coronation March only his 4th Symphony and a ballet suite survive.</p>
   <p>His later years saw a slide into obscurity. His fame was short lived and despite still avidly composing he never seemed to regain the recognition that he strived for. We have documentation which goes to show a rather wistful figure still living in a bygone age.</p>
-  <details className="mt-6 text-center">
-   <summary className="inline-block cursor-pointer rounded-md border border-stone-300 bg-white px-4 py-2 font-serif text-base font-semibold text-amber-900 hover:bg-amber-50"><span aria-hidden="true">❞ </span>Recollections of John Searle</summary>
+  <GodfreyArchivePopup title="Recollections of John Searle" icon="❞">
    <blockquote className="mt-4 border-l-2 border-amber-800 pl-4 text-left italic">
     <p>&ldquo;One summer Sunday afternoon, as I sat practising at my turn-of-the-century, eight-foot Erard grand piano in our drawing room, a tall, imposing, elderly gentleman, wearing a panama and flannels rang the doorbell. He introduced himself as Percy Godfrey, a composer of whom I had vaguely heard, who had also recently left the Kent coast and was now living with his sister, Ethel Weir, at Sunningdale, No. 25 Spencer Road. He said he had heard me playing when passing the house on his way to watch the cricket at Molesey Cricket Club.&rdquo;</p>
     <p>&ldquo;My mother invited Mr. Godfrey in for a cup of tea and a chat with me and with my father, who had been a professional violinist and played with the Plymouth Symphony Orchestra in his youth and from then on, it became a regular arrangement that he would call in on Sunday afternoons for an hour or so in order to discuss music, comment upon my pianistic progress (or lack of) and show me his latest compositions, which I was expected to sight read, without preparation, from his hand-written manuscript! These visits continued for a number of years, during which I had the benefit of his expertise and learned about his life in general.&rdquo;</p>
@@ -236,10 +251,9 @@ const sampleReading:Record<string,{biography:React.ReactNode;workNotes:React.Rea
     <p>&ldquo;After a few years of very rewarding meetings and musical advice from Percy Godfrey and as WWII entered its final year, I had a telephone call from his sister, in February 1945, telling me that he had passed away suddenly in the house in Spencer Road. She asked me to call in to collect some items that he had wanted me to have, including some unpublished, signed and dated, manuscripts, which I still have in my possession.&rdquo;</p>
     <footer>John Edward Searle</footer>
    </blockquote>
-  </details>
+  </GodfreyArchivePopup>
   <p>Seven years before his death he left some of his scores to the keeping of The Worshipful Company of Musicians, the very same, who ran the competition back in 1902. A letter from Percy is below &mdash; the final paragraph makes for heartbreaking reading.</p>
-  <details className="my-6 text-center">
-   <summary className="inline-block cursor-pointer rounded-md border border-stone-300 bg-white px-4 py-2 font-serif text-base font-semibold text-amber-900 hover:bg-amber-50"><span aria-hidden="true">✉ </span>Letter from Percy Godfrey (2nd March 1938)</summary>
+  <GodfreyArchivePopup title="Letter from Percy Godfrey (2nd March 1938)" icon="✉">
    <figure className="mx-auto my-4 max-w-lg">
     <img src={import.meta.env.BASE_URL + 'assets/aistudio/godfrey_letter.webp'} alt="Percy Godfrey’s handwritten letter to Colonel Newton, dated 2 March 1938" loading="lazy" className="h-auto w-full"/>
    </figure>
@@ -251,11 +265,10 @@ const sampleReading:Record<string,{biography:React.ReactNode;workNotes:React.Rea
     <p>Please convey my appreciative thanks to the Company. Possibly it would be more commonsensical to destroy them, but I haven’t the heart to do it myself, so I leave this to the future and the Company.</p>
     <p>Yours very sincerely,<br/>Percy Godfrey</p>
    </blockquote>
-  </details>
+  </GodfreyArchivePopup>
  </>,workNotes:<>
   <p>Godfrey&apos;s definitive public triumph came in 1902 when The Worshipful Company of Musicians announced a nationwide competition for a grand Coronation March to celebrate the crowning of King Edward VII. No fewer than 189 composers submitted anonymous scores. The adjudicators, Sir Walter Parratt (Master of the King’s Musick), Sir Hubert Parry, and Sir Frederick Bridge, unanimously awarded the first prize and Gold Medal to Godfrey for his <em>Coronation Prize-March in C</em>.</p>
-  <details className="my-6 text-center">
-   <summary className="inline-block cursor-pointer rounded-md border border-stone-300 bg-white px-4 py-2 font-serif text-base font-semibold text-amber-900 hover:bg-amber-50">Newspaper cutting &amp; silk score replica</summary>
+  <GodfreyArchivePopup title="Newspaper cutting &amp; silk score replica">
    <figure className="mx-auto my-4 max-w-lg">
     <img src={import.meta.env.BASE_URL + 'assets/aistudio/godfrey_march_newspaper.webp'} alt="Contemporary newspaper cutting about Percy Godfrey’s Coronation Prize-March" loading="lazy" className="h-auto w-full"/>
     <figcaption>Contemporary newspaper cutting</figcaption>
@@ -264,7 +277,7 @@ const sampleReading:Record<string,{biography:React.ReactNode;workNotes:React.Rea
     <img src={import.meta.env.BASE_URL + 'assets/aistudio/godfrey_march_silk.webp'} alt="Silk score replica of Percy Godfrey’s Coronation Prize-March" loading="lazy" className="h-auto w-full"/>
     <figcaption>Silk score replica</figcaption>
    </figure>
-  </details>
+  </GodfreyArchivePopup>
   <p>The march was played at the coronation in Westminster Abbey in August 1902. The Company record shows that sales of the sheet music raised £866 for the King Edward VII Hospital Fund.</p>
   <blockquote className="relative my-5 overflow-hidden rounded-md border border-stone-300 bg-white py-5 pr-5 pl-12 shadow-sm before:pointer-events-none before:absolute before:inset-y-0 before:left-0 before:w-8 before:border-r before:border-amber-800/40 before:bg-[radial-gradient(circle_at_center,_white_5px,_#d6d3d1_6px,_transparent_7px)] before:bg-[length:100%_3rem]">
    <p>Like most works in this genre the music is in an ABA shape. The principal march material is stately and memorable.</p>
