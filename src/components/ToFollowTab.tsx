@@ -239,6 +239,17 @@ const sampleReading:Record<string,{biography:React.ReactNode;workNotes:React.Rea
   </details>
  </>,workNotes:<>
   <p>Godfrey&apos;s definitive public triumph came in 1902 when The Worshipful Company of Musicians announced a nationwide competition for a grand Coronation March to celebrate the crowning of King Edward VII. No fewer than 189 composers submitted anonymous scores. The adjudicators, Sir Walter Parratt (Master of the King’s Musick), Sir Hubert Parry, and Sir Frederick Bridge, unanimously awarded the first prize and Gold Medal to Godfrey for his <em>Coronation Prize-March in C</em>.</p>
+  <details className="my-6 text-center">
+   <summary className="inline-block cursor-pointer rounded-md border border-stone-300 bg-white px-4 py-2 font-serif text-base font-semibold text-amber-900 hover:bg-amber-50">Newspaper cutting &amp; silk score replica</summary>
+   <figure className="mx-auto my-4 max-w-lg">
+    <img src={import.meta.env.BASE_URL + 'assets/aistudio/godfrey_march_newspaper.webp'} alt="Contemporary newspaper cutting about Percy Godfrey’s Coronation Prize-March" loading="lazy" className="h-auto w-full"/>
+    <figcaption>Contemporary newspaper cutting</figcaption>
+   </figure>
+   <figure className="mx-auto my-4 max-w-lg">
+    <img src={import.meta.env.BASE_URL + 'assets/aistudio/godfrey_march_silk.webp'} alt="Silk score replica of Percy Godfrey’s Coronation Prize-March" loading="lazy" className="h-auto w-full"/>
+    <figcaption>Silk score replica</figcaption>
+   </figure>
+  </details>
   <p>The march was played at the coronation in Westminster Abbey in August 1902. The Company record shows that sales of the sheet music raised £866 for the King Edward VII Hospital Fund.</p>
   <p>Seven years before his death he left some of his scores to the keeping of The Worshipful Company of Musicians, the very same, who ran the competition back in 1902. A letter from Percy is below &mdash; the final paragraph makes for heartbreaking reading.</p>
   <details className="my-6 text-center">
@@ -255,8 +266,12 @@ const sampleReading:Record<string,{biography:React.ReactNode;workNotes:React.Rea
     <p>Yours very sincerely,<br/>Percy Godfrey</p>
    </blockquote>
   </details>
-  <p>Like most works in this genre the music is in an ABA shape. The principal march material is stately and memorable. The slow middle section follows on with a simple but memorable legato theme.</p>
-  <p>The recap appears with a longer than expected coda, perfectly balanced and suitably dramatic. The overall feel in this five-minute offering is one of happiness and joy. Its melodic construction was sufficiently straightforward and cheerful to be readily appreciated by a large audience.</p>
+  <blockquote className="relative my-5 overflow-hidden rounded-md border border-stone-300 bg-white py-5 pr-5 pl-12 shadow-sm before:pointer-events-none before:absolute before:inset-y-0 before:left-0 before:w-8 before:border-r before:border-amber-800/40 before:bg-[radial-gradient(circle_at_center,_white_5px,_#d6d3d1_6px,_transparent_7px)] before:bg-[length:100%_3rem]">
+   <p>Like most works in this genre the music is in an ABA shape. The principal march material is stately and memorable.</p>
+   <p>The slow middle section <strong className="text-amber-900">(01:48)</strong> follows on with a simple but memorable legato theme.</p>
+   <p>The recap appears with a longer than expected coda <strong className="text-amber-900">(04:20)</strong>, perfectly balanced and suitably dramatic.</p>
+   <p>The overall feel in this 5 minute offering is one of happiness and joy. Its melodic construction was sufficiently straightforward and cheerful to be readily appreciated by a large audience.</p>
+  </blockquote>
   <h3>Contemporary reviews</h3>
   <blockquote>
    <p>&ldquo;The award in the Coronation March competition instituted by the Worshipful Company of Musicians has been made to Mr. Percy Godfrey, of The King’s School, Canterbury. There were 189 competitors, and the judges were Sir Walter Parratt, Sir Hubert Parry, and Sir Frederick Bridge. Mr. Godfrey’s march is a vigorous, scholarly, and spirited composition, admirably calculated for ceremonial display, with a trio theme of striking breadth and dignity.&rdquo;</p>
