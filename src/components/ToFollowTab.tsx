@@ -220,7 +220,8 @@ const SAMPLE_WORKS:Record<string,{work:string;workDate:string;videoId:string;mov
 const sampleReading:Record<string,{biography:React.ReactNode;workNotes:React.ReactNode}> = {
  godfrey:{biography:<>
   <p>Godfrey began his studies at the University of Durham and then at the Royal Academy of Music, where his teachers included Sir George Macfarren and Ebenezer Prout. The Dutch violinist and composer Berthold Tours, who became a close friend, was also an important early influence.</p>
-  <p>After graduating he became a schoolmaster in Bengeo, Hertford before being appointed music-master and organist at The King&apos;s School, Canterbury, a position he occupied for over 25 years. He conducted the East Kent Orchestra.</p>
+  <p>After graduating he became a schoolmaster in Bengeo, Hertford before being appointed music-master and organist at{' '}
+   <a href={`${import.meta.env.BASE_URL}assets/aistudio/1910_Common_Room_df2c1dc6.webp`} target="_blank" rel="noopener noreferrer" className="font-semibold text-amber-900 underline underline-offset-2" title="View the 1910 school photograph in a new tab">The King&apos;s School, Canterbury</a>, a position he occupied for over 25 years. He conducted the East Kent Orchestra.</p>
   <p>In 1900 he claimed the Lesley Alexander Prize with his Piano Quintet in E flat, judged by a panel of London critics. And two years later he won a nationwide competition for a grand Coronation March to celebrate the crowning of King Edward VII instigated by The Worshipful Company of Musicians.</p>
   <p>Orchestral music was continuously being produced alongside his school duties and local conducting, resulting in a substantial catalogue of work, including four symphonies.</p>
   <p>Sadly most of his compositions are now lost and apart from the Coronation March only his 4th Symphony and a ballet suite survive.</p>
