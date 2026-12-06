@@ -240,7 +240,21 @@ const sampleReading:Record<string,{biography:React.ReactNode;workNotes:React.Rea
  </>,workNotes:<>
   <p>Godfrey&apos;s definitive public triumph came in 1902 when The Worshipful Company of Musicians announced a nationwide competition for a grand Coronation March to celebrate the crowning of King Edward VII. No fewer than 189 composers submitted anonymous scores. The adjudicators, Sir Walter Parratt (Master of the King’s Musick), Sir Hubert Parry, and Sir Frederick Bridge, unanimously awarded the first prize and Gold Medal to Godfrey for his <em>Coronation Prize-March in C</em>.</p>
   <p>The march was played at the coronation in Westminster Abbey in August 1902. The Company record shows that sales of the sheet music raised £866 for the King Edward VII Hospital Fund.</p>
-  <p>Seven years before his death he left some of his scores to the keeping of The Worshipful Company of Musicians, the very same company that ran the competition back in 1902.</p>
+  <p>Seven years before his death he left some of his scores to the keeping of The Worshipful Company of Musicians, the very same, who ran the competition back in 1902. A letter from Percy is below &mdash; the final paragraph makes for heartbreaking reading.</p>
+  <details className="my-6 text-center">
+   <summary className="inline-block cursor-pointer rounded-md border border-stone-300 bg-white px-4 py-2 font-serif text-base font-semibold text-amber-900 hover:bg-amber-50"><span aria-hidden="true">✉ </span>Letter from Percy Godfrey (2nd March 1938)</summary>
+   <figure className="mx-auto my-4 max-w-lg">
+    <img src={import.meta.env.BASE_URL + 'assets/aistudio/godfrey_letter.webp'} alt="Percy Godfrey’s handwritten letter to Colonel Newton, dated 2 March 1938" loading="lazy" className="h-auto w-full"/>
+   </figure>
+   <blockquote className="text-left">
+    <p>32, Bouverie Square, Folkestone<br/>2nd March, 1938</p>
+    <p>Dear Colonel Newton</p>
+    <p>I am most grateful to the Musicians’ Company for giving a harbourage to my works. You will see by enclosed notices that I have some excuse for my unwillingness to destroy them. The Overture and one opera has had several performances, with good notices (I am keeping that work for the present on the chance of more performances).</p>
+    <p>I am, more or less, laid by, owing to bronchitis nowadays, which makes it impossible to come to London, for instance, and make personal efforts for a hearing. Moreover, there is no chance of a hearing without substantial financial backing, and though a small income makes me independent to a certain extent, it is not enough to allow finding a fairly large sum for a hearing, even were I disposed to this. Some years ago I did get into touch with influential quarters in the theatrical world, only to be turned down without even a glance at the work after eighteen months. The piano and vocal scores are in one parcel, the orchestral score is in the white case, should anyone ever be anxious to look at them. I am asking you to accept the libretto of the Opera Bouffe for yourself as a curio or record of [handwritten words unclear]. I wonder if you will spot the hero. Both these works were written twenty years ago. It may interest you to learn that for the past fifteen years, if I make an average of £10 a year, I consider myself fortunate.</p>
+    <p>Please convey my appreciative thanks to the Company. Possibly it would be more commonsensical to destroy them, but I haven’t the heart to do it myself, so I leave this to the future and the Company.</p>
+    <p>Yours very sincerely,<br/>Percy Godfrey</p>
+   </blockquote>
+  </details>
   <p>Like most works in this genre the music is in an ABA shape. The principal march material is stately and memorable. The slow middle section follows on with a simple but memorable legato theme.</p>
   <p>The recap appears with a longer than expected coda, perfectly balanced and suitably dramatic. The overall feel in this five-minute offering is one of happiness and joy. Its melodic construction was sufficiently straightforward and cheerful to be readily appreciated by a large audience.</p>
   <h3>Contemporary reviews</h3>
