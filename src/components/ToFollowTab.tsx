@@ -1,5 +1,6 @@
 import React,{useId,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
+import {X} from 'lucide-react';
 const CompactSamplePost=React.lazy(()=>import('./CompactSamplePost').then(module=>({default:module.CompactSamplePost})));
 import {CardsCarousel,CarouselCard} from './CardsCarousel';
 export interface ToFollowArticle {
@@ -227,7 +228,7 @@ function GodfreyArchivePopup({title,children,inline=false,icon}:{title:string;ch
   {createPortal(<dialog ref={dialog} aria-modal="true" aria-labelledby={titleId} className="m-auto max-h-[85dvh] w-[calc(100%-2rem)] max-w-3xl space-y-4 overflow-y-auto rounded-lg border border-[#bda77e] bg-[#FAF8F5] p-4 text-left font-serif shadow-2xl backdrop:bg-stone-950/75 sm:p-6" onClick={event=>event.stopPropagation()}>
    <header className="flex items-start justify-between gap-4">
     <h3 id={titleId} className="font-serif text-lg font-bold text-amber-900">{title}</h3>
-    <button type="button" autoFocus aria-label="Close" className="cursor-pointer rounded px-2 text-xl" onClick={()=>dialog.current?.close()}>×</button>
+    <button type="button" autoFocus aria-label="Close" className="grid size-11 shrink-0 cursor-pointer place-items-center rounded hover:bg-stone-100" onClick={()=>dialog.current?.close()}><X aria-hidden="true" className="size-9"/></button>
    </header>
    {children}
   </dialog>,document.body)}
