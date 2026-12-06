@@ -225,7 +225,22 @@ const sampleReading:Record<string,{biography:React.ReactNode;workNotes:React.Rea
   <p>Orchestral music was continuously being produced alongside his school duties and local conducting, resulting in a substantial catalogue of work, including four symphonies.</p>
   <p>Sadly most of his compositions are now lost and apart from the Coronation March only his 4th Symphony and a ballet suite survive.</p>
   <p>His later years saw a slide into obscurity. His fame was short lived and despite still avidly composing he never seemed to regain the recognition that he strived for. We have documentation which goes to show a rather wistful figure still living in a bygone age.</p>
- </>,workNotes:<p>The Worshipful Company of Musicians selected Godfrey's march from 189 entries in its competition for the coronation of Edward VII and Queen Alexandra. The march was played at the coronation in Westminster Abbey in August 1902. The Company record shows that sales of the sheet music raised £866 for the King Edward VII Hospital Fund.</p>},
+ </>,workNotes:<>
+  <p>Godfrey&apos;s definitive public triumph came in 1902 when The Worshipful Company of Musicians announced a nationwide competition for a grand Coronation March to celebrate the crowning of King Edward VII. No fewer than 189 composers submitted anonymous scores. The adjudicators, Sir Walter Parratt (Master of the King’s Musick), Sir Hubert Parry, and Sir Frederick Bridge, unanimously awarded the first prize and Gold Medal to Godfrey for his <em>Coronation Prize-March in C</em>.</p>
+  <p>The march was played at the coronation in Westminster Abbey in August 1902. The Company record shows that sales of the sheet music raised £866 for the King Edward VII Hospital Fund.</p>
+  <p>Seven years before his death he left some of his scores to the keeping of The Worshipful Company of Musicians, the very same company that ran the competition back in 1902.</p>
+  <p>Like most works in this genre the music is in an ABA shape. The principal march material is stately and memorable. The slow middle section follows on with a simple but memorable legato theme.</p>
+  <p>The recap appears with a longer than expected coda, perfectly balanced and suitably dramatic. The overall feel in this five-minute offering is one of happiness and joy. Its melodic construction was sufficiently straightforward and cheerful to be readily appreciated by a large audience.</p>
+  <h3>Contemporary reviews</h3>
+  <blockquote>
+   <p>&ldquo;The award in the Coronation March competition instituted by the Worshipful Company of Musicians has been made to Mr. Percy Godfrey, of The King’s School, Canterbury. There were 189 competitors, and the judges were Sir Walter Parratt, Sir Hubert Parry, and Sir Frederick Bridge. Mr. Godfrey’s march is a vigorous, scholarly, and spirited composition, admirably calculated for ceremonial display, with a trio theme of striking breadth and dignity.&rdquo;</p>
+   <p><cite>The Musical Times</cite> (1902)</p>
+  </blockquote>
+  <blockquote>
+   <p>&ldquo;Mr. Godfrey has captured the exact martial and regal temper demanded by the national celebration. The march is scored with exceptional brilliance and surety of hand, and its central melody possesses that infectious, uplifting nobility that belongs to our finest English ceremonial music.&rdquo;</p>
+   <p><cite>The Times</cite> (1902)</p>
+  </blockquote>
+ </>},
  morris:{biography:<p>Reginald Owen Morris (1886–1948) was a British composer, music scholar and teacher. He taught composition and counterpoint at the Royal College of Music and wrote textbooks including Contrapuntal Technique in the Sixteenth Century. His own music includes chamber works and orchestral scores.</p>,workNotes:<p>Morris drafted this four-movement Sinfonia in 1928–29. Manuscripts are preserved at the Royal College of Music and New College, Oxford, under several titles, including A Little Symphony and Sinfonietta. This sample is the second movement, Andante mosso. The concluding ciacona uses a variation form rooted in earlier music.</p>},
 };
 export const ToFollowTab:React.FC<ToFollowTabProps>=({initialArticleId=null})=>{
