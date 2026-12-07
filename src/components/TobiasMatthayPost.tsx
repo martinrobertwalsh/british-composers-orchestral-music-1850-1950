@@ -59,23 +59,22 @@ export const TobiasMatthayPost: React.FC = () => {
 
           {/* Narrative & The Forgotten Orchestral Composer */}
           <div className="font-serif text-stone-800 text-lg sm:text-xl leading-relaxed space-y-6 mt-4 text-left">
+            <div className="flex items-start gap-4 sm:gap-6">
+              <figure className="m-0 w-1/2 shrink-0">
+                <img src={import.meta.env.BASE_URL + 'assets/aistudio/matthay_piano_school.webp'} alt="Tobias Matthay Pianoforte School, Wimpole Street, London" loading="lazy" className="block w-full h-auto rounded border border-stone-300" />
+                <figcaption className="mt-2 text-center font-serif text-sm text-stone-600">Tobias Matthay Pianoforte School, Wimpole Street</figcaption>
+              </figure>
+              <div className="min-w-0 flex-1 space-y-6">
             <p>
               Most of his professional life was spent at the RAM. He served as a sub-professor there from 1876 to 1880, and became an assistant professor of pianoforte in 1880, before being promoted to professor in 1884.
             </p>
             <p>
               So many students were soon in search of his insights that two years later he opened the{' '}
-              <button
-                type="button"
-                onClick={() =>
-                  setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/matthay_piano_school.webp`)
-                }
-                className="text-amber-900 hover:text-amber-950 no-underline font-semibold transition-colors cursor-pointer"
-                title="View photograph of the Tobias Matthay Piano School, Wimpole Street, London"
-              >
-                Tobias Matthay Pianoforte School
-              </button>
+              Tobias Matthay Pianoforte School
               , first in Oxford Street, then in 1909 relocating to Wimpole Street, where it remained for the next 30 years.
             </p>
+              </div>
+            </div>
             <p>
               In 1922, Frederick Corder, composition professor at the RAM, wrote that Matthay had revolutionised piano teaching and brought British pianism to new heights internationally. For his entire life, Matthay revered science and sought to apply the scientific method to piano instruction &ndash; his theories fell on stony ground at the RAM and he was forced to resign because McEwen (his former student who was then the academy&apos;s Principal) publicly attacked his teaching.
             </p>
