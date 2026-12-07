@@ -60,7 +60,7 @@ export const TobiasMatthayPost: React.FC = () => {
           {/* Narrative & The Forgotten Orchestral Composer */}
           <div className="font-serif text-stone-800 text-lg sm:text-xl leading-relaxed space-y-6 mt-4 text-left">
             <div className="flex items-start gap-4 sm:gap-6">
-              <figure className="m-0 w-1/2 shrink-0">
+              <figure className="m-0 w-1/4 shrink-0">
                 <img src={import.meta.env.BASE_URL + 'assets/aistudio/matthay_piano_school.webp'} alt="Tobias Matthay Pianoforte School, Wimpole Street, London" loading="lazy" className="block w-full h-auto rounded border border-stone-300" />
                 <figcaption className="mt-2 text-center font-serif text-sm text-stone-600">Tobias Matthay Pianoforte School, Wimpole Street</figcaption>
               </figure>
