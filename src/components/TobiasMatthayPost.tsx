@@ -82,18 +82,14 @@ export const TobiasMatthayPost: React.FC = () => {
 
             <p>
               Although Tobias Matthay taught most of his pupils in London, many were also received in his beautiful home{' '}
-              <button
-                type="button"
-                onClick={() =>
-                  setActiveImageModal(`${import.meta.env.BASE_URL}assets/aistudio/high_marley.webp`)
-                }
-                className="text-amber-900 hover:text-amber-950 no-underline font-semibold transition-colors cursor-pointer"
-                title="View photograph of 'High Marley', Haslemere, Surrey"
-              >
-                &lsquo;High Marley&rsquo;
-              </button>
+              &lsquo;High Marley&rsquo;
               , which is nestled up in the Surrey hills, just south of Haslemere. The house, built from scratch stands about 700 feet above sea level and on a clear day, you can see all the way to the English Channel.
             </p>
+
+            <figure className="my-6">
+              <img src={import.meta.env.BASE_URL + 'assets/aistudio/high_marley.webp'} alt="High Marley, Tobias Matthay’s home near Haslemere, Surrey" loading="lazy" className="block w-full h-auto rounded border border-stone-300" />
+              <figcaption className="mt-2 text-center font-serif text-base text-stone-600">High Marley, Haslemere, Surrey — Tobias Matthay’s home</figcaption>
+            </figure>
 
             <p>
               Matthay finished composing for the orchestra by about the age of thirty. After this he devoted himself to the art of the piano, partly as a composer but more so as a theorist and teacher. However, we should not simply cast off his orchestral writing as &ldquo;student&rdquo; pieces, at least not before they are heard.
