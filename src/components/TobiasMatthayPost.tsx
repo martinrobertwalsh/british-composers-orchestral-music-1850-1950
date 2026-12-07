@@ -80,16 +80,15 @@ export const TobiasMatthayPost: React.FC = () => {
               In 1922, Frederick Corder, composition professor at the RAM, wrote that Matthay had revolutionised piano teaching and brought British pianism to new heights internationally. For his entire life, Matthay revered science and sought to apply the scientific method to piano instruction &ndash; his theories fell on stony ground at the RAM and he was forced to resign because McEwen (his former student who was then the academy&apos;s Principal) publicly attacked his teaching.
             </p>
 
-            <p>
-              Although Tobias Matthay taught most of his pupils in London, many were also received in his beautiful home{' '}
-              &lsquo;High Marley&rsquo;
-              , which is nestled up in the Surrey hills, just south of Haslemere. The house, built from scratch stands about 700 feet above sea level and on a clear day, you can see all the way to the English Channel.
-            </p>
-
-            <figure className="my-6">
-              <img src={import.meta.env.BASE_URL + 'assets/aistudio/high_marley.webp'} alt="High Marley, Tobias Matthay’s home near Haslemere, Surrey" loading="lazy" className="block w-full h-auto rounded border border-stone-300" />
-              <figcaption className="mt-2 text-center font-serif text-base text-stone-600">High Marley, Haslemere, Surrey — Tobias Matthay’s home</figcaption>
-            </figure>
+            <div className="my-6 flex items-start gap-4 sm:gap-6">
+              <figure className="m-0 w-1/3 shrink-0">
+                <img src={import.meta.env.BASE_URL + 'assets/aistudio/high_marley.webp'} alt="High Marley, Tobias Matthay’s home near Haslemere, Surrey" loading="lazy" className="block w-full h-auto rounded border border-stone-300" />
+                <figcaption className="mt-2 text-center font-serif text-sm text-stone-600">High Marley, Haslemere, Surrey</figcaption>
+              </figure>
+              <p className="min-w-0 flex-1 !mt-0">
+                Although Tobias Matthay taught most of his pupils in London, many were also received in his beautiful home &lsquo;High Marley&rsquo;, which is nestled up in the Surrey hills, just south of Haslemere. The house, built from scratch stands about 700 feet above sea level and on a clear day, you can see all the way to the English Channel.
+              </p>
+            </div>
 
             <p>
               Matthay finished composing for the orchestra by about the age of thirty. After this he devoted himself to the art of the piano, partly as a composer but more so as a theorist and teacher. However, we should not simply cast off his orchestral writing as &ldquo;student&rdquo; pieces, at least not before they are heard.
