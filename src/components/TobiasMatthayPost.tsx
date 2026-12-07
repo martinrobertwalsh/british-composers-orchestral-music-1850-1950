@@ -81,7 +81,7 @@ export const TobiasMatthayPost: React.FC = () => {
             </p>
 
             <div className="my-6 flex items-start gap-4 sm:gap-6">
-              <figure className="m-0 w-1/3 shrink-0">
+              <figure className="m-0 w-1/2 shrink-0">
                 <img src={import.meta.env.BASE_URL + 'assets/aistudio/high_marley.webp'} alt="High Marley, Tobias Matthay’s home near Haslemere, Surrey" loading="lazy" className="block w-full h-auto rounded border border-stone-300" />
                 <figcaption className="mt-2 text-center font-serif text-sm text-stone-600">High Marley, Haslemere, Surrey</figcaption>
               </figure>
