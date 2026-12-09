@@ -4,7 +4,7 @@ function sharedPage(){
  const query=new URLSearchParams(window.location.search);
  const path=(window.location.pathname.split('/share/')[1]||'').split('/').filter(Boolean);
  const id=query.get('composer')||path[1];
- return {id,collection:['hervey','oneill'].includes(id??'')?'archive':query.get('collection')||path[0]};
+ return {id,collection:['hervey','oneill','godfrey','morris'].includes(id??'')?'archive':query.get('collection')||path[0]};
 }
 export function useSharedComposer(cards:ReadonlyArray<{id:string}>,onSelect?:((id:string)=>void)){
  useEffect(()=>{const open=(event:Event)=>{const id=(event as CustomEvent<string>).detail;if(onSelect&&cards.some(card=>card.id===id))onSelect(id);};window.addEventListener('fc-history-composer',open);return()=>window.removeEventListener('fc-history-composer',open);},[cards,onSelect]);

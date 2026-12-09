@@ -1,3 +1,5 @@
+const PercyGodfreyPost=React.lazy(()=>import('./PercyGodfreyPost').then(module=>({default:module.PercyGodfreyPost})));
+const ROMorrisPost=React.lazy(()=>import('./ROMorrisPost').then(module=>({default:module.ROMorrisPost})));
 const NormanONeillPost=React.lazy(()=>import('./NormanONeillPost').then(module=>({default:module.NormanONeillPost})));
 const ArthurHerveyPost=React.lazy(()=>import('./ArthurHerveyPost').then(module=>({default:module.ArthurHerveyPost})));
 const PercyPittPost=React.lazy(()=>import('./PercyPittPost').then(module=>({default:module.PercyPittPost})));
@@ -22,6 +24,8 @@ export interface ArchiveArticle {
 }
 
 export const ARCHIVE_ARTICLES: ArchiveArticle[] = [
+ {id:'godfrey',name:'Percy Godfrey',dates:'1859–1945',image:import.meta.env.BASE_URL+'assets/aistudio/percy_godfrey_portrait.webp?v=2',quote:'',notableWork:'Coronation Prize-March (1902)',tags:['Percy Godfrey','Coronation March']},
+ {id:'morris',name:'R. O. Morris',dates:'1886–1948',image:import.meta.env.BASE_URL+'assets/aistudio/ro_morris_portrait.webp?v=2',quote:'',notableWork:'Sinfonia in C major (1928)',tags:['R. O. Morris','Sinfonia']},
  {id:'oneill',name:'Norman O’Neill',dates:'1875–1934',image:import.meta.env.BASE_URL+'assets/aistudio/norman_oneill_portrait.webp?v=4',quote:'',notableWork:'In Autumn — Tone Poem (1901)',tags:['Norman O’Neill','In Autumn','Tone Poem']},
  {id:'hervey',name:'Arthur Hervey',dates:'1855–1922',image:import.meta.env.BASE_URL+'assets/aistudio/arthur_hervey_portrait.webp?v=4',quote:'',notableWork:'Summer (1907)',tags:['Arthur Hervey','Summer','Tone Poem']},
  {id:'percy-pitt',name:'Percy Pitt',dates:'1869–1932',image:import.meta.env.BASE_URL+'assets/aistudio/percy_pitt_sharp.webp?v=4',quote:'',notableWork:'Coronation March (1896)',tags:['Percy Pitt']},
@@ -138,6 +142,8 @@ export const ArchiveTab: React.FC<ArchiveTabProps> = ({ initialArticleId = null 
     window.scrollTo({ top: 380, behavior: 'smooth' });
   };
 
+ if(selectedArticleId==='godfrey')return <PercyGodfreyPost onBack={handleBackToCarousel}/>;
+ if(selectedArticleId==='morris')return <ROMorrisPost onBack={handleBackToCarousel}/>;
  if(selectedArticleId==='oneill')return <NormanONeillPost onBack={handleBackToCarousel}/>;
  if(selectedArticleId==='hervey')return <ArthurHerveyPost onBack={handleBackToCarousel}/>;
  if(selectedArticleId==='percy-pitt')return <PercyPittPost onBack={handleBackToCarousel}/>;

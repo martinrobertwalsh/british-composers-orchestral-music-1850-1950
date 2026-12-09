@@ -1,14 +1,12 @@
-import {AudioLoadingLabel} from './AudioLoadingLabel';
+import {CompactRecordingPage} from './CompactRecordingPage';
+import {ArchiveAudioPlayer} from './ArchiveAudioPlayer';
+import {useArchiveWorkPlayer} from '../utils/useArchiveWorkPlayer';
 import React, { useState } from 'react';
 import { RO_MORRIS_THEORETICAL_BOOKS } from '../data/roMorrisData';
 import { Volume2, ArrowUp, ZoomIn, X, ArrowLeft, Play, BookOpen, Quote, Music } from 'lucide-react';
 import { QuaversIcon } from './QuaversIcon';
 import { ListenToItAllLink } from './ListenToItAllLink';
-import { FramedYouTubePlayer, scrollToYouTubePlayer } from './FramedYouTubePlayer';
 import { ArchivalImageModal } from './ArchivalImageModal';
-import { useYouTubeWorkPlayer } from '../utils/youtubePlayer';
-
-const MORRIS_YT_VIDEO_ID = 'oSsNHl-RUFU';
 
 interface ROMorrisPostProps {
   onBack?: () => void;
@@ -18,7 +16,7 @@ export const ROMorrisPost: React.FC<ROMorrisPostProps> = ({ onBack }) => {
   const [activeImageModal, setActiveImageModal] = useState<string | null>(null);
   const [isPublicationsModalOpen, setIsPublicationsModalOpen] = useState(false);
   const [isPupilRecollectionsModalOpen, setIsPupilRecollectionsModalOpen] = useState(false);
-  const sinfoniaPlayer = useYouTubeWorkPlayer(MORRIS_YT_VIDEO_ID);
+  const sinfoniaPlayer = useArchiveWorkPlayer();
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
@@ -40,7 +38,7 @@ export const ROMorrisPost: React.FC<ROMorrisPostProps> = ({ onBack }) => {
   };
 
   return (
-    <article id="ro-morris-post" className="w-full bg-[#FAF8F5] text-stone-900 py-12 px-4 sm:px-6 lg:px-8 selection:bg-amber-200 selection:text-stone-900">
+    <CompactRecordingPage><article id="ro-morris-post" className="w-full bg-[#FAF8F5] text-stone-900 py-12 px-4 sm:px-6 lg:px-8 selection:bg-amber-200 selection:text-stone-900">
       <div className="max-w-4xl mx-auto">
 
         {/* Post Title & Subtitle */}
@@ -77,7 +75,7 @@ export const ROMorrisPost: React.FC<ROMorrisPostProps> = ({ onBack }) => {
                       Sinfonia in C major (1928)
                     </div>
 
-                  <AudioLoadingLabel player={sinfoniaPlayer} speaker/></button>
+                  <Volume2 className="w-4 h-4"/></button>
                 </div>
               </div>
 
@@ -130,7 +128,7 @@ export const ROMorrisPost: React.FC<ROMorrisPostProps> = ({ onBack }) => {
         </section>
 
         {/* Section 3: Work Page — Sinfonia in C major (1928) */}
-        <section id="morris-sinfonia-workpage" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
+        <section data-work-about={0} id="morris-sinfonia-workpage" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
           <div className="text-center mb-8 pb-6 border-b border-stone-200">
             <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-stone-900 mb-4">
               Sinfonia in C major (1928)
@@ -150,57 +148,7 @@ export const ROMorrisPost: React.FC<ROMorrisPostProps> = ({ onBack }) => {
             </p>
 
             {/* Framed Archival YouTube Player */}
-            <FramedYouTubePlayer
-              player={sinfoniaPlayer}
-              iframeId="morris-sinfonia-youtube-player"
-              title="R. O. Morris - Sinfonia in C major (1928)"
-              caption={
-                <>
-                  R. O. Morris — <em>Sinfonia in C major</em> (1928)
-                </>
-              }
-            />
-
-            {/* Quick Movement Jump Buttons Bar */}
-            <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-
-              <button
-                type="button"
-                onClick={() => jumpToMovement(0)}
-                className="inline-flex items-center gap-1.5 px-3 py-1 bg-white hover:bg-amber-50 text-stone-800 border border-stone-300 rounded font-serif text-xs sm:text-sm font-semibold transition-colors cursor-pointer shadow-2xs"
-                title="Jump to 1st movement (00:00)"
-              >
-                <Play className="w-3 h-3 text-amber-900" />
-                <span>1st mov</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => jumpToMovement(237)}
-                className="inline-flex items-center gap-1.5 px-3 py-1 bg-white hover:bg-amber-50 text-stone-800 border border-stone-300 rounded font-serif text-xs sm:text-sm font-semibold transition-colors cursor-pointer shadow-2xs"
-                title="Jump to 2nd movement (03:57)"
-              >
-                <Play className="w-3 h-3 text-amber-900" />
-                <span>2nd mov</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => jumpToMovement(524)}
-                className="inline-flex items-center gap-1.5 px-3 py-1 bg-white hover:bg-amber-50 text-stone-800 border border-stone-300 rounded font-serif text-xs sm:text-sm font-semibold transition-colors cursor-pointer shadow-2xs"
-                title="Jump to 3rd movement (08:44)"
-              >
-                <Play className="w-3 h-3 text-amber-900" />
-                <span>3rd mov</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => jumpToMovement(759)}
-                className="inline-flex items-center gap-1.5 px-3 py-1 bg-white hover:bg-amber-50 text-stone-800 border border-stone-300 rounded font-serif text-xs sm:text-sm font-semibold transition-colors cursor-pointer shadow-2xs"
-                title="Jump to 4th movement (12:39)"
-              >
-                <Play className="w-3 h-3 text-amber-900" />
-                <span>4th mov</span>
-              </button>
-            </div>
+            <ArchiveAudioPlayer audioRef={sinfoniaPlayer.audioRef} src="https://archive.org/download/morris-sinfonia/Morris%20Sinfonia.mp3" title="R. O. Morris - Sinfonia in C major (1928)" showBack movements={[{label:"1st mov",time:0},{label:"2nd mov",time:234.57975},{label:"3rd mov",time:518.73975},{label:"4th mov",time:750.18475}]}/>
 
             <div className="mt-5 flex justify-center">
               <button
@@ -269,11 +217,11 @@ export const ROMorrisPost: React.FC<ROMorrisPostProps> = ({ onBack }) => {
                   <span>Andante mosso</span>{' '}
                   <button
                     type="button"
-                    onClick={() => jumpToMovement(237)}
+                    onClick={() => jumpToMovement(234.57975)}
                     className="whitespace-nowrap font-['Arial',sans-serif] text-[0.78em] font-bold text-amber-900 hover:text-amber-700 transition-colors cursor-pointer align-baseline ml-1"
-                    title="Jump to 03:57"
+                    title="Jump to 03:54"
                   >
-                    (03:57)
+                    (03:54)
                   </button>
                 </p>
                 <p className="font-normal text-lg sm:text-xl text-stone-900 leading-relaxed m-0">
@@ -292,11 +240,11 @@ export const ROMorrisPost: React.FC<ROMorrisPostProps> = ({ onBack }) => {
                   <span>Tempo di Gavotto</span>{' '}
                   <button
                     type="button"
-                    onClick={() => jumpToMovement(524)}
+                    onClick={() => jumpToMovement(518.73975)}
                     className="whitespace-nowrap font-['Arial',sans-serif] text-[0.78em] font-bold text-amber-900 hover:text-amber-700 transition-colors cursor-pointer align-baseline ml-1"
-                    title="Jump to 08:44"
+                    title="Jump to 08:38"
                   >
-                    (08:44)
+                    (08:38)
                   </button>
                 </p>
                 <p className="font-normal text-lg sm:text-xl text-stone-900 leading-relaxed m-0">
@@ -315,11 +263,11 @@ export const ROMorrisPost: React.FC<ROMorrisPostProps> = ({ onBack }) => {
                   <span>Maestoso assai</span>{' '}
                   <button
                     type="button"
-                    onClick={() => jumpToMovement(759)}
+                    onClick={() => jumpToMovement(750.18475)}
                     className="whitespace-nowrap font-['Arial',sans-serif] text-[0.78em] font-bold text-amber-900 hover:text-amber-700 transition-colors cursor-pointer align-baseline ml-1"
-                    title="Jump to 12:39"
+                    title="Jump to 12:30"
                   >
-                    (12:39)
+                    (12:30)
                   </button>
                 </p>
                 <p className="font-normal text-lg sm:text-xl text-stone-900 leading-relaxed m-0">
@@ -346,16 +294,7 @@ export const ROMorrisPost: React.FC<ROMorrisPostProps> = ({ onBack }) => {
             <ArrowUp className="w-4 h-4 text-amber-900" />
             <span>Return to top</span>
           </button>
-          {onBack && (
-            <button
-              type="button"
-              onClick={onBack}
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-stone-900 hover:bg-stone-800 text-stone-100 rounded-lg font-serif text-sm font-semibold shadow-2xs transition-all cursor-pointer"
-            >
-              <ArrowLeft className="w-4 h-4 text-amber-300" />
-              <span>Back to To Follow Cards</span>
-            </button>
-          )}
+
         </div>
 
         {/* Recollections of Former Pupils Modal */}
@@ -539,6 +478,6 @@ export const ROMorrisPost: React.FC<ROMorrisPostProps> = ({ onBack }) => {
           />
         )}
       </div>
-    </article>
+    </article></CompactRecordingPage>
   );
 };

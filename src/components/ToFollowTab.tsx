@@ -210,7 +210,7 @@ const ALL_TO_FOLLOW_ARTICLES: ToFollowArticle[] = [
 ];
 
 
-export const TO_FOLLOW_ARTICLES = ALL_TO_FOLLOW_ARTICLES.filter(article=>['morris','godfrey'].includes(article.id)).map(article=>({...article,quote:'',notableWork:article.id==='morris'?'Sinfonia — 2nd movement (1928)':article.notableWork}));
+export const TO_FOLLOW_ARTICLES = ALL_TO_FOLLOW_ARTICLES.filter(article=>false).map(article=>({...article,quote:'',notableWork:article.id==='morris'?'Sinfonia — 2nd movement (1928)':article.notableWork}));
 
 export interface ToFollowTabProps {initialArticleId?:string|null;}
 const SAMPLE_WORKS:Record<string,{work:string;workDate:string;videoId:string;movements?:readonly string[]}>={

@@ -1,13 +1,11 @@
-import {AudioLoadingLabel} from './AudioLoadingLabel';
+import {CompactRecordingPage} from './CompactRecordingPage';
+import {ArchiveAudioPlayer} from './ArchiveAudioPlayer';
+import {useArchiveWorkPlayer} from '../utils/useArchiveWorkPlayer';
 import React, { useState } from 'react';
 import { ArchivalImageModal } from './ArchivalImageModal';
 import { Volume2, ArrowUp, ZoomIn, X, ArrowLeft, Quote, Mail, Images, Newspaper, Music } from 'lucide-react';
 import { QuaversIcon } from './QuaversIcon';
 import { ListenToItAllLink } from './ListenToItAllLink';
-import { FramedYouTubePlayer, scrollToYouTubePlayer } from './FramedYouTubePlayer';
-import { useYouTubeWorkPlayer } from '../utils/youtubePlayer';
-
-const GODFREY_YT_VIDEO_ID = 'pQGTBdsr4mY';
 
 interface PercyGodfreyPostProps {
   onBack?: () => void;
@@ -16,7 +14,7 @@ interface PercyGodfreyPostProps {
 export const PercyGodfreyPost: React.FC<PercyGodfreyPostProps> = ({ onBack }) => {
   const [activeImageModal, setActiveImageModal] = useState<string | null>(null);
   const [activeContentModal, setActiveContentModal] = useState<'recollections' | 'letters' | 'coronation-pics' | 'reviews' | null>(null);
-  const coronationPlayer = useYouTubeWorkPlayer(GODFREY_YT_VIDEO_ID);
+  const coronationPlayer = useArchiveWorkPlayer();
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
@@ -30,7 +28,7 @@ export const PercyGodfreyPost: React.FC<PercyGodfreyPostProps> = ({ onBack }) =>
   };
 
   return (
-    <article id="percy-godfrey-post" className="w-full bg-[#FAF8F5] text-stone-900 py-12 px-4 sm:px-6 lg:px-8 selection:bg-amber-200 selection:text-stone-900">
+    <CompactRecordingPage><article id="percy-godfrey-post" className="w-full bg-[#FAF8F5] text-stone-900 py-12 px-4 sm:px-6 lg:px-8 selection:bg-amber-200 selection:text-stone-900">
       <div className="max-w-4xl mx-auto">
 
         {/* Post Title & Subtitle */}
@@ -67,7 +65,7 @@ export const PercyGodfreyPost: React.FC<PercyGodfreyPostProps> = ({ onBack }) =>
                       Coronation Prize-March (1902)
                     </div>
 
-                  <AudioLoadingLabel player={coronationPlayer} speaker/></button>
+                  <Volume2 className="w-4 h-4"/></button>
                 </div>
               </div>
 
@@ -123,7 +121,7 @@ export const PercyGodfreyPost: React.FC<PercyGodfreyPostProps> = ({ onBack }) =>
         </section>
 
         {/* Section 2: Work Page — Coronation Prize-March */}
-        <section id="godfrey-coronation-workpage" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
+        <section data-work-about={0} id="godfrey-coronation-workpage" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
           <div className="text-center mb-8 pb-6 border-b border-stone-200">
             <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-stone-900 mb-6">
               Coronation Prize-March (1902)
@@ -145,16 +143,7 @@ export const PercyGodfreyPost: React.FC<PercyGodfreyPostProps> = ({ onBack }) =>
             </div>
 
             {/* Framed Archival YouTube Player */}
-            <FramedYouTubePlayer
-              player={coronationPlayer}
-              iframeId="godfrey-coronation-youtube-player"
-              title="Percy Godfrey - Coronation Prize-March (1902)"
-              caption={
-                <>
-                  Percy Godfrey — <em>Coronation Prize-March</em> (1902)
-                </>
-              }
-            />
+            <ArchiveAudioPlayer audioRef={coronationPlayer.audioRef} src="https://archive.org/download/godfrey-coronation-prize-march/Godfrey%20Coronation%20Prize%20March.mp3" title="Percy Godfrey - Coronation Prize-March (1902)" showBack />
 
             <div className="mt-5 flex justify-center">
               <button
@@ -254,16 +243,7 @@ export const PercyGodfreyPost: React.FC<PercyGodfreyPostProps> = ({ onBack }) =>
             <ArrowUp className="w-4 h-4 text-amber-900" />
             <span>Return to top</span>
           </button>
-          {onBack && (
-            <button
-              type="button"
-              onClick={onBack}
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-stone-900 hover:bg-stone-800 text-stone-100 rounded-lg font-serif text-sm font-semibold shadow-2xs transition-all cursor-pointer"
-            >
-              <ArrowLeft className="w-4 h-4 text-amber-300" />
-              <span>Back to To Follow Cards</span>
-            </button>
-          )}
+
         </div>
 
         {/* Content Pop-up Modal (Recollections / 1938 Letters / Coronation Pictures) */}
@@ -515,6 +495,6 @@ export const PercyGodfreyPost: React.FC<PercyGodfreyPostProps> = ({ onBack }) =>
           />
         )}
       </div>
-    </article>
+    </article></CompactRecordingPage>
   );
 };
