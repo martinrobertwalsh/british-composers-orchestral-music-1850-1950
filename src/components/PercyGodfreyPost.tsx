@@ -117,6 +117,21 @@ export const PercyGodfreyPost: React.FC<PercyGodfreyPostProps> = ({ onBack }) =>
                 <span>Recollections of John Searle</span>
               </button>
             </div>
+            <p>
+              Seven years before his death he left some of his scores to the keeping of The Worshipful Company of Musicians, the very same, who ran the competition back in 1902. A letter from Percy is below &mdash; the final paragraph makes for heartbreaking reading.
+            </p>
+
+            <div className="flex justify-center">
+              <button
+                type="button"
+                onClick={() => setActiveContentModal('letters')}
+                className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-amber-50/80 text-amber-900 hover:text-amber-950 border border-stone-300 hover:border-amber-800/60 rounded-md font-serif text-sm sm:text-base font-semibold shadow-2xs transition-colors cursor-pointer no-underline"
+              >
+                <Mail className="w-4 h-4 text-amber-900 shrink-0" />
+                <span>Letter from Percy Godfrey (2nd March 1938)</span>
+              </button>
+            </div>
+
           </div>
         </section>
 
@@ -159,21 +174,6 @@ export const PercyGodfreyPost: React.FC<PercyGodfreyPostProps> = ({ onBack }) =>
 
           {/* Narrative Flow & Musical Analysis */}
           <div className="font-serif text-stone-800 text-lg sm:text-xl leading-relaxed space-y-6 mt-6 text-left">
-            <p>
-              Seven years before his death he left some of his scores to the keeping of The Worshipful Company of Musicians, the very same, who ran the competition back in 1902. A letter from Percy is below &mdash; the final paragraph makes for heartbreaking reading.
-            </p>
-
-            <div className="flex justify-center">
-              <button
-                type="button"
-                onClick={() => setActiveContentModal('letters')}
-                className="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-amber-50/80 text-amber-900 hover:text-amber-950 border border-stone-300 hover:border-amber-800/60 rounded-md font-serif text-sm sm:text-base font-semibold shadow-2xs transition-colors cursor-pointer no-underline"
-              >
-                <Mail className="w-4 h-4 text-amber-900 shrink-0" />
-                <span>Letter from Percy Godfrey (2nd March 1938)</span>
-              </button>
-            </div>
-
             <div className="flex items-center gap-2.5 pt-2">
               <h3 className="font-serif text-xl sm:text-2xl font-bold text-amber-950 tracking-tight">
                 Work notes
