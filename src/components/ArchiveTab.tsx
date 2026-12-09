@@ -1,3 +1,4 @@
+const EbenezerProutPost=React.lazy(()=>import('./EbenezerProutPost').then(module=>({default:module.EbenezerProutPost})));
 const PercyGodfreyPost=React.lazy(()=>import('./PercyGodfreyPost').then(module=>({default:module.PercyGodfreyPost})));
 const ROMorrisPost=React.lazy(()=>import('./ROMorrisPost').then(module=>({default:module.ROMorrisPost})));
 const NormanONeillPost=React.lazy(()=>import('./NormanONeillPost').then(module=>({default:module.NormanONeillPost})));
@@ -24,6 +25,7 @@ export interface ArchiveArticle {
 }
 
 export const ARCHIVE_ARTICLES: ArchiveArticle[] = [
+ {id:'prout',name:'Ebenezer Prout',dates:'1835–1909',image:import.meta.env.BASE_URL+'assets/aistudio/ebenezer-prout.webp',quote:'',notableWork:'Symphony No. 3 (1885)',tags:['Ebenezer Prout','Symphony No. 3','Birmingham']},
  {id:'godfrey',name:'Percy Godfrey',dates:'1859–1945',image:import.meta.env.BASE_URL+'assets/aistudio/percy_godfrey_portrait.webp?v=2',quote:'',notableWork:'Coronation Prize-March (1902)',tags:['Percy Godfrey','Coronation March']},
  {id:'morris',name:'R. O. Morris',dates:'1886–1948',image:import.meta.env.BASE_URL+'assets/aistudio/ro_morris_portrait.webp?v=2',quote:'',notableWork:'Sinfonia in C major (1928)',tags:['R. O. Morris','Sinfonia']},
  {id:'oneill',name:'Norman O’Neill',dates:'1875–1934',image:import.meta.env.BASE_URL+'assets/aistudio/norman_oneill_portrait.webp?v=4',quote:'',notableWork:'In Autumn — Tone Poem (1901)',tags:['Norman O’Neill','In Autumn','Tone Poem']},
@@ -142,6 +144,7 @@ export const ArchiveTab: React.FC<ArchiveTabProps> = ({ initialArticleId = null 
     window.scrollTo({ top: 380, behavior: 'smooth' });
   };
 
+ if(selectedArticleId==='prout')return <EbenezerProutPost/>;
  if(selectedArticleId==='godfrey')return <PercyGodfreyPost onBack={handleBackToCarousel}/>;
  if(selectedArticleId==='morris')return <ROMorrisPost onBack={handleBackToCarousel}/>;
  if(selectedArticleId==='oneill')return <NormanONeillPost onBack={handleBackToCarousel}/>;
