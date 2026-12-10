@@ -1,5 +1,14 @@
 [
   {
+    "id": "sherwood",
+    "name": "Percy Sherwood",
+    "dates": "1866–1939",
+    "work": "Symphony No. 2 (1892)",
+    "image": "/british-composers-orchestral-music-1850-1950/assets/aistudio/percy-sherwood.webp",
+    "collection": "archive",
+    "url": "https://martinrobertwalsh.github.io/british-composers-orchestral-music-1850-1950/share/archive/sherwood/"
+  },
+  {
     "id": "prout",
     "name": "Ebenezer Prout",
     "dates": "1835–1909",
