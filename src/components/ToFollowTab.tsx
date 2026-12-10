@@ -1,3 +1,4 @@
+const ArthurHintonPost=React.lazy(()=>import('./ArthurHintonPost').then(module=>({default:module.ArthurHintonPost})));
 import React,{useState} from 'react';
 const CompactSamplePost=React.lazy(()=>import('./CompactSamplePost').then(module=>({default:module.CompactSamplePost})));
 import {CardsCarousel,CarouselCard} from './CardsCarousel';
@@ -173,9 +174,9 @@ const ALL_TO_FOLLOW_ARTICLES: ToFollowArticle[] = [
     id: 'arthur-hinton',
     name: 'Arthur Hinton',
     dates: '1869–1941',
-    image: `${import.meta.env.BASE_URL}assets/aistudio/photo_fbef27ce.webp?v=4`,
+    image: `${import.meta.env.BASE_URL}assets/aistudio/arthur-hinton.webp`,
     quote: '“A forgotten voice of British Romanticism.”',
-    notableWork: 'Lancelot and Guinevere (1892)',
+    notableWork: 'Lancelot and Guinevere — 2nd movement (1892)',
     tags: [
       'Arthur Hinton',
       'Lancelot and Guinevere',
@@ -210,7 +211,7 @@ const ALL_TO_FOLLOW_ARTICLES: ToFollowArticle[] = [
 ];
 
 
-export const TO_FOLLOW_ARTICLES = ALL_TO_FOLLOW_ARTICLES.filter(article=>false).map(article=>({...article,quote:'',notableWork:article.id==='morris'?'Sinfonia — 2nd movement (1928)':article.notableWork}));
+export const TO_FOLLOW_ARTICLES = ALL_TO_FOLLOW_ARTICLES.filter(article=>article.id==='arthur-hinton').map(article=>({...article,quote:'',notableWork:article.id==='morris'?'Sinfonia — 2nd movement (1928)':article.notableWork}));
 
 export interface ToFollowTabProps {initialArticleId?:string|null;}
 const SAMPLE_WORKS:Record<string,{work:string;workDate:string;videoId:string;movements?:readonly string[]}>={
@@ -225,7 +226,8 @@ export const ToFollowTab:React.FC<ToFollowTabProps>=({initialArticleId=null})=>{
  const [selectedId,setSelectedId]=useState<string|null>(initialArticleId);
  const selected=TO_FOLLOW_ARTICLES.find(article=>article.id===selectedId);
  const selectedWork=selectedId?SAMPLE_WORKS[selectedId]:undefined;
+ if(selected?.id==='arthur-hinton')return <ArthurHintonPost/>;
  if(selected&&selectedWork)return <CompactSamplePost name={selected.name} dates={selected.dates} {...selectedWork} {...sampleReading[selected.id]} onBack={()=>{setSelectedId(null);window.scrollTo({top:380,behavior:'smooth'});}}/>;
  const cards:CarouselCard[]=TO_FOLLOW_ARTICLES.map(article=>({...article,category:'to-follow'}));
- return <div className="w-full min-w-0"><CardsCarousel alphaIndexTitle="Sample Composers (A–Z)" showAlphaIndex cards={cards} centerControls={true} onSelectCard={id=>{if(SAMPLE_WORKS[id]){setSelectedId(id);window.scrollTo({top:380,behavior:'smooth'});}}}/></div>;
+ return <div className="w-full min-w-0"><CardsCarousel alphaIndexTitle="Sample Composers (A–Z)" showAlphaIndex cards={cards} centerControls={true} onSelectCard={id=>{if(id==='arthur-hinton'||SAMPLE_WORKS[id]){setSelectedId(id);window.scrollTo({top:380,behavior:'smooth'});}}}/></div>;
 };
