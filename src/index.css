@@ -890,3 +890,9 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
 .archive-audio-work-first ~ .archive-audio-work-first::before {
   top: -1rem;
 }
+
+/* Prout preview: a plain name strip on a darker warm background. */
+#ebenezer-prout-post .archive-audio-heading-block {
+  background: #e4d4b4;
+  border-color: transparent;
+}
