@@ -1,3 +1,4 @@
+const FredericCowenPost=React.lazy(()=>import('./FredericCowenPost').then(module=>({default:module.FredericCowenPost})));
 const PercySherwoodPost=React.lazy(()=>import('./PercySherwoodPost').then(module=>({default:module.PercySherwoodPost})));
 const EbenezerProutPost=React.lazy(()=>import('./EbenezerProutPost').then(module=>({default:module.EbenezerProutPost})));
 const PercyGodfreyPost=React.lazy(()=>import('./PercyGodfreyPost').then(module=>({default:module.PercyGodfreyPost})));
@@ -26,6 +27,7 @@ export interface ArchiveArticle {
 }
 
 export const ARCHIVE_ARTICLES: ArchiveArticle[] = [
+{id:'frederic-cowen',name:'Frederic H. Cowen',dates:'1852–1935',image:import.meta.env.BASE_URL+'assets/aistudio/frederic-cowen.webp',quote:'',notableWork:'Symphony No. 4 ‘The Welsh’ (1884)',tags:['Cowen','The Welsh']},
  {id:'sherwood',name:'Percy Sherwood',dates:'1866–1939',image:import.meta.env.BASE_URL+'assets/aistudio/percy-sherwood.webp',quote:'',notableWork:'Symphony No. 2 (1892)',tags:['Percy Sherwood','Symphony No. 2','Dresden']},
  {id:'prout',name:'Ebenezer Prout',dates:'1835–1909',image:import.meta.env.BASE_URL+'assets/aistudio/ebenezer-prout.webp',quote:'',notableWork:'Symphony No. 3 (1885)',tags:['Ebenezer Prout','Symphony No. 3','Birmingham']},
  {id:'godfrey',name:'Percy Godfrey',dates:'1859–1945',image:import.meta.env.BASE_URL+'assets/aistudio/percy_godfrey_portrait.webp?v=2',quote:'',notableWork:'Coronation Prize-March (1902)',tags:['Percy Godfrey','Coronation March']},
@@ -146,6 +148,7 @@ export const ArchiveTab: React.FC<ArchiveTabProps> = ({ initialArticleId = null 
     window.scrollTo({ top: 380, behavior: 'smooth' });
   };
 
+ if(selectedArticleId==='frederic-cowen')return <FredericCowenPost/>;
  if(selectedArticleId==='sherwood')return <PercySherwoodPost/>;
  if(selectedArticleId==='prout')return <EbenezerProutPost/>;
  if(selectedArticleId==='godfrey')return <PercyGodfreyPost onBack={handleBackToCarousel}/>;
