@@ -912,3 +912,7 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
 #root [aria-label="Music collection"] #ebenezer-prout-post > .max-w-4xl {
   background: linear-gradient(to bottom, transparent 0 6rem, #f7f2e7 6rem);
 }
+
+#ebenezer-prout-post .archive-audio-heading-block button.player-composer-return[aria-label="Composer index"] {
+  background: #fff;
+}
