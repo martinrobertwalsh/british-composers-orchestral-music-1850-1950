@@ -891,10 +891,10 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
   top: -1rem;
 }
 
-/* Prout preview: a plain name strip on a darker warm background. */
+/* Prout preview: match the lighter recording panel with rounded corners. */
 #ebenezer-prout-post .archive-audio-heading-block {
-  background: #e4d4b4;
+  background: #f7f2e7;
   border-color: transparent;
-  border-radius: 0;
-  box-shadow: 0 0 0 1rem #e4d4b4;
+  border-radius: .375rem;
+  box-shadow: 0 0 0 1rem #f7f2e7;
 }
