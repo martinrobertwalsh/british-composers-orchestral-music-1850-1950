@@ -894,7 +894,8 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
 /* Prout preview: a compact light heading panel with rounded corners. */
 #ebenezer-prout-post .archive-audio-heading-block {
   background: transparent;
-  border-color: transparent;
+  border: 0;
+  padding-inline-start: 0;
   border-radius: .375rem;
   box-shadow: none;
   isolation: isolate;
