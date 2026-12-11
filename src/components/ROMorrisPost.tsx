@@ -128,7 +128,7 @@ export const ROMorrisPost: React.FC<ROMorrisPostProps> = ({ onBack }) => {
         </section>
 
         {/* Section 3: Work Page — Sinfonia in C major (1928) */}
-        <section data-work-about={0} id="morris-sinfonia-workpage" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
+        <section data-work-about={0} data-work-context-title="Sinfonia in C major (1928)" data-work-movements={["Allegro","Andante mosso","Tempo di Gavotto, con anima","Ciacona: Maestoso assai"]} id="morris-sinfonia-workpage" className="mt-14 pt-8 border-t-2 border-stone-300/70 scroll-mt-20">
           <div className="text-center mb-8 pb-6 border-b border-stone-200">
             <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-stone-900 mb-4">
               Sinfonia in C major (1928)
