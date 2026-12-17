@@ -14,7 +14,7 @@ export function EbenezerProutPost(){const [snippet,setSnippet]=useState(false);r
 <ArchiveAudioPlayer title="Ebenezer Prout - Symphony No. 3 (1885)" src="https://archive.org/download/prout-symphony-no-3/Prout%20Symphony%20No%203.mp3" movements={[{"label":"1st mov","time":0},{"label":"2nd mov","time":776.8555},{"label":"3rd mov","time":1337.10375},{"label":"4th mov","time":1646.7855}]} showBack/>
 <section data-work-about={0} data-work-context-title="Symphony No. 3 in F major (1885)" data-work-movements={["Sostenuto assai","Larghetto espressivo","Intermezzo à la Espagnol: Poco allegretto, quasi Andantino","Finale: Allegro vivace e con fuoco"]} className="font-serif text-lg leading-relaxed space-y-4">
 <h2>Symphony No. 3 (1885)</h2>
-<button type="button" onClick={()=>setSnippet(true)}>♫ Score snippets</button>
+<button type="button" onClick={()=>setSnippet(true)}>♫ Score snippet</button>
 <p><strong>Symphony No. 3</strong>, in F major, was written for the Birmingham Musical Festival of 1885 and first performed there that year. Novello published the score in 1885. The orchestra comprises paired woodwind, four horns, two trumpets, three trombones, timpani and strings.</p>
 <p>The four movements are headed Sostenuto assai; Larghetto espressivo; Intermezzo à la Espagnol (Poco allegretto, quasi Andantino); and Finale (Allegro vivace e con fuoco). The Spanish-style intermezzo provides a contrast to the slow movement and energetic finale. The complete realisation is presented here with separate movement buttons.</p>
 <p className="text-sm">Score and work details: <a href="https://imslp.org/wiki/Symphony_No.3,_Op.22_(Prout,_Ebenezer)" target="_blank" rel="noreferrer">IMSLP catalogue and published score</a>.</p>
