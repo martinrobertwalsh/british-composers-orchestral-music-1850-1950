@@ -451,7 +451,7 @@ export function useYouTubeWorkPlayer(
         setIsPlaying(false);
         setIsBuffering(false);
         setPlaybackError(payload.event === 'onAutoplayBlocked'
-          ? 'Please tap the YouTube play button to start playback.'
+          ? 'Playback was blocked. Please retry.'
           : 'YouTube could not play this recording. Please retry.');
         return;
       }
