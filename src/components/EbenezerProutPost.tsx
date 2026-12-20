@@ -19,5 +19,5 @@ export function EbenezerProutPost(){const [snippet,setSnippet]=useState(false);r
 <p>The four movements are headed Sostenuto assai; Larghetto espressivo; Intermezzo à la Espagnol (Poco allegretto, quasi Andantino); and Finale (Allegro vivace e con fuoco). The Spanish-style intermezzo provides a contrast to the slow movement and energetic finale. The complete realisation is presented here with separate movement buttons.</p>
 <p className="text-sm">Score and work details: <a href="https://imslp.org/wiki/Symphony_No.3,_Op.22_(Prout,_Ebenezer)" target="_blank" rel="noreferrer">IMSLP catalogue and published score</a>.</p>
 </section>
-{snippet&&<ArchivalImageModal src={asset('prout-score-a.webp')} title="Symphony No. 3 — score snippets" alt="Excerpt from Prout’s symphony" onClose={()=>setSnippet(false)}><img src={asset('prout-score-b.webp')} alt="Further score excerpt" className="w-full mt-5"/><img src={asset('prout-score-c.webp')} alt="Further score excerpt" className="w-full mt-5"/></ArchivalImageModal>}
+{snippet&&<ArchivalImageModal src={asset('prout-score-opening.jpg')} title="Symphony No. 3 — score snippet" alt="Opening three pages of Prout's Symphony No. 3 in F major, Op. 22" onClose={()=>setSnippet(false)}/>} 
 </article></CompactRecordingPage>;}
