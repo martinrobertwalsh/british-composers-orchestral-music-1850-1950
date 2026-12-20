@@ -462,7 +462,7 @@ export const PercyPittPost: React.FC<PercyPittPostProps> = ({
                         aria-hidden="true"
                       >
                         <img
-                          src={`${import.meta.env.BASE_URL}assets/aistudio/elgar_blot_clean.png`}
+                          src={`${import.meta.env.BASE_URL}assets/aistudio/elgar_blot_clean.webp`}
                           alt="Elgar's woful blot"
                           className="w-18 h-18 sm:w-20 sm:h-20 object-contain mix-blend-multiply opacity-90 pointer-events-none transform -rotate-6"
                         />
