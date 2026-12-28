@@ -1,3 +1,4 @@
+const JaneJosephPost=React.lazy(()=>import('./JaneJosephPost').then(module=>({default:module.JaneJosephPost})));
 const FredericCowenPost=React.lazy(()=>import('./FredericCowenPost').then(module=>({default:module.FredericCowenPost})));
 const PercySherwoodPost=React.lazy(()=>import('./PercySherwoodPost').then(module=>({default:module.PercySherwoodPost})));
 const EbenezerProutPost=React.lazy(()=>import('./EbenezerProutPost').then(module=>({default:module.EbenezerProutPost})));
@@ -27,6 +28,7 @@ export interface ArchiveArticle {
 }
 
 export const ARCHIVE_ARTICLES: ArchiveArticle[] = [
+{id:'jane-joseph',name:'Jane Joseph',dates:'1894–1929',image:import.meta.env.BASE_URL+'assets/aistudio/jane-joseph.webp',quote:'',notableWork:'Bergamask (1919)',tags:['Jane Joseph','Bergamask','Gustav Holst']},
 {id:'frederic-cowen',name:'Frederic H. Cowen',dates:'1852–1935',image:import.meta.env.BASE_URL+'assets/aistudio/frederic-cowen.webp',quote:'',notableWork:'Symphony No. 4 ‘The Welsh’ (1884)',tags:['Cowen','The Welsh']},
  {id:'sherwood',name:'Percy Sherwood',dates:'1866–1939',image:import.meta.env.BASE_URL+'assets/aistudio/percy-sherwood.webp',quote:'',notableWork:'Symphony No. 2 (1892)',tags:['Percy Sherwood','Symphony No. 2','Dresden']},
  {id:'prout',name:'Ebenezer Prout',dates:'1835–1909',image:import.meta.env.BASE_URL+'assets/aistudio/ebenezer-prout.webp',quote:'',notableWork:'Symphony No. 3 (1885)',tags:['Ebenezer Prout','Symphony No. 3','Birmingham']},
@@ -148,6 +150,7 @@ export const ArchiveTab: React.FC<ArchiveTabProps> = ({ initialArticleId = null 
     window.scrollTo({ top: 380, behavior: 'smooth' });
   };
 
+ if(selectedArticleId==='jane-joseph')return <JaneJosephPost/>;
  if(selectedArticleId==='frederic-cowen')return <FredericCowenPost/>;
  if(selectedArticleId==='sherwood')return <PercySherwoodPost/>;
  if(selectedArticleId==='prout')return <EbenezerProutPost/>;

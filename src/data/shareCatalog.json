@@ -1,5 +1,14 @@
 [
   {
+    "id": "jane-joseph",
+    "name": "Jane Joseph",
+    "dates": "1894–1929",
+    "work": "Bergamask (1919)",
+    "image": "/british-composers-orchestral-music-1850-1950/assets/aistudio/jane-joseph.webp",
+    "collection": "archive",
+    "url": "https://martinrobertwalsh.github.io/british-composers-orchestral-music-1850-1950/share/archive/jane-joseph/"
+  },
+  {
     "id": "frederic-cowen",
     "name": "Frederic H. Cowen",
     "dates": "1852–1935",
@@ -7,15 +16,6 @@
     "image": "/british-composers-orchestral-music-1850-1950/assets/aistudio/frederic-cowen.webp",
     "collection": "archive",
     "url": "https://martinrobertwalsh.github.io/british-composers-orchestral-music-1850-1950/share/archive/frederic-cowen/"
-  },
-  {
-    "id": "arthur-hinton",
-    "name": "Arthur Hinton",
-    "dates": "1869–1941",
-    "work": "Lancelot and Guinevere — 2nd movement (1892)",
-    "image": "/british-composers-orchestral-music-1850-1950/assets/aistudio/arthur-hinton.webp",
-    "collection": "to-follow",
-    "url": "https://martinrobertwalsh.github.io/british-composers-orchestral-music-1850-1950/share/to-follow/arthur-hinton/"
   },
   {
     "id": "sherwood",
@@ -34,6 +34,24 @@
     "image": "/british-composers-orchestral-music-1850-1950/assets/aistudio/ebenezer-prout.webp",
     "collection": "archive",
     "url": "https://martinrobertwalsh.github.io/british-composers-orchestral-music-1850-1950/share/archive/prout/"
+  },
+  {
+    "id": "godfrey",
+    "name": "Percy Godfrey",
+    "dates": "1859–1945",
+    "work": "Coronation Prize-March (1902)",
+    "image": "/british-composers-orchestral-music-1850-1950/assets/aistudio/percy_godfrey_portrait.webp?v=2",
+    "collection": "archive",
+    "url": "https://martinrobertwalsh.github.io/british-composers-orchestral-music-1850-1950/share/archive/godfrey/"
+  },
+  {
+    "id": "morris",
+    "name": "R. O. Morris",
+    "dates": "1886–1948",
+    "work": "Sinfonia in C major (1928)",
+    "image": "/british-composers-orchestral-music-1850-1950/assets/aistudio/ro_morris_portrait.webp?v=2",
+    "collection": "archive",
+    "url": "https://martinrobertwalsh.github.io/british-composers-orchestral-music-1850-1950/share/archive/morris/"
   },
   {
     "id": "oneill",
@@ -108,21 +126,12 @@
     "url": "https://martinrobertwalsh.github.io/british-composers-orchestral-music-1850-1950/share/archive/speer/"
   },
   {
-    "id": "godfrey",
-    "name": "Percy Godfrey",
-    "dates": "1859–1945",
-    "work": "Coronation Prize-March (1902)",
-    "image": "/british-composers-orchestral-music-1850-1950/assets/aistudio/percy_godfrey_portrait.webp?v=2",
-    "collection": "archive",
-    "url": "https://martinrobertwalsh.github.io/british-composers-orchestral-music-1850-1950/share/archive/godfrey/"
-  },
-  {
-    "id": "morris",
-    "name": "R. O. Morris",
-    "dates": "1886–1948",
-    "work": "Sinfonia in C major (1928)",
-    "image": "/british-composers-orchestral-music-1850-1950/assets/aistudio/ro_morris_portrait.webp?v=2",
-    "collection": "archive",
-    "url": "https://martinrobertwalsh.github.io/british-composers-orchestral-music-1850-1950/share/archive/morris/"
+    "id": "arthur-hinton",
+    "name": "Arthur Hinton",
+    "dates": "1869–1941",
+    "work": "Lancelot and Guinevere — 2nd movement (1892)",
+    "image": "/british-composers-orchestral-music-1850-1950/assets/aistudio/arthur-hinton.webp",
+    "collection": "to-follow",
+    "url": "https://martinrobertwalsh.github.io/british-composers-orchestral-music-1850-1950/share/to-follow/arthur-hinton/"
   }
 ]
